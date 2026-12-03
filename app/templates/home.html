@@ -5,10 +5,10 @@
   <div class="hero-inner">
     <div class="dates">2026.07.27 – 08.05 · 9박 10일</div>
     <h1>프라하, 가족이 함께 걸은 열흘</h1>
-    <p>아빠, 엄마, 두 딸이 다녀온 여행 기록과 프라하에서 바로 쓸 수 있는 장소·교통 정보를 한곳에 모았습니다.</p>
+    <p>아빠, 엄마, 두 딸이 다녀온 여행 기록에, 가족이 고른 추천관광지와 트램·지하철 노선 지도, 체코 대표상품과 파는 가게까지 프라하에서 바로 쓸 수 있는 정보를 한곳에 모았습니다.</p>
     <div class="actions">
       <a class="btn" href="/journal">여행일지 보기</a>
-      <a class="btn ghost" href="/places">추천 장소 둘러보기</a>
+      <a class="btn ghost" href="/attractions">추천관광지 보기</a>
     </div>
   </div>
 </section>
@@ -40,21 +40,82 @@
   <div class="route-legend"><span>프라하 시내</span><span class="away">근교 당일·1박 여행</span></div>
 </section>
 
-<section class="services">
-  <div class="service">
-    <h3>여행일지</h3>
-    <p>가족이 직접 다녀온 9박 10일 프라하 여행 기록. 날짜별 사진, 영상, 지도로 정리했습니다.</p>
-    <a class="more" href="/journal">일지 읽기</a>
-  </div>
-  <div class="service">
-    <h3>장소공유</h3>
-    <p>다른 여행자들이 추천하는 프라하의 맛집, 카페, 명소를 지도와 함께 확인하고, 직접 등록할 수 있습니다.</p>
-    <a class="more" href="/places">장소 둘러보기</a>
-  </div>
-  <div class="service">
-    <h3>교통정보</h3>
-    <p>프라하 트램·지하철·티켓 구매 방법 안내.</p>
-    <a class="more" href="/transit">교통정보 보기</a>
+<section class="services-wrap" aria-labelledby="services-title">
+  <h2 class="section-title" id="services-title">이 사이트에서 볼 수 있는 것</h2>
+  <div class="services">
+    {% set j = stats.journal %}
+    <article class="service">
+      <h3><a href="/journal">여행일지</a></h3>
+      <p class="service-stat">{{ j.days }}일 · 구간 {{ j.segments }}개 · 사진 {{ j.photos }}장{% if j.clips %} · 영상 {{ j.clips }}개{% endif %}</p>
+      <ul class="service-points">
+        <li>날짜·시간대별로 나눈 여행 기록과 사진 갤러리</li>
+        <li>장소마다 지도, 짧은 현장 영상</li>
+        <li>프라하 시내와 드레스덴·체스키 크룸로프·흘루보카 성 근교 여행</li>
+      </ul>
+      <a class="more" href="/journal">일지 읽기</a>
+    </article>
+
+    {% set a = stats.attractions %}
+    <article class="service">
+      <h3><a href="/attractions">추천관광지</a></h3>
+      {% if a and a.total %}
+      <p class="service-stat">{{ a.total }}곳{% for cid, name, n in a.categories %} · {{ name }} {{ n }}{% endfor %}</p>
+      {% endif %}
+      <ul class="service-points">
+        <li>장소마다 대표 사진, 가족 추천 평점, 설명</li>
+        <li>가는 방법(트램·지하철·버스)과 운영시간, 구글 지도 길찾기</li>
+        {% if a and a.top %}<li>평점 높은 곳: {{ a.top | join(', ') }}</li>{% endif %}
+      </ul>
+      {% if a %}<div class="service-chips">{% for cid, name, n in a.categories %}<a class="chip" href="/attractions#{{ cid }}">{{ name }}</a>{% endfor %}</div>{% endif %}
+      <a class="more" href="/attractions">추천관광지 보기</a>
+    </article>
+
+    {% set t = stats.transit %}
+    <article class="service">
+      <h3><a href="/transit">교통정보</a></h3>
+      {% if t %}<p class="service-stat">트램 {{ t.tram }}개 노선(야간 {{ t.night }}) · 지하철 {{ t.metro }}개 노선 · 정류장 {{ t.stops }}곳</p>{% endif %}
+      <ul class="service-points">
+        <li>노선을 고르면 지도 위 이동 경로와 정류장 순서 (체코어 + 한글)</li>
+        <li>정류장 검색: 체코어·한글로 찾고 지나는 노선 바로 보기</li>
+        <li>티켓 종류(30분·90분·1일·3일권)와 이용 팁</li>
+      </ul>
+      <div class="service-chips"><a class="chip" href="/transit#tram-22">트램 22번</a><a class="chip" href="/transit#metro-A">지하철 A선</a><a class="chip" href="/transit#stop-search">정류장 검색</a></div>
+      <a class="more" href="/transit">교통정보 보기</a>
+    </article>
+
+    {% set p = stats.products %}
+    <article class="service">
+      <h3><a href="/products">대표상품</a></h3>
+      {% if p %}<p class="service-stat">{{ p.categories | length }}개 종류 · 상품 {{ p.products }}개 · 파는 가게 {{ p.shops }}곳{% if p.photos %} · 사진 {{ p.photos }}장{% endif %}</p>{% endif %}
+      <ul class="service-points">
+        {% if p and p.categories %}<li>{{ p.categories | join(', ') }}</li>{% endif %}
+        <li>상품마다 사진 슬라이드와 살 때 팁</li>
+        <li>그 상품을 파는 프라하 가게를 지도와 길찾기로 안내</li>
+      </ul>
+      <a class="more" href="/products">대표상품 보기</a>
+    </article>
+
+    {% set pl = stats.places %}
+    <article class="service">
+      <h3><a href="/places">장소공유</a></h3>
+      {% if pl %}<p class="service-stat">등록된 장소 {{ pl.places }}곳{% if pl.reviews %} · 리뷰 {{ pl.reviews }}개{% endif %}</p>{% endif %}
+      <ul class="service-points">
+        <li>여행자들이 올린 맛집·카페·관광지·숙소를 사진과 지도로</li>
+        <li>사진을 올리면 사진 속 위치(GPS)로 지도에 자동 표시</li>
+        <li>로그인하면 리뷰·평점을 남기고 즐겨찾기에 저장</li>
+      </ul>
+      <a class="more" href="/places">장소 둘러보기</a>
+    </article>
+
+    <article class="service">
+      <h3><a href="/inquiry">문의하기</a></h3>
+      <p class="service-stat">여행 준비 중 궁금한 점</p>
+      <ul class="service-points">
+        <li>일정, 교통, 숙소 등 무엇이든 물어보세요</li>
+        <li>남겨주신 이메일로 답장을 드려요</li>
+      </ul>
+      <a class="more" href="/inquiry">문의 남기기</a>
+    </article>
   </div>
 </section>
 {% endblock %}
