@@ -8,6 +8,7 @@ from starlette.staticfiles import StaticFiles
 from . import db as dbmod
 from . import seed_places
 from . import storage
+from . import home_data
 from . import transit_data
 from . import products_data
 from . import attractions_data
@@ -28,7 +29,7 @@ STATIC_DIR = pathlib.Path(__file__).resolve().parent / "static"
 
 async def home(request):
     user = get_current_user(request)
-    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user})
+    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user, "stats": home_data.stats()})
 
 
 @contextlib.asynccontextmanager

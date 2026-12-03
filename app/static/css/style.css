@@ -196,14 +196,26 @@ nav.main-nav a.active { color: #fff; border-bottom-color: var(--red); font-weigh
 }
 
 /* ---------- home: service directory ---------- */
-.services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--slate); }
-.service { padding: 24px 24px 8px 0; }
-.service + .service { padding-left: 24px; border-left: 1px solid var(--line); }
-.service p { color: var(--ink-soft); margin: 0 0 12px; }
-.service a.more { font-weight: 600; }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--slate); }
+.service { display: flex; flex-direction: column; padding: 24px 24px 24px 0; }
+.service:not(:nth-child(3n+1)) { padding-left: 24px; border-left: 1px solid var(--line); }
+.service:nth-child(n+4) { border-top: 1px solid var(--line); }
+.service h3 { margin: 0 0 6px; }
+.service h3 a { color: var(--slate); }
+.service-stat { margin: 0 0 10px; font-size: 0.88rem; font-weight: 600; color: var(--red-dark); }
+.service-points { margin: 0 0 12px; padding-left: 1.1em; color: var(--ink-soft); font-size: 0.93rem; display: flex; flex-direction: column; gap: 4px; }
+.service-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.service-chips .chip { font-size: 0.82rem; padding: 4px 11px; }
+.service a.more { font-weight: 600; margin-top: auto; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service, .service:not(:nth-child(3n+1)) { padding: 24px 24px 24px 0; border-left: 0; border-top: 0; }
+  .service:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .service:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 @media (max-width: 760px) {
   .services { grid-template-columns: 1fr; }
-  .service, .service + .service { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .service, .service:not(:nth-child(3n+1)) { padding: 20px 0; border-left: 0; border-top: 0; border-bottom: 1px solid var(--line); }
 }
 .section-title { font-size: 1.5rem; margin-bottom: 20px; }
 
