@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}대표상품{% endblock %}
+{% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/products.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>체코 대표상품</h1>
+  <p class="subtitle">체코에서 사 갈 만한 상품을 종류별로 모았어요. 가게를 누르면 지도에서 위치를 보여드려요.</p>
+</div>
+
+<div class="product-filter" role="toolbar" aria-label="상품 종류">
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+  {% for c in categories %}<button type="button" class="chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+</div>
+
+<div class="products-layout">
+  <div class="product-list">
+    {% for c in categories %}
+    <section class="product-category" id="cat-{{ c.id }}" data-category="{{ c.id }}">
+      <h2>{{ c.name }}</h2>
+      {% if c.intro %}<p class="muted category-intro">{{ c.intro }}</p>{% endif %}
+      {% for p in c.products %}
+      <article class="product-card">
+        <h3>{{ p.name }}{% if p.name_local %} <span class="product-local" lang="cs">{{ p.name_local }}</span>{% endif %}</h3>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        {% if p.tip %}<p class="product-tip"><strong>살 때 팁</strong> {{ p.tip }}</p>{% endif %}
+        <div class="shop-list-title">파는 곳</div>
+        <ul class="shop-list">
+          {% for s in p.shops %}
+          <li>
+            <button type="button" class="shop-item" data-shop="{{ s.id }}" data-lat="{{ s.lat }}" data-lng="{{ s.lng }}"
+                    data-name="{{ s.name }}" data-address="{{ s.address }}" data-note="{{ s.note or '' }}" data-maps="{{ s.maps_url }}">
+              <span class="shop-name">{{ s.name }}</span>
+              <span class="shop-area small muted">{{ s.area }}</span>
+            </button>
+            <a class="shop-maps small" href="{{ s.maps_url }}" target="_blank" rel="noopener" aria-label="{{ s.name }} 구글 지도에서 열기">길찾기 ↗</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+
+  <aside class="products-map-wrap">
+    <div id="shop-map" class="shop-map" role="region" aria-label="가게 위치 지도"></div>
+    <div class="shop-detail" id="shop-detail" aria-live="polite">
+      <p class="muted small">목록의 '파는 곳'에서 가게를 누르면 여기에 주소와 정보가 나와요.</p>
+    </div>
+    <p class="small muted">지도 위치는 주소 기준의 대략적인 위치예요. 정확한 길찾기는 '구글 지도에서 열기'를 이용하고, 영업시간은 방문 전에 확인해주세요.</p>
+  </aside>
+</div>
+{% endblock %}

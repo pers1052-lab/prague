@@ -87,6 +87,45 @@ CREATE TABLE IF NOT EXISTS transit_meta (
     value TEXT NOT NULL
 );
 
+-- 대표상품: 종류 > 상품 > 파는 가게 (상품과 가게는 여러 대 여러 관계)
+CREATE TABLE IF NOT EXISTS product_categories (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    intro TEXT,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id TEXT PRIMARY KEY,
+    category_id TEXT NOT NULL REFERENCES product_categories(id),
+    name TEXT NOT NULL,
+    name_local TEXT,
+    description TEXT,
+    tip TEXT,
+    sort_order INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS shops (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    area TEXT,
+    address TEXT NOT NULL,
+    lat REAL NOT NULL,
+    lng REAL NOT NULL,
+    note TEXT
+);
+
+CREATE TABLE IF NOT EXISTS product_shops (
+    product_id TEXT NOT NULL REFERENCES products(id),
+    shop_id TEXT NOT NULL REFERENCES shops(id),
+    PRIMARY KEY (product_id, shop_id)
+);
+
+CREATE TABLE IF NOT EXISTS site_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS inquiries (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
