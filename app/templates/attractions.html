@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}추천관광지{% endblock %}
+{% block head %}<script src="{{ asset('js/attractions.js') }}" defer></script>{% endblock %}
+{% macro stars(r) -%}
+{%- set full = (r or 0) | round(0, 'floor') | int -%}
+<span class="stars" aria-hidden="true">{% for i in range(5) %}<span class="{{ 'on' if i < full else ('half' if i == full and (r - full) >= 0.5 else '') }}">★</span>{% endfor %}</span>
+{%- endmacro %}
+{% block content %}
+<div class="page-head">
+  <h1>추천관광지</h1>
+  <p class="subtitle">가족이 다녀오고 추천하는 프라하와 근교의 장소를 유적지·촬영지·명소·쇼핑으로 나눠 모았어요.</p>
+  {% if is_admin(user) %}<p class="small"><a href="/admin/attractions">추천관광지 관리 →</a></p>{% endif %}
+</div>
+
+<div class="product-filter" role="tablist" aria-label="장소 종류">
+  <button type="button" class="chip" role="tab" data-filter="all" aria-selected="true">전체</button>
+  {% for g in groups %}<button type="button" class="chip" role="tab" data-filter="{{ g.id }}" aria-selected="false">{{ g.name }} <span class="chip-count">{{ g.places | length }}</span></button>{% endfor %}
+</div>
+
+<div class="attraction-sections">
+{% for g in groups %}
+<section class="attraction-group" id="cat-{{ g.id }}" data-category="{{ g.id }}">
+  <h2>{{ g.name }}</h2>
+  <p class="muted category-intro">{{ g.intro }}</p>
+  <div class="attraction-grid">
+    {% for p in g.places %}
+    <article class="attraction-card" id="place-{{ p.id }}">
+      <figure class="attraction-photo">
+        {% if p.photo_path %}
+        <img src="{{ p.photo_path }}" alt="{{ p.name }}" loading="lazy" decoding="async">
+        {% if p.photo_credit %}
+        <figcaption class="photo-credit">{% if p.photo_source %}<a href="{{ p.photo_source }}"{% if p.photo_source.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% endif %}사진: {{ p.photo_credit }}{% if p.photo_license %} · {{ p.photo_license }}{% endif %}{% if p.photo_source %}</a>{% endif %}</figcaption>
+        {% endif %}
+        {% else %}
+        <div class="photo-empty">{{ p.name[:1] }}</div>
+        {% endif %}
+      </figure>
+      <div class="attraction-body">
+        <h3>{{ p.name }}{% if p.name_local %} <span class="product-local" lang="cs">{{ p.name_local }}</span>{% endif %}</h3>
+        {% if p.rating %}
+        <div class="rating-row" title="가족 추천 평점 {{ '%.1f' % p.rating }} / 5">{{ stars(p.rating) }} <strong>{{ '%.1f' % p.rating }}</strong> <span class="small muted">가족 추천 평점</span></div>
+        {% endif %}
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <dl class="attraction-info">
+          {% if p.transit %}<div><dt>🚋 교통</dt><dd>{{ p.transit }}</dd></div>{% endif %}
+          {% if p.hours %}<div><dt>🕘 운영시간</dt><dd>{{ p.hours }}</dd></div>{% endif %}
+        </dl>
+        <a class="small" href="{{ p.maps_url }}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div>
+<p class="small muted products-note">운영시간은 계절·행사·공휴일에 따라 달라질 수 있어요. 방문 전에 공식 홈페이지나 구글 지도에서 확인해주세요. 평점은 우리 가족의 추천 점수(5점 만점)예요.</p>
+{% endblock %}

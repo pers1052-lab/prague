@@ -38,6 +38,7 @@
           {% for img in images %}
           <li>
             <img src="{{ img.path }}" alt="{{ values.name }} 사진 {{ loop.index }}" loading="lazy">
+            {% if img.credit %}<span class="small muted credit-line" title="{{ img.credit }} · {{ img.license }}">{% if img.source_url %}<a href="{{ img.source_url }}" target="_blank" rel="noopener">{% endif %}{{ img.credit }} · {{ img.license }}{% if img.source_url %}</a>{% endif %}</span>{% endif %}
             <label class="small">순서 <input type="number" name="order_{{ img.id }}" value="{{ loop.index }}" min="1" max="{{ max_images }}"></label>
             <label class="small"><input type="checkbox" name="delete_image" value="{{ img.id }}"> 삭제</label>
           </li>

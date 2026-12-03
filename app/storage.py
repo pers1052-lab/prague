@@ -4,7 +4,7 @@ import os
 import pathlib
 
 CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL")
-KINDS = ("places", "products")
+KINDS = ("places", "products", "attractions")
 UPLOADS = pathlib.Path(__file__).resolve().parent / "static" / "uploads"
 for _kind in KINDS:
     (UPLOADS / _kind).mkdir(parents=True, exist_ok=True)

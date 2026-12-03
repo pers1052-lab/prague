@@ -43,6 +43,16 @@ uvicorn app.main:app --reload --reload-dir app --env-file .env --port 8000
 - 서버가 켜질 때 이 파일 내용이 바뀌었으면 DB의 `transit_routes`, `transit_directions`, `transit_stops` 테이블로 다시 가져옵니다.
 - 화면은 `/api/transit/lines`(노선), `/api/transit/stops?q=`(정류장 검색, 체코어·한글, 특수문자 생략 가능)를 DB에서 읽습니다.
 
+## 대표상품 사진
+
+- 상품마다 최대 5장의 사진을 슬라이드로 보여줍니다. 관리자는 상품 수정 화면에서 사진을 올리거나 지울 수 있어요.
+- 기본 사진은 **Wikimedia Commons의 자유 이용 사진**(CC0·퍼블릭 도메인·CC BY·CC BY-SA)만 씁니다.
+  파일은 `app/static/products/`, 저작자·라이선스·원본 링크는 `app/product_photos.json`에 있고,
+  화면의 각 사진 위에 "사진: 저작자 · 라이선스"로 표시합니다 (CC 라이선스는 출처 표시가 필수).
+- 서버가 켜질 때 사진이 없는 상품에만 한 번 등록합니다. 관리자가 바꾸거나 지운 사진은 다시 채우지 않아요.
+- 사진 목록은 `scripts/product_photo_picks.json`(상품별 Commons 파일 이름), 다시 받기는
+  `python scripts/fetch_product_photos.py` (Pillow 필요, 받은 파일은 건너뜀).
+
 ## 이메일 발송 설정
 
 `.env`의 `SMTP_*` 값을 채우면 `/inquiry` 폼 제출 시 실제 이메일이 발송됩니다.

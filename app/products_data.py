@@ -7,7 +7,13 @@
 가게 좌표는 주소를 기준으로 한 대략적인 위치입니다. 화면에는 정확한 길찾기를 위해
 가게 이름과 주소로 검색하는 구글 지도 링크를 함께 보여줍니다.
 """
+import json
+import pathlib
+
 from . import db as dbmod
+
+# Free-licence photos (Wikimedia Commons) shipped in the repo: app/static/products/*.jpg + credits
+PHOTOS_FILE = pathlib.Path(__file__).resolve().parent / "product_photos.json"
 
 SEED_VERSION = "2026-12-03.1"
 
@@ -131,6 +137,33 @@ def seed():
         conn.close()
 
 
+def seed_photos():
+    """Once: give products that have no photos the bundled ones (admins can change them later). True when it wrote."""
+    if not PHOTOS_FILE.exists():
+        return False
+    conn = dbmod.get_conn()
+    try:
+        if _meta(conn, "product_photos_seeded"):
+            return False
+        photos = json.loads(PHOTOS_FILE.read_text(encoding="utf-8"))
+        existing = {r["id"] for r in conn.execute("SELECT id FROM products").fetchall()}
+        has_photos = {r["product_id"] for r in conn.execute("SELECT DISTINCT product_id FROM product_images").fetchall()}
+        rows = []
+        for pid, items in photos.items():
+            if pid in existing and pid not in has_photos:
+                rows += [(pid, f"/static/products/{it['file']}", i, it["credit"], it["license"], it.get("license_url", ""), it["source_url"])
+                         for i, it in enumerate(items)]
+        if rows:
+            conn.executemany("INSERT INTO product_images (product_id, path, sort_order, credit, license, license_url, source_url) "
+                             "VALUES (?,?,?,?,?,?,?)", rows)
+        conn.execute("INSERT INTO site_meta (key, value) VALUES (?, ?)", ("product_photos_seeded", "1"))
+        conn.commit()
+        print(f"[products] added {len(rows)} bundled photos", flush=True)
+        return True
+    finally:
+        conn.close()
+
+
 def catalog():
     """Categories with their products, each product with the shops selling it (all from the DB)."""
     conn = dbmod.get_conn()
@@ -139,7 +172,7 @@ def catalog():
         prods = conn.execute("SELECT * FROM products ORDER BY sort_order").fetchall()
         shops = {s["id"]: dict(s) for s in conn.execute("SELECT * FROM shops").fetchall()}
         links = conn.execute("SELECT product_id, shop_id FROM product_shops").fetchall()
-        images = conn.execute("SELECT product_id, path FROM product_images ORDER BY sort_order, id").fetchall()
+        images = conn.execute("SELECT * FROM product_images ORDER BY sort_order, id").fetchall()
     finally:
         conn.close()
     shop_ids = {}
@@ -147,7 +180,7 @@ def catalog():
         shop_ids.setdefault(link["product_id"], []).append(link["shop_id"])
     photos = {}
     for img in images:
-        photos.setdefault(img["product_id"], []).append(img["path"])
+        photos.setdefault(img["product_id"], []).append(dict(img))
     out = []
     for c in cats:
         items = []

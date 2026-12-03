@@ -1,0 +1,43 @@
+# 대표상품·추천관광지 사진을 Wikimedia Commons에서 받아 같은 브랜치에 커밋합니다.
+# 사진 목록(scripts/*_photo_picks.json)이나 스크립트가 바뀌어 푸시되면 실행되고, Actions 탭에서 직접 실행할 수도 있어요.
+name: Fetch product and attraction photos
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/product_photo_picks.json
+      - scripts/attraction_photo_picks.json
+      - scripts/fetch_product_photos.py
+      - scripts/fetch_attraction_photos.py
+      - .github/workflows/fetch-photos.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-photos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Pillow
+      - name: Product photos
+        run: python scripts/fetch_product_photos.py
+      - name: Attraction photos
+        run: python scripts/fetch_attraction_photos.py
+      - name: Commit if changed
+        run: |
+          git add app/static/products app/static/attractions app/product_photos.json app/attraction_photos.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fetch product and attraction photos from Wikimedia Commons"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
