@@ -5,11 +5,14 @@ from starlette.responses import RedirectResponse
 from starlette.routing import Route
 
 from . import db as dbmod
+from . import storage
 from .admin_router import require_admin
 from .places_router import parse_coords
 from .templating import templates
 
 BASE = "/admin/products"
+MAX_IMAGES = 5
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
 
 def _new_id(prefix):
@@ -63,6 +66,7 @@ async def overview(request):
         prods = conn.execute("SELECT * FROM products ORDER BY sort_order, name").fetchall()
         shops = conn.execute("SELECT * FROM shops ORDER BY name").fetchall()
         links = conn.execute("SELECT product_id, shop_id FROM product_shops").fetchall()
+        counts = {r["product_id"]: r["n"] for r in conn.execute("SELECT product_id, COUNT(*) AS n FROM product_images GROUP BY product_id").fetchall()}
     finally:
         conn.close()
     shop_names = {s["id"]: s["name"] for s in shops}
@@ -71,10 +75,10 @@ async def overview(request):
     for link in links:
         by_product.setdefault(link["product_id"], []).append(shop_names.get(link["shop_id"], "?"))
         by_shop.setdefault(link["shop_id"], []).append(prod_names.get(link["product_id"], "?"))
-    categories = [{**dict(c), "products": [{**dict(p), "shop_names": sorted(by_product.get(p["id"], []))}
+    categories = [{**dict(c), "products": [{**dict(p), "shop_names": sorted(by_product.get(p["id"], [])), "image_count": counts.get(p["id"], 0)}
                                            for p in prods if p["category_id"] == c["id"]]} for c in cats]
     return templates.TemplateResponse(request, "admin_products.html", {
-        "active": "admin", "user": user, "categories": categories,
+        "active": "admin", "user": user, "categories": categories, "max_images": MAX_IMAGES,
         "shops": [{**dict(s), "product_names": sorted(by_shop.get(s["id"], []))} for s in shops],
         "flash": MESSAGES.get(request.query_params.get("msg")),
         "flash_type": "error" if request.query_params.get("msg") == "category_not_empty" else None,
@@ -132,6 +136,36 @@ async def category_delete(request):
 
 # ---------- 상품 ----------
 
+async def _read_new_images(form):
+    """(list of (bytes, ext), error) for the files picked in the form's 'images' input."""
+    files = [f for f in form.getlist("images") if getattr(f, "filename", None)]
+    out = []
+    for f in files:
+        content = await f.read()
+        ext = storage.image_ext(content)
+        if not ext:
+            return [], f"'{f.filename}'은(는) 사진 파일이 아니에요. JPG, PNG, WebP만 올릴 수 있어요."
+        if len(content) > MAX_IMAGE_BYTES:
+            return [], f"'{f.filename}'이(가) 너무 커요. 한 장에 10MB까지 올릴 수 있어요."
+        out.append((content, ext))
+    return out, None
+
+
+def _apply_images(conn, pid, form, new_images, current):
+    """Delete ticked photos, reorder the rest, append uploads. Returns storage paths to remove after commit."""
+    remove = {str(i) for i in form.getlist("delete_image")}
+    gone = [img for img in current if str(img["id"]) in remove]
+    for img in gone:
+        conn.execute("DELETE FROM product_images WHERE id=?", (img["id"],))
+    kept = [img for img in current if str(img["id"]) not in remove]
+    kept.sort(key=lambda img: (_order({"sort_order": form.get(f"order_{img['id']}")}, img["sort_order"]), img["sort_order"], img["id"]))
+    for pos, img in enumerate(kept):
+        conn.execute("UPDATE product_images SET sort_order=? WHERE id=?", (pos, img["id"]))
+    for pos, (content, ext) in enumerate(new_images, start=len(kept)):
+        path = storage.save_photo(content, f"{pid}_{uuid.uuid4().hex[:8]}{ext}", kind="products")
+        conn.execute("INSERT INTO product_images (product_id, path, sort_order) VALUES (?,?,?)", (pid, path, pos))
+    return [img["path"] for img in gone]
+
 async def product_form(request):
     user, deny = require_admin(request)
     if deny:
@@ -145,10 +179,12 @@ async def product_form(request):
         cats = conn.execute("SELECT * FROM product_categories ORDER BY sort_order, name").fetchall()
         shops = conn.execute("SELECT id, name, area FROM shops ORDER BY name").fetchall()
         linked = [r["shop_id"] for r in conn.execute("SELECT shop_id FROM product_shops WHERE product_id=?", (pid,)).fetchall()] if pid else []
+        images = [dict(r) for r in conn.execute("SELECT * FROM product_images WHERE product_id=? ORDER BY sort_order, id", (pid,)).fetchall()] if pid else []
         default_cat = request.query_params.get("category") or (cats[0]["id"] if cats else "")
         values = dict(product) if product else {"category_id": default_cat, "name": "", "name_local": "", "description": "",
                                                 "tip": "", "sort_order": _next_order(conn, "products", "WHERE category_id=?", (default_cat,))}
-        ctx = {"active": "admin", "user": user, "product": product, "categories": cats, "shops": shops, "linked": set(linked), "values": values}
+        ctx = {"active": "admin", "user": user, "product": product, "categories": cats, "shops": shops, "linked": set(linked),
+               "values": values, "images": images, "max_images": MAX_IMAGES}
         if request.method == "POST":
             form = await request.form()
             valid_cats = {c["id"] for c in cats}
@@ -162,6 +198,12 @@ async def product_form(request):
             chosen = [s for s in form.getlist("shops") if s in valid_shops]
             ctx.update(values=values, linked=set(chosen))
             error = "상품 이름을 입력해주세요." if not values["name"] else "종류를 골라주세요." if not values["category_id"] else None
+            new_images, image_error = await _read_new_images(form)
+            kept = len(images) - len({str(i) for i in form.getlist("delete_image")} & {str(img["id"]) for img in images})
+            if not error and image_error:
+                error = image_error
+            elif not error and kept + len(new_images) > MAX_IMAGES:
+                error = f"사진은 상품마다 {MAX_IMAGES}장까지예요. 지금 {kept}장 + 새로 {len(new_images)}장이라 {kept + len(new_images) - MAX_IMAGES}장을 줄여주세요."
             if error:
                 ctx.update(flash=error, flash_type="error")
                 return templates.TemplateResponse(request, "admin_product_form.html", ctx)
@@ -172,7 +214,10 @@ async def product_form(request):
                 pid = _new_id("prod")
                 conn.execute("INSERT INTO products (id, category_id, name, name_local, description, tip, sort_order) VALUES (?,?,?,?,?,?,?)", (pid, *row))
             _set_links(conn, "product_id", pid, chosen)
+            removed = _apply_images(conn, pid, form, new_images, images)
             conn.commit()
+            for path in removed:
+                storage.delete_photo(path)
             return _back("saved")
     finally:
         conn.close()
@@ -186,11 +231,15 @@ async def product_delete(request):
     pid = request.path_params["pid"]
     conn = dbmod.get_conn()
     try:
+        paths = [r["path"] for r in conn.execute("SELECT path FROM product_images WHERE product_id=?", (pid,)).fetchall()]
+        conn.execute("DELETE FROM product_images WHERE product_id=?", (pid,))
         conn.execute("DELETE FROM product_shops WHERE product_id=?", (pid,))
         conn.execute("DELETE FROM products WHERE id=?", (pid,))
         conn.commit()
     finally:
         conn.close()
+    for path in paths:
+        storage.delete_photo(path)
     return _back("deleted")
 
 

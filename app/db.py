@@ -105,6 +105,13 @@ CREATE TABLE IF NOT EXISTS products (
     sort_order INTEGER NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS product_images (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id TEXT NOT NULL REFERENCES products(id),
+    path TEXT NOT NULL,
+    sort_order INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS shops (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,

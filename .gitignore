@@ -4,4 +4,5 @@ __pycache__/
 data/app.db
 app/static/uploads/places/*
 !app/static/uploads/places/.gitkeep
+app/static/uploads/products/*
 venv/

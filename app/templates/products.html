@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}대표상품{% endblock %}
-{% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/products.js') }}" defer></script>{% endblock %}
+{% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/products.js') }}" defer></script><script src="{{ asset('js/carousel.js') }}" defer></script>{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>체코 대표상품</h1>
@@ -21,6 +21,23 @@
       {% if c.intro %}<p class="muted category-intro">{{ c.intro }}</p>{% endif %}
       {% for p in c.products %}
       <article class="product-card">
+        {% if p.images %}
+        <div class="carousel" data-carousel>
+          <div class="carousel-track" tabindex="0" role="region" aria-label="{{ p.name }} 사진 {{ p.images | length }}장, 좌우로 넘겨보세요">
+            {% for src in p.images %}
+            <figure class="carousel-slide"><img src="{{ src }}" alt="{{ p.name }} 사진 {{ loop.index }}" loading="lazy" decoding="async"></figure>
+            {% endfor %}
+          </div>
+          {% if p.images | length > 1 %}
+          <button type="button" class="carousel-btn prev" aria-label="이전 사진">‹</button>
+          <button type="button" class="carousel-btn next" aria-label="다음 사진">›</button>
+          <div class="carousel-dots">{% for src in p.images %}<button type="button" aria-label="{{ loop.index }}번째 사진"{{ ' aria-current="true"' if loop.first else '' }}></button>{% endfor %}</div>
+          <span class="carousel-count small">1 / {{ p.images | length }}</span>
+          {% endif %}
+        </div>
+        {% elif is_admin(user) %}
+        <a class="carousel-empty small" href="/admin/products/items/{{ p.id }}/edit">+ 대표 사진 올리기 (관리자)</a>
+        {% endif %}
         <h3>{{ p.name }}{% if p.name_local %} <span class="product-local" lang="cs">{{ p.name_local }}</span>{% endif %}</h3>
         {% if p.description %}<p>{{ p.description }}</p>{% endif %}
         {% if p.tip %}<p class="product-tip"><strong>살 때 팁</strong> {{ p.tip }}</p>{% endif %}
