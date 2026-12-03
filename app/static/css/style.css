@@ -389,7 +389,8 @@ form.stack .picker-search .btn { align-self: stretch; }
 .product-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .product-filter .chip { cursor: pointer; font-family: var(--sans); }
 .product-filter .chip[aria-pressed="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); }
-.products-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.products-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.products-layout .products-map-wrap { order: -1; }
 .product-category + .product-category { margin-top: 36px; }
 .product-category h2 { margin: 0 0 4px; }
 .category-intro { margin: 0 0 14px; }
@@ -417,7 +418,7 @@ form.stack .picker-search .btn { align-self: stretch; }
 .shop-detail p { margin: 6px 0; }
 @media (max-width: 860px) {
   .products-layout { grid-template-columns: 1fr; }
-  .products-map-wrap { order: -1; position: static; }
+  .products-layout .products-map-wrap { order: 0; position: static; }
   .shop-map { height: 300px; }
 }
 
@@ -433,3 +434,31 @@ fieldset.check-list { border: 1px solid var(--line); border-radius: var(--r-sm);
 fieldset.check-list legend { font-size: 0.9rem; font-weight: 600; color: var(--slate); padding: 0 6px; }
 form.stack fieldset.check-list label { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: 400; color: var(--ink); }
 form.stack fieldset.check-list input[type="checkbox"] { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+
+/* ---------- 대표상품: 사진 슬라이드 ---------- */
+.carousel { position: relative; margin: -18px -20px 16px; border-radius: var(--r-md) var(--r-md) 0 0; overflow: hidden; background: var(--fog); }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track:focus-visible { outline: 3px solid var(--slate); outline-offset: -3px; }
+.carousel-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 3; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.9); color: var(--slate); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); display: grid; place-items: center; padding: 0 0 3px; }
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+.carousel-btn:disabled { opacity: 0; pointer-events: none; }
+.carousel-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
+.carousel-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 2px rgba(0, 0, 0, 0.5); cursor: pointer; }
+.carousel-dots button[aria-current] { background: var(--white); width: 20px; border-radius: 4px; }
+.carousel-count { position: absolute; top: 10px; right: 10px; background: rgba(29, 49, 64, 0.75); color: var(--white); padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.carousel-empty { display: block; margin: -4px 0 12px; padding: 18px; text-align: center; border: 1px dashed var(--line); border-radius: var(--r-sm); }
+@media (hover: none) { .carousel-btn { display: none; } }
+
+/* 관리자: 상품 사진 */
+.admin-images { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.admin-images li { display: flex; flex-direction: column; gap: 4px; }
+.admin-images img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); }
+.admin-images.new:not(:empty) { margin-top: 10px; }
+form.stack .admin-images label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 400; }
+form.stack .admin-images input[type="number"] { width: 64px; padding: 4px 6px; }
+form.stack .admin-images input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+form.stack .image-field input[type="file"] { padding: 8px; }

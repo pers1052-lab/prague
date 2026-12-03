@@ -8,7 +8,7 @@
     {% if not categories %}
     <p>먼저 <a href="/admin/products/categories/new">종류를 추가</a>해주세요.</p>
     {% else %}
-    <form class="stack" method="post">
+    <form class="stack" method="post" enctype="multipart/form-data">
       <div>
         <label for="category_id">종류</label>
         <select id="category_id" name="category_id">
@@ -31,6 +31,44 @@
         <label for="tip">살 때 팁 (선택)</label>
         <textarea id="tip" name="tip" maxlength="500" placeholder="예: 원산지 증명서를 주는 곳에서 사세요.">{{ values.tip or '' }}</textarea>
       </div>
+      <fieldset class="check-list image-field">
+        <legend>대표 사진 (최대 {{ max_images }}장)</legend>
+        {% if images %}
+        <ul class="admin-images">
+          {% for img in images %}
+          <li>
+            <img src="{{ img.path }}" alt="{{ values.name }} 사진 {{ loop.index }}" loading="lazy">
+            <label class="small">순서 <input type="number" name="order_{{ img.id }}" value="{{ loop.index }}" min="1" max="{{ max_images }}"></label>
+            <label class="small"><input type="checkbox" name="delete_image" value="{{ img.id }}"> 삭제</label>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted small">아직 사진이 없어요.</p>
+        {% endif %}
+        <div>
+          <input id="images" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple>
+          <p class="hint" id="images-hint" style="margin-top:6px">JPG·PNG·WebP, 한 장에 10MB까지. 여러 장을 한 번에 고를 수 있어요. 순서 1번 사진이 맨 앞에 보여요.</p>
+          <ul class="admin-images new" id="images-preview"></ul>
+        </div>
+      </fieldset>
+      <script>
+        // Preview picked photos and warn before submit when the total goes over the limit
+        (() => {
+          const input = document.getElementById('images'), preview = document.getElementById('images-preview');
+          const hint = document.getElementById('images-hint'), max = {{ max_images }}, base = hint.textContent;
+          const count = () => {{ images | length }} - document.querySelectorAll('input[name="delete_image"]:checked').length + input.files.length;
+          const update = () => {
+            preview.innerHTML = '';
+            [...input.files].forEach((f) => { const li = document.createElement('li'), img = document.createElement('img'); img.src = URL.createObjectURL(f); img.alt = f.name; li.append(img); preview.append(li); });
+            const n = count();
+            hint.textContent = n > max ? `사진이 ${n}장이에요. ${max}장까지만 저장할 수 있어요. 삭제할 사진을 고르거나 새 사진을 줄여주세요.` : base;
+            hint.classList.toggle('warn', n > max);
+          };
+          input.addEventListener('change', update);
+          document.querySelectorAll('input[name="delete_image"]').forEach((c) => c.addEventListener('change', update));
+        })();
+      </script>
       <fieldset class="check-list">
         <legend>파는 곳</legend>
         {% for s in shops %}

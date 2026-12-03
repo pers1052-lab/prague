@@ -30,6 +30,7 @@
         <div>
           <span>{{ p.name }}</span>{% if p.name_local %} <span class="muted small" lang="cs">{{ p.name_local }}</span>{% endif %}
           <div class="small {{ 'muted' if p.shop_names else 'warn' }}">{{ '파는 곳: ' ~ (p.shop_names | join(', ')) if p.shop_names else '연결된 가게가 없어요' }}</div>
+          <div class="small {{ 'muted' if p.image_count else 'warn' }}">사진 {{ p.image_count }}/{{ max_images }}장{{ '' if p.image_count else ' · 사진을 올려주세요' }}</div>
         </div>
         <div class="inquiry-meta">
           {{ admin.edit('/admin/products/items/%s/edit' % p.id, '상품 수정') }}

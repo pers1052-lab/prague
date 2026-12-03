@@ -139,11 +139,15 @@ def catalog():
         prods = conn.execute("SELECT * FROM products ORDER BY sort_order").fetchall()
         shops = {s["id"]: dict(s) for s in conn.execute("SELECT * FROM shops").fetchall()}
         links = conn.execute("SELECT product_id, shop_id FROM product_shops").fetchall()
+        images = conn.execute("SELECT product_id, path FROM product_images ORDER BY sort_order, id").fetchall()
     finally:
         conn.close()
     shop_ids = {}
     for link in links:
         shop_ids.setdefault(link["product_id"], []).append(link["shop_id"])
+    photos = {}
+    for img in images:
+        photos.setdefault(img["product_id"], []).append(img["path"])
     out = []
     for c in cats:
         items = []
@@ -151,6 +155,7 @@ def catalog():
             if p["category_id"] != c["id"]:
                 continue
             item = dict(p)
+            item["images"] = photos.get(p["id"], [])
             item["shops"] = sorted((shops[sid] for sid in shop_ids.get(p["id"], []) if sid in shops), key=lambda s: s["name"])
             items.append(item)
         out.append({**dict(c), "products": items})

@@ -1,28 +1,34 @@
-"""장소 사진 저장소. CLOUDINARY_URL이 있으면 Cloudinary(배포용 무료 이미지 저장소)에,
-없으면 로컬 app/static/uploads/places/ 에 저장합니다."""
+"""사진 저장소 (장소공유 사진, 대표상품 사진). CLOUDINARY_URL이 있으면 Cloudinary(배포용 무료 이미지 저장소)의
+prague/<kind> 폴더에, 없으면 로컬 app/static/uploads/<kind>/ 에 저장합니다."""
 import os
 import pathlib
 
 CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL")
+KINDS = ("places", "products")
+UPLOADS = pathlib.Path(__file__).resolve().parent / "static" / "uploads"
+for _kind in KINDS:
+    (UPLOADS / _kind).mkdir(parents=True, exist_ok=True)
+
+# Place photos (kept as names the places code already uses)
 CLOUDINARY_FOLDER = "prague/places"
 LOCAL_PREFIX = "/static/uploads/places/"
-UPLOAD_DIR = pathlib.Path(__file__).resolve().parent / "static" / "uploads" / "places"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+UPLOAD_DIR = UPLOADS / "places"
 
 if CLOUDINARY_URL:
     import cloudinary  # reads CLOUDINARY_URL from the environment on import
     import cloudinary.uploader
 
 
-def save_photo(content: bytes, fname: str) -> str:
-    """Store a photo and return the path/URL to put in places.photo_path."""
+def save_photo(content: bytes, fname: str, kind: str = "places") -> str:
+    """Store a photo and return the path/URL to keep in the DB."""
+    assert kind in KINDS
     if CLOUDINARY_URL:
         result = cloudinary.uploader.upload(
-            content, folder=CLOUDINARY_FOLDER, public_id=pathlib.Path(fname).stem, overwrite=True,
+            content, folder=f"prague/{kind}", public_id=pathlib.Path(fname).stem, overwrite=True,
         )
         return result["secure_url"]
-    (UPLOAD_DIR / fname).write_bytes(content)
-    return LOCAL_PREFIX + fname
+    (UPLOADS / kind / fname).write_bytes(content)
+    return f"/static/uploads/{kind}/{fname}"
 
 
 def publish_pending(fname: str) -> str:
@@ -36,10 +42,24 @@ def publish_pending(fname: str) -> str:
 
 
 def delete_photo(photo_path):
-    # Only user uploads are removed; journal media stays (the journal still uses it)
+    # Only uploads are removed; journal media stays (the journal still uses it)
     path = photo_path or ""
-    if path.startswith(LOCAL_PREFIX):
-        (UPLOAD_DIR / path.rsplit("/", 1)[1]).unlink(missing_ok=True)
-    elif CLOUDINARY_URL and "res.cloudinary.com" in path and f"/{CLOUDINARY_FOLDER}/" in path:
-        stem = path.rsplit("/", 1)[1].rsplit(".", 1)[0]
-        cloudinary.uploader.destroy(f"{CLOUDINARY_FOLDER}/{stem}")
+    for kind in KINDS:
+        if path.startswith(f"/static/uploads/{kind}/"):
+            (UPLOADS / kind / path.rsplit("/", 1)[1]).unlink(missing_ok=True)
+            return
+        if CLOUDINARY_URL and "res.cloudinary.com" in path and f"/prague/{kind}/" in path:
+            stem = path.rsplit("/", 1)[1].rsplit(".", 1)[0]
+            cloudinary.uploader.destroy(f"prague/{kind}/{stem}")
+            return
+
+
+def image_ext(content: bytes):
+    """'.jpg' / '.png' / '.webp' from the file's first bytes, or None for anything else."""
+    if content[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if content[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if content[:4] == b"RIFF" and content[8:12] == b"WEBP":
+        return ".webp"
+    return None
