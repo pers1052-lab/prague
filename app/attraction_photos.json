@@ -1,0 +1,130 @@
+{
+ "vysehrad": {
+  "file": "vysehrad.jpg",
+  "credit": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Vy%C5%A1ehrad-Saints_Peter_and_Paul_(portal).jpg",
+  "title": "File:Czech-2013-Prague-Vyšehrad-Saints Peter and Paul (portal).jpg"
+ },
+ "josefov": {
+  "file": "josefov.jpg",
+  "credit": "Jorge Royan",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Old_Jewish_Cemetery_in_Josefov,_Prague_-_8363.jpg",
+  "title": "File:Old Jewish Cemetery in Josefov, Prague - 8363.jpg"
+ },
+ "sedlec": {
+  "file": "sedlec.jpg",
+  "credit": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Sedlec_Ossuary_chandelier.JPG",
+  "title": "File:Sedlec Ossuary chandelier.JPG"
+ },
+ "estates_theatre": {
+  "file": "estates_theatre.jpg",
+  "credit": "Wikimedia Commons",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Estates_Theatre,_Prague.jpg",
+  "title": "File:Estates Theatre, Prague.jpg"
+ },
+ "grandhotel_pupp": {
+  "file": "grandhotel_pupp.jpg",
+  "credit": "DIMSFIKAS",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Grandhotel_Pupp,_Karlovy_Vary,_2010.JPG",
+  "title": "File:Grandhotel Pupp, Karlovy Vary, 2010.JPG"
+ },
+ "pravcicka_brana": {
+  "file": "pravcicka_brana.jpg",
+  "credit": "Zrzek007",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prav%C4%8Dick%C3%A1_br%C3%A1na_v_%C4%8Cesk%C3%A9m_%C5%A0v%C3%BDcarsku_-_17.8.2020.jpg",
+  "title": "File:Pravčická brána v Českém Švýcarsku - 17.8.2020.jpg"
+ },
+ "petrin": {
+  "file": "petrin.jpg",
+  "credit": "Suisant7",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_tower_05_2018.jpg",
+  "title": "File:Petřín tower 05 2018.jpg"
+ },
+ "dancing_house": {
+  "file": "dancing_house.jpg",
+  "credit": "John Samuel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm,_Prague_01.jpg",
+  "title": "File:Tančící dům, Prague 01.jpg"
+ },
+ "letna": {
+  "file": "letna.jpg",
+  "credit": "User:Aktron",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha,_Letn%C3%A1,_Metronom.jpg",
+  "title": "File:Praha, Letná, Metronom.jpg"
+ },
+ "wenceslas_square": {
+  "file": "wenceslas_square.jpg",
+  "credit": "Slyronit",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Wenceslas_Square,_Prague.jpg",
+  "title": "File:Wenceslas Square, Prague.jpg"
+ },
+ "municipal_house": {
+  "file": "municipal_house.jpg",
+  "credit": "Uoaei1",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prague_Municipal_House_01.jpg",
+  "title": "File:Prague Municipal House 01.jpg"
+ },
+ "na_prikope": {
+  "file": "na_prikope.jpg",
+  "credit": "Mx. Granger",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Na_prikope,_Prague,_June_2016.jpg",
+  "title": "File:Na prikope, Prague, June 2016.jpg"
+ },
+ "palladium": {
+  "file": "palladium.jpg",
+  "credit": "MichalPL",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Palladium_shopping_mall_in_Prague,_August_2019.jpg",
+  "title": "File:Palladium shopping mall in Prague, August 2019.jpg"
+ },
+ "havel_market": {
+  "file": "havel_market.jpg",
+  "credit": "VitVit",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Havelsk%C3%A9_tr%C5%BEi%C5%A1t%C4%9B_celek_1.jpg",
+  "title": "File:Havelské tržiště celek 1.jpg"
+ },
+ "parizska": {
+  "file": "parizska.jpg",
+  "credit": "V-ball",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Pa%C5%99%C3%AD%C5%BEsk%C3%A1_Street_in_Prague.JPG",
+  "title": "File:Pařížská Street in Prague.JPG"
+ },
+ "naplavka": {
+  "file": "naplavka.jpg",
+  "credit": "Chabe01",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ra%C5%A1%C3%ADnovo_n%C3%A1b%C5%99e%C5%BE%C3%AD_Prague_2.jpg",
+  "title": "File:Rašínovo nábřeží Prague 2.jpg"
+ }
+}
