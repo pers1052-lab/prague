@@ -109,7 +109,11 @@ CREATE TABLE IF NOT EXISTS product_images (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     product_id TEXT NOT NULL REFERENCES products(id),
     path TEXT NOT NULL,
-    sort_order INTEGER NOT NULL
+    sort_order INTEGER NOT NULL,
+    credit TEXT,
+    license TEXT,
+    license_url TEXT,
+    source_url TEXT
 );
 
 CREATE TABLE IF NOT EXISTS shops (
@@ -186,8 +190,25 @@ def init_db():
                 conn.execute(stmt)
     else:
         conn.executescript(SCHEMA)
+    # Columns added after a table already existed in production (CREATE TABLE IF NOT EXISTS skips them)
+    for table, column in ADDED_COLUMNS:
+        if column not in _columns(conn, table):
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
     conn.commit()
     conn.close()
+
+
+ADDED_COLUMNS = [
+    ("product_images", "credit"), ("product_images", "license"),
+    ("product_images", "license_url"), ("product_images", "source_url"),
+]
+
+
+def _columns(conn, table):
+    if DATABASE_URL:
+        rows = conn.execute("SELECT column_name FROM information_schema.columns WHERE table_name=?", (table,)).fetchall()
+        return {r["column_name"] for r in rows}
+    return {r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
 
 
 def now() -> str:

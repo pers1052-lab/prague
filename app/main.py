@@ -36,6 +36,7 @@ async def lifespan(app):
     dbmod.init_db()
     seed_places.seed()
     products_data.seed()
+    products_data.seed_photos()
     try:
         transit_data.sync_from_file()
     except Exception as exc:  # the rest of the site should still start

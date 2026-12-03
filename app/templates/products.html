@@ -24,14 +24,21 @@
         {% if p.images %}
         <div class="carousel" data-carousel>
           <div class="carousel-track" tabindex="0" role="region" aria-label="{{ p.name }} 사진 {{ p.images | length }}장, 좌우로 넘겨보세요">
-            {% for src in p.images %}
-            <figure class="carousel-slide"><img src="{{ src }}" alt="{{ p.name }} 사진 {{ loop.index }}" loading="lazy" decoding="async"></figure>
+            {% for img in p.images %}
+            <figure class="carousel-slide">
+              <img src="{{ img.path }}" alt="{{ p.name }} 사진 {{ loop.index }}" loading="lazy" decoding="async">
+              {% if img.credit or img.license %}
+              <figcaption class="photo-credit">
+                {% if img.source_url %}<a href="{{ img.source_url }}" target="_blank" rel="noopener" title="사진 출처: {{ img.credit }}{{ ' · ' ~ img.license if img.license }}">{% endif %}사진: {{ img.credit or '출처' }}{% if img.license %} · {{ img.license }}{% endif %}{% if img.source_url %}</a>{% endif %}
+              </figcaption>
+              {% endif %}
+            </figure>
             {% endfor %}
           </div>
           {% if p.images | length > 1 %}
           <button type="button" class="carousel-btn prev" aria-label="이전 사진">‹</button>
           <button type="button" class="carousel-btn next" aria-label="다음 사진">›</button>
-          <div class="carousel-dots">{% for src in p.images %}<button type="button" aria-label="{{ loop.index }}번째 사진"{{ ' aria-current="true"' if loop.first else '' }}></button>{% endfor %}</div>
+          <div class="carousel-dots">{% for img in p.images %}<button type="button" aria-label="{{ loop.index }}번째 사진"{{ ' aria-current="true"' if loop.first else '' }}></button>{% endfor %}</div>
           <span class="carousel-count small">1 / {{ p.images | length }}</span>
           {% endif %}
         </div>
