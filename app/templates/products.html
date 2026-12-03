@@ -5,16 +5,17 @@
 <div class="page-head">
   <h1>체코 대표상품</h1>
   <p class="subtitle">체코에서 사 갈 만한 상품을 종류별로 모았어요. 가게를 누르면 지도에서 위치를 보여드려요.</p>
+  {% if is_admin(user) %}<p class="small"><a href="/admin/products">상품·가게 관리 →</a></p>{% endif %}
 </div>
 
 <div class="product-filter" role="toolbar" aria-label="상품 종류">
   <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
-  {% for c in categories %}<button type="button" class="chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
+  {% for c in categories if c.products %}<button type="button" class="chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
 </div>
 
 <div class="products-layout">
   <div class="product-list">
-    {% for c in categories %}
+    {% for c in categories if c.products %}
     <section class="product-category" id="cat-{{ c.id }}" data-category="{{ c.id }}">
       <h2>{{ c.name }}</h2>
       {% if c.intro %}<p class="muted category-intro">{{ c.intro }}</p>{% endif %}
@@ -24,6 +25,7 @@
         {% if p.description %}<p>{{ p.description }}</p>{% endif %}
         {% if p.tip %}<p class="product-tip"><strong>살 때 팁</strong> {{ p.tip }}</p>{% endif %}
         <div class="shop-list-title">파는 곳</div>
+        {% if not p.shops %}<p class="small muted">아직 등록된 가게가 없어요.</p>{% endif %}
         <ul class="shop-list">
           {% for s in p.shops %}
           <li>

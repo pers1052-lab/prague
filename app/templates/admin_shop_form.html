@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}관리자 · 가게 {{ '수정' if shop else '추가' }}{% endblock %}
+{% block head %}{% include "_leaflet.html" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="small"><a href="/admin/products">상품·가게 관리로 돌아가기</a></p>
+  <div class="page-head"><h1>가게 {{ '수정' if shop else '추가' }}</h1></div>
+  <div class="panel">
+    <form class="stack" method="post">
+      <div>
+        <label for="name">가게 이름</label>
+        <input id="name" type="text" name="name" required maxlength="80" value="{{ values.name }}" placeholder="예: Granát Turnov">
+      </div>
+      <div>
+        <label for="area">지역 (선택)</label>
+        <input id="area" type="text" name="area" maxlength="80" value="{{ values.area or '' }}" placeholder="예: 구시가지 · 들로우하 거리">
+      </div>
+      <div>
+        <label for="address">주소</label>
+        <input id="address" type="text" name="address" required maxlength="200" value="{{ values.address }}" placeholder="예: Dlouhá 28, 110 00 Praha 1">
+      </div>
+      <p class="hint">[대표상품] 화면의 '구글 지도에서 열기'는 가게 이름과 주소로 검색해요.</p>
+      <div>
+        <label for="note">가게 설명 (선택)</label>
+        <textarea id="note" name="note" maxlength="500">{{ values.note or '' }}</textarea>
+      </div>
+      {% set lat, lng = values.lat, values.lng %}
+      {% include "_location_picker.html" %}
+      <fieldset class="check-list">
+        <legend>이 가게에서 파는 상품</legend>
+        {% for p in products %}
+        <label><input type="checkbox" name="products" value="{{ p.id }}" {{ 'checked' if p.id in linked else '' }}> <span>{{ p.name }} <span class="muted small">{{ p.category }}</span></span></label>
+        {% else %}
+        <p class="muted small">아직 상품이 없어요.</p>
+        {% endfor %}
+      </fieldset>
+      <div class="actions">
+        <button class="btn" type="submit">저장</button>
+        <a class="btn secondary" href="/admin/products">취소</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

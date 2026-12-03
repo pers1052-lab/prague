@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}관리자 · 상품 {{ '수정' if product else '추가' }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="small"><a href="/admin/products">상품·가게 관리로 돌아가기</a></p>
+  <div class="page-head"><h1>상품 {{ '수정' if product else '추가' }}</h1></div>
+  <div class="panel">
+    {% if not categories %}
+    <p>먼저 <a href="/admin/products/categories/new">종류를 추가</a>해주세요.</p>
+    {% else %}
+    <form class="stack" method="post">
+      <div>
+        <label for="category_id">종류</label>
+        <select id="category_id" name="category_id">
+          {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if values.category_id == c.id else '' }}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="name">상품 이름</label>
+        <input id="name" type="text" name="name" required maxlength="80" value="{{ values.name }}" placeholder="예: 가넷 반지·귀걸이·목걸이">
+      </div>
+      <div>
+        <label for="name_local">체코어 이름 (선택)</label>
+        <input id="name_local" type="text" name="name_local" maxlength="80" lang="cs" value="{{ values.name_local or '' }}" placeholder="예: Český granát">
+      </div>
+      <div>
+        <label for="description">설명</label>
+        <textarea id="description" name="description" maxlength="1000">{{ values.description or '' }}</textarea>
+      </div>
+      <div>
+        <label for="tip">살 때 팁 (선택)</label>
+        <textarea id="tip" name="tip" maxlength="500" placeholder="예: 원산지 증명서를 주는 곳에서 사세요.">{{ values.tip or '' }}</textarea>
+      </div>
+      <fieldset class="check-list">
+        <legend>파는 곳</legend>
+        {% for s in shops %}
+        <label><input type="checkbox" name="shops" value="{{ s.id }}" {{ 'checked' if s.id in linked else '' }}> <span>{{ s.name }} <span class="muted small">{{ s.area }}</span></span></label>
+        {% else %}
+        <p class="muted small">아직 가게가 없어요. <a href="/admin/products/shops/new">가게를 먼저 추가</a>할 수 있어요.</p>
+        {% endfor %}
+      </fieldset>
+      <div>
+        <label for="sort_order">순서</label>
+        <input id="sort_order" type="number" name="sort_order" value="{{ values.sort_order }}">
+      </div>
+      <p class="hint">같은 종류 안에서 숫자가 작을수록 앞에 나와요.</p>
+      <div class="actions">
+        <button class="btn" type="submit">저장</button>
+        <a class="btn secondary" href="/admin/products">취소</a>
+      </div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

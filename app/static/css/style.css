@@ -420,3 +420,16 @@ form.stack .picker-search .btn { align-self: stretch; }
   .products-map-wrap { order: -1; position: static; }
   .shop-map { height: 300px; }
 }
+
+/* ---------- 관리자: 상품·가게 ---------- */
+.admin-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-section-head h2 { margin: 0; }
+.admin-category { border-top: 1px solid var(--line); padding: 14px 0; }
+.admin-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.admin-items { list-style: none; margin: 8px 0 0; padding: 0; }
+.admin-items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 10px 14px; border-top: 1px dashed var(--line); }
+.warn { color: var(--red-dark); }
+fieldset.check-list { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 14px 12px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+fieldset.check-list legend { font-size: 0.9rem; font-weight: 600; color: var(--slate); padding: 0 6px; }
+form.stack fieldset.check-list label { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-weight: 400; color: var(--ink); }
+form.stack fieldset.check-list input[type="checkbox"] { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
