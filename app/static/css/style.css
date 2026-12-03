@@ -389,8 +389,6 @@ form.stack .picker-search .btn { align-self: stretch; }
 .product-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .product-filter .chip { cursor: pointer; font-family: var(--sans); }
 .product-filter .chip[aria-pressed="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); }
-.products-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
-.products-layout .products-map-wrap { order: -1; }
 .product-category + .product-category { margin-top: 36px; }
 .product-category h2 { margin: 0 0 4px; }
 .category-intro { margin: 0 0 14px; }
@@ -412,14 +410,12 @@ form.stack .picker-search .btn { align-self: stretch; }
 .shop-maps { flex: none; white-space: nowrap; }
 .shop-pin { background: var(--red); border: 3px solid var(--white); border-radius: 50%; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
 .shop-pin.is-selected { background: var(--slate); z-index: 1000 !important; }
-.products-map-wrap { position: sticky; top: 140px; scroll-margin-top: 140px; }
-.shop-map { height: 440px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--fog); }
-.shop-detail { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; margin: 12px 0; }
-.shop-detail p { margin: 6px 0; }
+.product-list { max-width: 820px; }
+.product-map { height: 260px; margin-top: 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--fog); }
+.popup-note { color: var(--ink-soft); font-size: 0.85em; }
+.products-note { margin-top: 24px; }
 @media (max-width: 860px) {
-  .products-layout { grid-template-columns: 1fr; }
-  .products-layout .products-map-wrap { order: 0; position: static; }
-  .shop-map { height: 300px; }
+  .product-map { height: 280px; }
 }
 
 /* ---------- 관리자: 상품·가게 ---------- */

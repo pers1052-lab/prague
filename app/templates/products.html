@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-head">
   <h1>체코 대표상품</h1>
-  <p class="subtitle">체코에서 사 갈 만한 상품을 종류별로 모았어요. 가게를 누르면 지도에서 위치를 보여드려요.</p>
+  <p class="subtitle">체코에서 사 갈 만한 상품을 종류별로 모았어요. 상품마다 파는 가게를 지도로 보여드려요.</p>
   {% if is_admin(user) %}<p class="small"><a href="/admin/products">상품·가게 관리 →</a></p>{% endif %}
 </div>
 
@@ -13,8 +13,7 @@
   {% for c in categories if c.products %}<button type="button" class="chip" data-filter="{{ c.id }}" aria-pressed="false">{{ c.name }}</button>{% endfor %}
 </div>
 
-<div class="products-layout">
-  <div class="product-list">
+<div class="product-list">
     {% for c in categories if c.products %}
     <section class="product-category" id="cat-{{ c.id }}" data-category="{{ c.id }}">
       <h2>{{ c.name }}</h2>
@@ -62,18 +61,13 @@
           </li>
           {% endfor %}
         </ul>
+        {% if p.shops %}
+        <div class="product-map" role="region" aria-label="{{ p.name }} 파는 곳 지도"></div>
+        {% endif %}
       </article>
       {% endfor %}
     </section>
     {% endfor %}
-  </div>
-
-  <aside class="products-map-wrap">
-    <div id="shop-map" class="shop-map" role="region" aria-label="가게 위치 지도"></div>
-    <div class="shop-detail" id="shop-detail" aria-live="polite">
-      <p class="muted small">목록의 '파는 곳'에서 가게를 누르면 여기에 주소와 정보가 나와요.</p>
-    </div>
-    <p class="small muted">지도 위치는 주소 기준의 대략적인 위치예요. 정확한 길찾기는 '구글 지도에서 열기'를 이용하고, 영업시간은 방문 전에 확인해주세요.</p>
-  </aside>
 </div>
+<p class="small muted products-note">지도 위치는 주소 기준의 대략적인 위치예요. 정확한 길찾기는 '길찾기 ↗'(구글 지도)를 이용하고, 영업시간은 방문 전에 확인해주세요.</p>
 {% endblock %}
