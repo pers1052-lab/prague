@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "_admin_icons.html" as admin %}
+{% block title %}관리자 · 추천관광지{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>관리자</h1>
+  <p class="subtitle">[추천관광지] 화면의 장소를 관리합니다. 카테고리마다 최대 {{ max_per }}곳까지 넣을 수 있어요.</p>
+</div>
+{% include "_admin_tabs.html" %}
+
+{% for cid, cname, intro, places in groups %}
+<div class="panel">
+  <div class="admin-section-head">
+    <h2>{{ cname }} <span class="muted small">{{ places | length }}/{{ max_per }}곳</span></h2>
+    {% if places | length < max_per %}<div class="actions"><a class="btn secondary" href="/admin/attractions/new?category={{ cid }}">+ 장소 추가</a></div>{% endif %}
+  </div>
+  <ul class="admin-items">
+    {% for p in places %}
+    <li>
+      <div class="admin-place">
+        {% if p.photo_path %}<img src="{{ p.photo_path }}" alt="" loading="lazy">{% else %}<span class="admin-noimg">사진 없음</span>{% endif %}
+        <div>
+          <strong>{{ p.name }}</strong>{% if p.name_local %} <span class="muted small" lang="cs">{{ p.name_local }}</span>{% endif %}
+          <div class="small muted">순서 {{ p.sort_order }} · 평점 {{ '%.1f' % p.rating if p.rating else '-' }}{{ '' if p.hours else ' · 운영시간 없음' }}</div>
+        </div>
+      </div>
+      <div class="inquiry-meta">
+        {{ admin.edit('/admin/attractions/%s/edit' % p.id, '장소 수정') }}
+        {{ admin.delete('/admin/attractions/%s/delete' % p.id, '장소 삭제', '이 장소를 삭제할까요? 되돌릴 수 없어요.') }}
+      </div>
+    </li>
+    {% else %}
+    <li class="muted">아직 장소가 없어요.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+<p class="small muted"><a href="/attractions">추천관광지 화면 보기 →</a></p>
+{% endblock %}

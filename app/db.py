@@ -132,6 +132,24 @@ CREATE TABLE IF NOT EXISTS product_shops (
     PRIMARY KEY (product_id, shop_id)
 );
 
+-- 추천관광지: 유적지·촬영지·명소·쇼핑 (카테고리마다 최대 10곳, 대표 사진 1장)
+CREATE TABLE IF NOT EXISTS attractions (
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL,
+    name TEXT NOT NULL,
+    name_local TEXT,
+    description TEXT,
+    transit TEXT,
+    hours TEXT,
+    rating REAL,
+    address TEXT,
+    photo_path TEXT,
+    photo_credit TEXT,
+    photo_license TEXT,
+    photo_source TEXT,
+    sort_order INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS site_meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

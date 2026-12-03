@@ -10,6 +10,7 @@ from . import seed_places
 from . import storage
 from . import transit_data
 from . import products_data
+from . import attractions_data
 from .templating import templates
 from .auth_router import get_current_user, routes as auth_routes
 from .journal_router import routes as journal_routes
@@ -17,6 +18,8 @@ from .places_router import routes as places_routes
 from .inquiry_router import routes as inquiry_routes
 from .transit_router import routes as transit_routes
 from .products_router import routes as products_routes
+from .attractions_router import routes as attractions_routes
+from .admin_attractions_router import routes as admin_attractions_routes
 from .admin_router import routes as admin_routes
 from .admin_products_router import routes as admin_products_routes
 
@@ -37,6 +40,8 @@ async def lifespan(app):
     seed_places.seed()
     products_data.seed()
     products_data.seed_photos()
+    attractions_data.seed()
+    attractions_data.fill_photos()
     try:
         transit_data.sync_from_file()
     except Exception as exc:  # the rest of the site should still start
@@ -52,8 +57,10 @@ routes = [
     *inquiry_routes,
     *transit_routes,
     *products_routes,
+    *attractions_routes,
     *admin_routes,
     *admin_products_routes,
+    *admin_attractions_routes,
     Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
 ]
 

@@ -26,9 +26,15 @@
     <a href="/places" class="{{ 'active' if active=='places' else '' }}">장소공유</a>
     <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">교통정보</a>
     <a href="/products" class="{{ 'active' if active=='products' else '' }}">대표상품</a>
+    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">추천관광지</a>
     <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">문의하기</a>
     {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">즐겨찾기</a>{% endif %}
   </nav>
+  <script>
+    // Phones: the menu scrolls sideways; keep the current page's item in view
+    (() => { const n = document.querySelector('nav.main-nav'), a = n && n.querySelector('a.active');
+      if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();
+  </script>
 </header>
 <dialog id="drawer" class="drawer" aria-label="전체 메뉴">
   <div class="drawer-head">
@@ -41,6 +47,7 @@
     <a href="/places" class="{{ 'active' if active=='places' else '' }}">장소공유</a>
     <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">교통정보</a>
     <a href="/products" class="{{ 'active' if active=='products' else '' }}">대표상품</a>
+    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">추천관광지</a>
     <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">문의하기</a>
     {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">즐겨찾기</a>{% endif %}
     {% if is_admin(user) %}<a href="/admin" class="{{ 'active' if active=='admin' else '' }}">관리자</a>{% endif %}
