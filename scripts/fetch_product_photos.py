@@ -76,7 +76,7 @@ def main():
                 if im.width > WIDTH:
                     im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
                 im.save(dest, "JPEG", quality=78, optimize=True, progressive=True)
-                time.sleep(12)  # stay well under Wikimedia's rate limit
+                time.sleep(5)  # be gentle with Wikimedia
             entries.append({"file": name, **entry})
         manifest[pid] = entries
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
