@@ -17,6 +17,7 @@
   {% for g in groups %}<button type="button" class="chip" role="tab" data-filter="{{ g.id }}" aria-selected="false">{{ g.name }} <span class="chip-count">{{ g.places | length }}</span></button>{% endfor %}
 </div>
 
+<div class="attraction-sections">
 {% for g in groups %}
 <section class="attraction-group" id="cat-{{ g.id }}" data-category="{{ g.id }}">
   <h2>{{ g.name }}</h2>
@@ -51,5 +52,6 @@
   </div>
 </section>
 {% endfor %}
+</div>
 <p class="small muted products-note">운영시간은 계절·행사·공휴일에 따라 달라질 수 있어요. 방문 전에 공식 홈페이지나 구글 지도에서 확인해주세요. 평점은 우리 가족의 추천 점수(5점 만점)예요.</p>
 {% endblock %}

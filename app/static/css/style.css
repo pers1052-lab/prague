@@ -389,7 +389,8 @@ form.stack .picker-search .btn { align-self: stretch; }
 .product-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .product-filter .chip { cursor: pointer; font-family: var(--sans); }
 .product-filter .chip[aria-pressed="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); }
-.product-category + .product-category { margin-top: 36px; }
+/* Spacing via gap, so a category hidden by the filter leaves no extra space above the next one */
+.product-list { display: flex; flex-direction: column; gap: 36px; }
 .product-category h2 { margin: 0 0 4px; }
 .category-intro { margin: 0 0 14px; }
 .product-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 20px; margin-bottom: 14px; }
@@ -466,7 +467,7 @@ form.stack .image-field input[type="file"] { padding: 8px; }
 /* ---------- 추천관광지 ---------- */
 .product-filter .chip[aria-selected="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); }
 .chip-count { font-size: 0.8em; opacity: 0.7; margin-left: 2px; }
-.attraction-group + .attraction-group { margin-top: 40px; }
+.attraction-sections { display: flex; flex-direction: column; gap: 40px; }
 .attraction-group h2 { margin: 0 0 4px; }
 .attraction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .attraction-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; }
