@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}관리자 · 종류 {{ '수정' if cat else '추가' }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="small"><a href="/admin/products">상품·가게 관리로 돌아가기</a></p>
+  <div class="page-head"><h1>종류 {{ '수정' if cat else '추가' }}</h1></div>
+  <div class="panel">
+    <form class="stack" method="post">
+      <div>
+        <label for="name">종류 이름</label>
+        <input id="name" type="text" name="name" required maxlength="60" value="{{ values.name }}" placeholder="예: 보헤미안 크리스탈·유리">
+      </div>
+      <div>
+        <label for="intro">소개</label>
+        <textarea id="intro" name="intro" maxlength="500" placeholder="이 종류를 한두 문장으로 소개해주세요.">{{ values.intro or '' }}</textarea>
+      </div>
+      <div>
+        <label for="sort_order">순서</label>
+        <input id="sort_order" type="number" name="sort_order" value="{{ values.sort_order }}">
+      </div>
+      <p class="hint">숫자가 작을수록 앞에 나와요.</p>
+      <div class="actions">
+        <button class="btn" type="submit">저장</button>
+        <a class="btn secondary" href="/admin/products">취소</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,8 +1,8 @@
 """대표상품: 체코에서 사 갈 만한 상품을 종류별로 정리하고, 각 상품을 파는 프라하 현지 가게를 연결합니다.
 
-데이터는 아래 CATEGORIES / SHOPS에 있고, 서버가 켜질 때 SEED_VERSION이 DB에 저장된 값과 다르면
-DB(product_categories, products, shops, product_shops)를 이 내용으로 새로 채웁니다.
-내용을 고치면 SEED_VERSION을 올려주세요.
+아래 CATEGORIES / SHOPS는 처음 한 번만 DB(product_categories, products, shops, product_shops)에
+넣는 초기 데이터입니다. 그 뒤로는 관리자 화면(/admin/products)에서 추가·수정·삭제한 내용이 DB에 남고,
+서버를 다시 켜도 덮어쓰지 않습니다.
 
 가게 좌표는 주소를 기준으로 한 대략적인 위치입니다. 화면에는 정확한 길찾기를 위해
 가게 이름과 주소로 검색하는 구글 지도 링크를 함께 보여줍니다.
@@ -104,10 +104,10 @@ def _meta(conn, key):
 
 
 def seed():
-    """Fill the product tables when SEED_VERSION changed. Returns True when it wrote."""
+    """Fill the product tables the first time only; later the admin pages own the data. True when it wrote."""
     conn = dbmod.get_conn()
     try:
-        if _meta(conn, "products_seed_version") == SEED_VERSION:
+        if _meta(conn, "products_seed_version"):
             return False
         for table in ("product_shops", "products", "product_categories", "shops"):
             conn.execute(f"DELETE FROM {table}")

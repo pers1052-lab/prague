@@ -32,7 +32,7 @@ uvicorn app.main:app --reload --reload-dir app --env-file .env --port 8000
 | 장소공유 목록 / 등록 / 상세 | `/places`, `/places/new`, `/places/{id}` |
 | 리뷰/평점 | 장소 상세 페이지 내 |
 | 즐겨찾기 | 장소 상세 페이지 버튼, 목록은 `/favorites` |
-| 대표상품 | `/products` (종류별 체코 상품 + 파는 가게 지도, 데이터는 `app/products_data.py`) |
+| 대표상품 | `/products` (종류별 체코 상품 + 파는 가게 지도). 관리자는 `/admin/products`에서 종류·상품·가게 추가/수정/삭제 |
 | 문의하기(이메일) | `/inquiry` |
 | 교통정보 | `/transit` (트램·지하철 노선 지도, 정류장 검색) |
 

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "_admin_icons.html" as admin %}
+{% block title %}관리자 · 상품·가게{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>관리자</h1>
+  <p class="subtitle">[대표상품] 화면의 상품 종류, 상품, 가게를 관리합니다. 저장하면 바로 사이트에 반영돼요.</p>
+</div>
+{% include "_admin_tabs.html" %}
+
+<div class="panel">
+  <div class="admin-section-head">
+    <h2>종류 · 상품</h2>
+    <div class="actions"><a class="btn secondary" href="/admin/products/categories/new">+ 종류 추가</a></div>
+  </div>
+  {% for c in categories %}
+  <div class="admin-category">
+    <div class="admin-row-head">
+      <div><strong>{{ c.name }}</strong> <span class="muted small">순서 {{ c.sort_order }} · 상품 {{ c.products | length }}개</span></div>
+      <div class="inquiry-meta">
+        <a class="small" href="/admin/products/items/new?category={{ c.id }}">+ 상품 추가</a>
+        {{ admin.edit('/admin/products/categories/%s/edit' % c.id, '종류 수정') }}
+        {{ admin.delete('/admin/products/categories/%s/delete' % c.id, '종류 삭제', '이 종류를 삭제할까요? 상품이 남아 있으면 삭제되지 않아요.') }}
+      </div>
+    </div>
+    {% if c.products %}
+    <ul class="admin-items">
+      {% for p in c.products %}
+      <li>
+        <div>
+          <span>{{ p.name }}</span>{% if p.name_local %} <span class="muted small" lang="cs">{{ p.name_local }}</span>{% endif %}
+          <div class="small {{ 'muted' if p.shop_names else 'warn' }}">{{ '파는 곳: ' ~ (p.shop_names | join(', ')) if p.shop_names else '연결된 가게가 없어요' }}</div>
+        </div>
+        <div class="inquiry-meta">
+          {{ admin.edit('/admin/products/items/%s/edit' % p.id, '상품 수정') }}
+          {{ admin.delete('/admin/products/items/%s/delete' % p.id, '상품 삭제', '이 상품을 삭제할까요? 되돌릴 수 없어요.') }}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted small">아직 상품이 없어요.</p>{% endif %}
+  </div>
+  {% else %}
+  <p class="muted">아직 종류가 없어요. 먼저 종류를 추가해주세요.</p>
+  {% endfor %}
+</div>
+
+<div class="panel">
+  <div class="admin-section-head">
+    <h2>가게 {{ shops | length }}곳</h2>
+    <div class="actions"><a class="btn secondary" href="/admin/products/shops/new">+ 가게 추가</a></div>
+  </div>
+  <ul class="admin-items">
+    {% for s in shops %}
+    <li>
+      <div>
+        <strong>{{ s.name }}</strong> <span class="muted small">{{ s.area }}</span>
+        <div class="small muted">{{ s.address }}</div>
+        <div class="small {{ 'muted' if s.product_names else 'warn' }}">{{ '파는 상품: ' ~ (s.product_names | join(', ')) if s.product_names else '연결된 상품이 없어 [대표상품] 화면에 나오지 않아요' }}</div>
+      </div>
+      <div class="inquiry-meta">
+        {{ admin.edit('/admin/products/shops/%s/edit' % s.id, '가게 수정') }}
+        {{ admin.delete('/admin/products/shops/%s/delete' % s.id, '가게 삭제', '이 가게를 삭제할까요? 상품과의 연결도 함께 지워져요.') }}
+      </div>
+    </li>
+    {% else %}
+    <li class="muted">아직 가게가 없어요.</li>
+    {% endfor %}
+  </ul>
+</div>
+<p class="small muted"><a href="/products">대표상품 화면 보기 →</a></p>
+{% endblock %}

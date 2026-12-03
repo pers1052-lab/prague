@@ -18,6 +18,7 @@ from .inquiry_router import routes as inquiry_routes
 from .transit_router import routes as transit_routes
 from .products_router import routes as products_routes
 from .admin_router import routes as admin_routes
+from .admin_products_router import routes as admin_products_routes
 
 STATIC_DIR = pathlib.Path(__file__).resolve().parent / "static"
 
@@ -51,6 +52,7 @@ routes = [
     *transit_routes,
     *products_routes,
     *admin_routes,
+    *admin_products_routes,
     Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
 ]
 
