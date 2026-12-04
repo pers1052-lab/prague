@@ -420,8 +420,8 @@ form.stack .picker-search .btn { align-self: stretch; }
 .product-tip strong { color: var(--red); margin-right: 4px; }
 .product-ship { font-size: 0.9rem; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; margin-top: 10px; }
 .product-ship-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.product-ship p { margin: 4px 0 0; }
-.ship-label { display: inline-block; min-width: 4.5em; font-weight: 600; color: var(--slate); margin-right: 4px; }
+.product-ship p { margin: 4px 0 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; }
+.ship-label { font-weight: 600; color: var(--slate); }
 .ship-badge { font-size: 0.78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
 .ship-ok { background: #e3f4ea; color: #1d6b3a; }
 .ship-limited { background: #fdf1d8; color: #8a5a00; }
@@ -435,7 +435,7 @@ form.stack .picker-search .btn { align-self: stretch; }
 .ship-table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
 .ship-table th, .ship-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ship-table td:first-child { white-space: nowrap; }
-@media (max-width: 560px) { .ship-label { display: block; margin-bottom: 2px; } }
+@media (max-width: 560px) { .product-ship p { grid-template-columns: 1fr; gap: 2px; } }
 .shop-list-title { font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin: 12px 0 6px; }
 .shop-list { list-style: none; margin: 0; padding: 0; }
 .shop-list li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
