@@ -1,5 +1,5 @@
 """다국어(한국어·영어). 화면 문구는 한국어 문장을 키로 쓰는 번역 사전(app/locales/<lang>.json)에서 찾고,
-없으면 한국어 그대로 보여줍니다. 언어는 쿠키(lang) → 브라우저 언어(Accept-Language) → 한국어 순으로 정합니다.
+없으면 한국어 그대로 보여줍니다. 언어는 메뉴에서 고른 쿠키(lang)를 따르고, 없으면 한국어입니다.
 
 - 템플릿: {{ _("여행일지") }}, 값이 들어가는 문장은 {{ _("{n}곳", n=3) }} (사전에도 "{n}곳": "{n} places")
 - 파이썬: tr(request, "...")
@@ -43,11 +43,9 @@ def lang_of(request):
     return getattr(request.state, "lang", DEFAULT_LANG)
 
 
-def pick_lang(cookie_value, accept_language):
-    if cookie_value in LANGS:
-        return cookie_value
-    first = (accept_language or "").split(",")[0].strip().lower()[:2]
-    return first if first in LANGS else DEFAULT_LANG
+def pick_lang(cookie_value, accept_language=None):
+    """The language chosen with the menu switch, else Korean (the browser's language is not used)."""
+    return cookie_value if cookie_value in LANGS else DEFAULT_LANG
 
 
 def localize(obj, lang):
