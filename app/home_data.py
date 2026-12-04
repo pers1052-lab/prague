@@ -1,5 +1,6 @@
 """첫 페이지 소개 카드에 넣을 실제 숫자와 대표 항목 (DB와 여행일지에서 바로 뽑아서 데이터가 바뀌면 함께 바뀝니다)."""
 from . import db as dbmod
+from .i18n import localize_rows
 from .attractions_data import CATEGORIES as ATTRACTION_CATEGORIES
 from .journal_data import DAYS
 
@@ -15,14 +16,15 @@ def _rows(conn, sql, params=()):
     return [dict(r) for r in conn.execute(sql, params).fetchall()]
 
 
-def stats():
+def stats(lang="ko"):
     out = {"journal": _journal()}
     conn = dbmod.get_conn()
     try:
         # Each block on its own, so one missing table never breaks the home page
         try:
             counts = {r["category"]: r["n"] for r in _rows(conn, "SELECT category, COUNT(*) AS n FROM attractions GROUP BY category")}
-            top = _rows(conn, "SELECT name FROM attractions WHERE rating IS NOT NULL ORDER BY rating DESC, sort_order LIMIT 4")
+            top = localize_rows(_rows(conn, "SELECT id, name FROM attractions WHERE rating IS NOT NULL ORDER BY rating DESC, sort_order LIMIT 4"),
+                                "attraction", ["name"], lang)
             out["attractions"] = {
                 "total": sum(counts.values()),
                 "categories": [(cid, name, counts.get(cid, 0)) for cid, name, _ in ATTRACTION_CATEGORIES if counts.get(cid)],
@@ -39,7 +41,7 @@ def stats():
         except Exception:
             out["transit"] = None
         try:
-            cats = _rows(conn, "SELECT name FROM product_categories ORDER BY sort_order")
+            cats = localize_rows(_rows(conn, "SELECT id, name FROM product_categories ORDER BY sort_order"), "product_category", ["name"], lang)
             out["products"] = {
                 "categories": [r["name"] for r in cats],
                 "products": _rows(conn, "SELECT COUNT(*) AS n FROM products")[0]["n"],

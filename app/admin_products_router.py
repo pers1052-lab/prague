@@ -5,6 +5,7 @@ from starlette.responses import RedirectResponse
 from starlette.routing import Route
 
 from . import db as dbmod
+from . import i18n
 from . import storage
 from .admin_router import require_admin
 from .places_router import parse_coords
@@ -98,24 +99,27 @@ async def category_form(request):
         if cid and not cat:
             return _back("")
         values = dict(cat) if cat else {"name": "", "intro": "", "sort_order": _next_order(conn, "product_categories")}
+        ctx = {"active": "admin", "user": user, "cat": cat, "values": values, **i18n.en_form_context(conn, "product_category", cid)}
         if request.method == "POST":
             form = await request.form()
             values = {"name": _text(form, "name", 60), "intro": _text(form, "intro"), "sort_order": _order(form, values["sort_order"])}
+            ctx.update(values=values, en=i18n.read_en_form(form, "product_category"))
             if not values["name"]:
-                return templates.TemplateResponse(request, "admin_category_form.html", {
-                    "active": "admin", "user": user, "cat": cat, "values": values,
-                    "flash": "종류 이름을 입력해주세요.", "flash_type": "error"})
+                ctx.update(flash="종류 이름을 입력해주세요.", flash_type="error")
+                return templates.TemplateResponse(request, "admin_category_form.html", ctx)
             if cat:
                 conn.execute("UPDATE product_categories SET name=?, intro=?, sort_order=? WHERE id=?",
                              (values["name"], values["intro"], values["sort_order"], cid))
             else:
+                cid = _new_id("cat")
                 conn.execute("INSERT INTO product_categories (id, name, intro, sort_order) VALUES (?,?,?,?)",
-                             (_new_id("cat"), values["name"], values["intro"], values["sort_order"]))
+                             (cid, values["name"], values["intro"], values["sort_order"]))
+            i18n.set_texts(conn, "product_category", cid, "en", ctx["en"])
             conn.commit()
             return _back("saved")
     finally:
         conn.close()
-    return templates.TemplateResponse(request, "admin_category_form.html", {"active": "admin", "user": user, "cat": cat, "values": values})
+    return templates.TemplateResponse(request, "admin_category_form.html", ctx)
 
 
 async def category_delete(request):
@@ -128,6 +132,7 @@ async def category_delete(request):
         if conn.execute("SELECT 1 FROM products WHERE category_id=?", (cid,)).fetchone():
             return _back("category_not_empty")
         conn.execute("DELETE FROM product_categories WHERE id=?", (cid,))
+        i18n.delete_texts(conn, "product_category", cid)
         conn.commit()
     finally:
         conn.close()
@@ -184,7 +189,7 @@ async def product_form(request):
         values = dict(product) if product else {"category_id": default_cat, "name": "", "name_local": "", "description": "",
                                                 "tip": "", "sort_order": _next_order(conn, "products", "WHERE category_id=?", (default_cat,))}
         ctx = {"active": "admin", "user": user, "product": product, "categories": cats, "shops": shops, "linked": set(linked),
-               "values": values, "images": images, "max_images": MAX_IMAGES}
+               "values": values, "images": images, "max_images": MAX_IMAGES, **i18n.en_form_context(conn, "product", pid)}
         if request.method == "POST":
             form = await request.form()
             valid_cats = {c["id"] for c in cats}
@@ -196,7 +201,7 @@ async def product_form(request):
                 "sort_order": _order(form, values["sort_order"]),
             }
             chosen = [s for s in form.getlist("shops") if s in valid_shops]
-            ctx.update(values=values, linked=set(chosen))
+            ctx.update(values=values, linked=set(chosen), en=i18n.read_en_form(form, "product"))
             error = "상품 이름을 입력해주세요." if not values["name"] else "종류를 골라주세요." if not values["category_id"] else None
             new_images, image_error = await _read_new_images(form)
             kept = len(images) - len({str(i) for i in form.getlist("delete_image")} & {str(img["id"]) for img in images})
@@ -214,6 +219,7 @@ async def product_form(request):
                 pid = _new_id("prod")
                 conn.execute("INSERT INTO products (id, category_id, name, name_local, description, tip, sort_order) VALUES (?,?,?,?,?,?,?)", (pid, *row))
             _set_links(conn, "product_id", pid, chosen)
+            i18n.set_texts(conn, "product", pid, "en", ctx["en"])
             removed = _apply_images(conn, pid, form, new_images, images)
             conn.commit()
             for path in removed:
@@ -235,6 +241,7 @@ async def product_delete(request):
         conn.execute("DELETE FROM product_images WHERE product_id=?", (pid,))
         conn.execute("DELETE FROM product_shops WHERE product_id=?", (pid,))
         conn.execute("DELETE FROM products WHERE id=?", (pid,))
+        i18n.delete_texts(conn, "product", pid)
         conn.commit()
     finally:
         conn.close()
@@ -259,7 +266,8 @@ async def shop_form(request):
                                 JOIN product_categories c ON c.id = p.category_id ORDER BY c.sort_order, p.sort_order""").fetchall()
         linked = [r["product_id"] for r in conn.execute("SELECT product_id FROM product_shops WHERE shop_id=?", (sid,)).fetchall()] if sid else []
         values = dict(shop) if shop else {"name": "", "area": "", "address": "", "note": "", "lat": None, "lng": None}
-        ctx = {"active": "admin", "user": user, "shop": shop, "products": prods, "linked": set(linked), "values": values}
+        ctx = {"active": "admin", "user": user, "shop": shop, "products": prods, "linked": set(linked), "values": values,
+               **i18n.en_form_context(conn, "shop", sid)}
         if request.method == "POST":
             form = await request.form()
             coords = parse_coords(form)
@@ -267,7 +275,7 @@ async def shop_form(request):
             chosen = [p for p in form.getlist("products") if p in valid]
             values = {"name": _text(form, "name", 80), "area": _text(form, "area", 80), "address": _text(form, "address", 200),
                       "note": _text(form, "note", 500), "lat": coords[0] if coords else None, "lng": coords[1] if coords else None}
-            ctx.update(values=values, linked=set(chosen))
+            ctx.update(values=values, linked=set(chosen), en=i18n.read_en_form(form, "shop"))
             error = ("가게 이름을 입력해주세요." if not values["name"] else "주소를 입력해주세요." if not values["address"]
                      else "지도에서 가게 위치를 표시해주세요." if not coords else None)
             if error:
@@ -280,6 +288,7 @@ async def shop_form(request):
                 sid = _new_id("shop")
                 conn.execute("INSERT INTO shops (id, name, area, address, lat, lng, note) VALUES (?,?,?,?,?,?,?)", (sid, *row))
             _set_links(conn, "shop_id", sid, chosen)
+            i18n.set_texts(conn, "shop", sid, "en", ctx["en"])
             conn.commit()
             return _back("saved")
     finally:
@@ -296,6 +305,7 @@ async def shop_delete(request):
     try:
         conn.execute("DELETE FROM product_shops WHERE shop_id=?", (sid,))
         conn.execute("DELETE FROM shops WHERE id=?", (sid,))
+        i18n.delete_texts(conn, "shop", sid)
         conn.commit()
     finally:
         conn.close()

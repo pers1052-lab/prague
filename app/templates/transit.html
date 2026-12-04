@@ -1,30 +1,30 @@
 {% extends "base.html" %}
-{% block title %}교통정보{% endblock %}
+{% block title %}{{ _("교통정보") }}{% endblock %}
 {% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/transit-lines.js') }}" defer></script><script src="{{ asset('js/transit-search.js') }}" defer></script>{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>프라하 대중교통 안내</h1>
-  <p class="subtitle">트램, 지하철, 버스가 하나의 티켓으로 통합 운영됩니다.</p>
+  <h1>{{ _("프라하 대중교통 안내") }}</h1>
+  <p class="subtitle">{{ _("트램, 지하철, 버스가 하나의 티켓으로 통합 운영됩니다.") }}</p>
 </div>
 
 <div class="panel">
-  <h2>티켓 종류</h2>
+  <h2>{{ _("티켓 종류") }}</h2>
   <table class="transit">
-    <tr><th>종류</th><th>유효시간</th><th>참고</th></tr>
-    <tr><td>단기권 (30분)</td><td>30분</td><td>환승 없이 짧은 구간 이동 시</td></tr>
-    <tr><td>기본권 (90분)</td><td>90분</td><td>환승 포함, 가장 일반적으로 사용</td></tr>
-    <tr><td>1일권</td><td>24시간</td><td>하루 여러 번 이동 시 유리</td></tr>
-    <tr><td>3일권</td><td>72시간</td><td>장기 체류 여행자에게 추천</td></tr>
+    <tr><th>{{ _("종류") }}</th><th>{{ _("유효시간") }}</th><th>{{ _("참고") }}</th></tr>
+    <tr><td>{{ _("단기권 (30분)") }}</td><td>{{ _("30분") }}</td><td>{{ _("환승 없이 짧은 구간 이동 시") }}</td></tr>
+    <tr><td>{{ _("기본권 (90분)") }}</td><td>{{ _("90분") }}</td><td>{{ _("환승 포함, 가장 일반적으로 사용") }}</td></tr>
+    <tr><td>{{ _("1일권") }}</td><td>{{ _("24시간") }}</td><td>{{ _("하루 여러 번 이동 시 유리") }}</td></tr>
+    <tr><td>{{ _("3일권") }}</td><td>{{ _("72시간") }}</td><td>{{ _("장기 체류 여행자에게 추천") }}</td></tr>
   </table>
-  <p class="small muted" style="margin:16px 0 0;">티켓은 정류장 자동판매기, PID Lítačka 앱, 편의점(Trafika)에서 구매 가능합니다. 탑승 후 노란색 펀칭기에 반드시 개시(validate)해야 합니다.</p>
+  <p class="small muted" style="margin:16px 0 0;">{{ _("티켓은 정류장 자동판매기, PID Lítačka 앱, 편의점(Trafika)에서 구매 가능합니다. 탑승 후 노란색 펀칭기에 반드시 개시(validate)해야 합니다.") }}</p>
 </div>
 
 <div class="panel stop-search" id="stop-search">
-  <h2>정류장 검색</h2>
-  <p class="small muted">트램·지하철 정류장을 체코어나 한글로 찾아보세요. 체코어 특수문자는 빼고 써도 돼요 (예: Mustek, 무스텍, namesti miru).</p>
+  <h2>{{ _("정류장 검색") }}</h2>
+  <p class="small muted">{{ _("트램·지하철 정류장을 체코어나 한글로 찾아보세요. 체코어 특수문자는 빼고 써도 돼요 (예: Mustek, 무스텍, namesti miru).") }}</p>
   <form class="stop-search-form" role="search" onsubmit="return false">
-    <label for="stop-q" class="visually-hidden">정류장 이름</label>
-    <input id="stop-q" type="search" placeholder="정류장 이름 입력" autocomplete="off" enterkeyhint="search">
+    <label for="stop-q" class="visually-hidden">{{ _("정류장 이름") }}</label>
+    <input id="stop-q" type="search" placeholder="{{ _("정류장 이름 입력") }}" autocomplete="off" enterkeyhint="search">
   </form>
   <p class="small muted stop-search-status" aria-live="polite"></p>
   <ul class="stop-results"></ul>
@@ -39,11 +39,11 @@
         <div class="small muted line-sub"></div>
       </div>
     </div>
-    <div class="line-dirs" role="tablist" aria-label="운행 방향"></div>
+    <div class="line-dirs" role="tablist" aria-label="{{ _("운행 방향") }}"></div>
     <div class="line-body">
       <div class="line-map-wrap">
         <div class="line-map" role="region" aria-label="{{ map_label }}"></div>
-        <p class="line-map-error small muted" hidden>지도를 불러오지 못했어요. 새로고침하거나 잠시 후 다시 열어주세요. 정류장 목록은 오른쪽(아래)에서 볼 수 있어요.</p>
+        <p class="line-map-error small muted" hidden>{{ _("지도를 불러오지 못했어요. 새로고침하거나 잠시 후 다시 열어주세요. 정류장 목록은 오른쪽(아래)에서 볼 수 있어요.") }}</p>
       </div>
       <ol class="line-stops"></ol>
     </div>
@@ -51,37 +51,37 @@
   <p class="small muted line-source"></p>
 {% endmacro %}
 
-<div class="panel line-panel" id="trams" data-src="{{ lines_url }}" data-set="routes" data-hash="tram" data-unit="번 트램">
-  <h2>트램 노선</h2>
-  <p class="small muted">번호를 누르면 지도에 이동 경로가, 옆에 정류장이 순서대로 나와요. 지금 운행 중인 노선만 보여줍니다.</p>
-  <div class="line-tabs" role="tablist" aria-label="트램 종류" hidden>
+<div class="panel line-panel" id="trams" data-src="{{ lines_url }}" data-set="routes" data-hash="tram" data-title="{{ _('{n}번 트램') }}" data-title-night="{{ _('{n}번 야간 트램') }}">
+  <h2>{{ _("트램 노선") }}</h2>
+  <p class="small muted">{{ _("번호를 누르면 지도에 이동 경로가, 옆에 정류장이 순서대로 나와요. 지금 운행 중인 노선만 보여줍니다.") }}</p>
+  <div class="line-tabs" role="tablist" aria-label="{{ _("트램 종류") }}" hidden>
     <button type="button" role="tab" class="line-tab" data-kind="day" aria-selected="true">
-      <span class="line-tab-title">☀ 주간 트램 <span class="line-count" data-count="day"></span></span>
-      <span class="line-tab-sub">새벽 ~ 자정</span>
+      <span class="line-tab-title">{{ _("☀ 주간 트램") }} <span class="line-count" data-count="day"></span></span>
+      <span class="line-tab-sub">{{ _("새벽 ~ 자정") }}</span>
     </button>
     <button type="button" role="tab" class="line-tab" data-kind="night" aria-selected="false">
-      <span class="line-tab-title">☾ 야간 트램 <span class="line-count" data-count="night"></span></span>
-      <span class="line-tab-sub">자정 ~ 새벽</span>
+      <span class="line-tab-title">{{ _("☾ 야간 트램") }} <span class="line-count" data-count="night"></span></span>
+      <span class="line-tab-sub">{{ _("자정 ~ 새벽") }}</span>
     </button>
   </div>
-  <div class="line-picker" aria-live="polite"><p class="muted">노선 정보를 불러오는 중…</p></div>
-  {{ line_detail("트램 경로 지도") }}
+  <div class="line-picker" aria-live="polite"><p class="muted">{{ _("노선 정보를 불러오는 중…") }}</p></div>
+  {{ line_detail(_("트램 경로 지도")) }}
 </div>
 
-<div class="panel line-panel" id="metro" data-src="{{ lines_url }}" data-set="metro" data-hash="metro" data-unit="선 지하철">
-  <h2>지하철 노선</h2>
-  <p class="small muted">노선을 누르면 지도에 이동 경로가, 옆에 역이 순서대로 나와요. 새벽 5시 무렵부터 자정 무렵까지 운행합니다.</p>
-  <div class="line-picker" aria-live="polite"><p class="muted">노선 정보를 불러오는 중…</p></div>
-  {{ line_detail("지하철 경로 지도") }}
+<div class="panel line-panel" id="metro" data-src="{{ lines_url }}" data-set="metro" data-hash="metro" data-title="{{ _('{n}선 지하철') }}">
+  <h2>{{ _("지하철 노선") }}</h2>
+  <p class="small muted">{{ _("노선을 누르면 지도에 이동 경로가, 옆에 역이 순서대로 나와요. 새벽 5시 무렵부터 자정 무렵까지 운행합니다.") }}</p>
+  <div class="line-picker" aria-live="polite"><p class="muted">{{ _("노선 정보를 불러오는 중…") }}</p></div>
+  {{ line_detail(_("지하철 경로 지도")) }}
 </div>
 
 <div class="panel">
-  <h2>이용 팁</h2>
+  <h2>{{ _("이용 팁") }}</h2>
   <ul class="tips">
-    <li>공항에서 시내까지는 119번 버스 + 지하철 A선 조합이 저렴하고 빠릅니다.</li>
-    <li>프라하성은 22번 트램으로 Pražský hrad(프라하성) 정류장에서 내리면 가깝습니다.</li>
-    <li>자정 무렵부터 새벽까지는 지하철이 다니지 않고 91~99번 나이트 트램이 운행됩니다.</li>
-    <li>PID Lítačka 공식 앱에서 실시간 노선과 티켓 구매가 모두 가능합니다.</li>
+    <li>{{ _("공항에서 시내까지는 119번 버스 + 지하철 A선 조합이 저렴하고 빠릅니다.") }}</li>
+    <li>{{ _("프라하성은 22번 트램으로 Pražský hrad(프라하성) 정류장에서 내리면 가깝습니다.") }}</li>
+    <li>{{ _("자정 무렵부터 새벽까지는 지하철이 다니지 않고 91~99번 나이트 트램이 운행됩니다.") }}</li>
+    <li>{{ _("PID Lítačka 공식 앱에서 실시간 노선과 티켓 구매가 모두 가능합니다.") }}</li>
   </ul>
 </div>
 {% endblock %}

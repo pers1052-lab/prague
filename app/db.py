@@ -150,6 +150,16 @@ CREATE TABLE IF NOT EXISTS attractions (
     sort_order INTEGER NOT NULL
 );
 
+-- Translations of DB content (attractions, products, shops, ...) per language
+CREATE TABLE IF NOT EXISTS i18n_text (
+    entity TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    field TEXT NOT NULL,
+    lang TEXT NOT NULL,
+    value TEXT NOT NULL,
+    PRIMARY KEY (entity, entity_id, field, lang)
+);
+
 CREATE TABLE IF NOT EXISTS site_meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

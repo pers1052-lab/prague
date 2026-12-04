@@ -5,6 +5,7 @@ from starlette.responses import RedirectResponse
 from starlette.routing import Route
 
 from . import db as dbmod
+from . import i18n
 from . import storage
 from .admin_products_router import MAX_IMAGE_BYTES, _order, _text
 from .admin_router import require_admin
@@ -48,7 +49,8 @@ async def place_form(request):
         values = dict(place) if place else {"category": cat, "name": "", "name_local": "", "description": "", "transit": "", "hours": "",
                                             "rating": None, "address": "", "photo_path": None, "photo_credit": "", "photo_license": "",
                                             "photo_source": "", "sort_order": counts.get(cat, 0)}
-        ctx = {"active": "admin", "user": user, "place": place, "values": values, "categories": CATEGORIES, "counts": counts, "max_per": MAX_PER_CATEGORY}
+        ctx = {"active": "admin", "user": user, "place": place, "values": values, "categories": CATEGORIES, "counts": counts, "max_per": MAX_PER_CATEGORY,
+               **i18n.en_form_context(conn, "attraction", pid)}
         if request.method == "POST":
             form = await request.form()
             new = {
@@ -61,6 +63,7 @@ async def place_form(request):
                 "photo_path": values.get("photo_path"),
             }
             ctx["values"] = new
+            ctx["en"] = en = i18n.read_en_form(form, "attraction")
             moving_in = not place or place["category"] != new["category"]
             photo = form.get("photo")
             content = await photo.read() if getattr(photo, "filename", None) else None
@@ -90,7 +93,9 @@ async def place_form(request):
             if place:
                 conn.execute(f"UPDATE attractions SET {', '.join(c + '=?' for c in cols)} WHERE id=?", (*row, pid))
             else:
-                conn.execute(f"INSERT INTO attractions (id, {', '.join(cols)}) VALUES (?{',?' * len(cols)})", (f"spot_{uuid.uuid4().hex[:10]}", *row))
+                pid = f"spot_{uuid.uuid4().hex[:10]}"
+                conn.execute(f"INSERT INTO attractions (id, {', '.join(cols)}) VALUES (?{',?' * len(cols)})", (pid, *row))
+            i18n.set_texts(conn, "attraction", pid, "en", en)
             conn.commit()
             if old_photo and old_photo != new["photo_path"]:
                 storage.delete_photo(old_photo)  # only removes uploads; journal and bundled photos stay
@@ -108,6 +113,7 @@ async def place_delete(request):
     try:
         row = conn.execute("SELECT photo_path FROM attractions WHERE id=?", (request.path_params["pid"],)).fetchone()
         conn.execute("DELETE FROM attractions WHERE id=?", (request.path_params["pid"],))
+        i18n.delete_texts(conn, "attraction", request.path_params["pid"])
         conn.commit()
     finally:
         conn.close()

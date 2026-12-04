@@ -1,0 +1,15 @@
+{# English versions of the text fields; empty ones fall back to Korean on the English site #}
+<fieldset class="check-list en-fields" lang="en">
+  <legend>English (영어 사이트에 표시)</legend>
+  <p class="hint">비워두면 영어 화면에서도 한국어 내용이 그대로 보여요.</p>
+  {% for field, label, limit, multiline in en_fields %}
+  <div>
+    <label for="en_{{ field }}">{{ label }} (English)</label>
+    {% if multiline %}
+    <textarea id="en_{{ field }}" name="en_{{ field }}" maxlength="{{ limit }}">{{ en.get(field, '') }}</textarea>
+    {% else %}
+    <input id="en_{{ field }}" type="text" name="en_{{ field }}" maxlength="{{ limit }}" value="{{ en.get(field, '') }}">
+    {% endif %}
+  </div>
+  {% endfor %}
+</fieldset>

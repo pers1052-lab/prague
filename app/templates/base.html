@@ -1,34 +1,40 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="{{ lang }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}프라하 가족여행 가이드{% endblock %}</title>
+<title>{% block title %}{{ _("프라하 가족여행 가이드") }}{% endblock %}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<script>
+  // Language for scripts: T("한국어 문장", {n: 3}) returns the translation (or the Korean text) with {n} filled in
+  window.LANG = {{ lang | tojson }};
+  window.I18N = {{ js_i18n | tojson }};
+  window.T = (s, v) => { let o = window.I18N[s] || s; for (const k in (v || {})) o = o.split('{' + k + '}').join(v[k]); return o; };
+</script>
 {% block head %}{% endblock %}
 </head>
 <body>
 <header class="site-header">
   <div class="masthead">
-    <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+    <button type="button" class="menu-toggle" aria-label="{{ _("메뉴 열기") }}" aria-controls="drawer" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="/" aria-label="프라하 가족여행 홈">
+    <a class="brand" href="/" aria-label="{{ _("프라하 가족여행 홈") }}">
       <span class="brand-latin">Praha</span>
-      <span class="brand-ko">프라하 가족여행</span>
+      <span class="brand-ko">{{ _("프라하 가족여행") }}</span>
     </a>
   </div>
   <nav class="main-nav">
-    <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">여행일지</a>
-    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">추천관광지</a>
-    <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">교통정보</a>
-    <a href="/products" class="{{ 'active' if active=='products' else '' }}">대표상품</a>
-    <a href="/places" class="{{ 'active' if active=='places' else '' }}">장소공유</a>
-    <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">문의하기</a>
-    {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">즐겨찾기</a>{% endif %}
+    <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">{{ _("여행일지") }}</a>
+    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">{{ _("추천관광지") }}</a>
+    <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">{{ _("교통정보") }}</a>
+    <a href="/products" class="{{ 'active' if active=='products' else '' }}">{{ _("대표상품") }}</a>
+    <a href="/places" class="{{ 'active' if active=='places' else '' }}">{{ _("장소공유") }}</a>
+    <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">{{ _("문의하기") }}</a>
+    {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">{{ _("즐겨찾기") }}</a>{% endif %}
   </nav>
   <script>
     // Phones: the menu scrolls sideways; keep the current page's item in view
@@ -36,31 +42,38 @@
       if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();
   </script>
 </header>
-<dialog id="drawer" class="drawer" aria-label="전체 메뉴">
+<dialog id="drawer" class="drawer" aria-label="{{ _("전체 메뉴") }}">
   <div class="drawer-head">
-    <a class="brand" href="/"><span class="brand-latin">Praha</span><span class="brand-ko">프라하 가족여행</span></a>
-    <button type="button" class="drawer-close" aria-label="메뉴 닫기">✕</button>
+    <a class="brand" href="/"><span class="brand-latin">Praha</span><span class="brand-ko">{{ _("프라하 가족여행") }}</span></a>
+    <button type="button" class="drawer-close" aria-label="{{ _("메뉴 닫기") }}">✕</button>
   </div>
   <nav class="drawer-nav">
-    <a href="/" class="{{ 'active' if active=='home' else '' }}">홈</a>
-    <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">여행일지</a>
-    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">추천관광지</a>
-    <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">교통정보</a>
-    <a href="/products" class="{{ 'active' if active=='products' else '' }}">대표상품</a>
-    <a href="/places" class="{{ 'active' if active=='places' else '' }}">장소공유</a>
-    <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">문의하기</a>
-    {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">즐겨찾기</a>{% endif %}
-    {% if is_admin(user) %}<a href="/admin" class="{{ 'active' if active=='admin' else '' }}">관리자</a>{% endif %}
+    <a href="/" class="{{ 'active' if active=='home' else '' }}">{{ _("홈") }}</a>
+    <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">{{ _("여행일지") }}</a>
+    <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">{{ _("추천관광지") }}</a>
+    <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">{{ _("교통정보") }}</a>
+    <a href="/products" class="{{ 'active' if active=='products' else '' }}">{{ _("대표상품") }}</a>
+    <a href="/places" class="{{ 'active' if active=='places' else '' }}">{{ _("장소공유") }}</a>
+    <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">{{ _("문의하기") }}</a>
+    {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">{{ _("즐겨찾기") }}</a>{% endif %}
+    {% if is_admin(user) %}<a href="/admin" class="{{ 'active' if active=='admin' else '' }}">{{ _("관리자") }}</a>{% endif %}
   </nav>
   <div class="drawer-account">
     {% if user %}
-      <span class="who">{{ user.nickname }}님</span>
-      <a href="/logout">로그아웃</a>
+      <span class="who">{{ _("{name}님", name=user.nickname) }}</span>
+      <a href="/logout">{{ _("로그아웃") }}</a>
     {% else %}
-      <a href="/login">로그인</a>
-      <a href="/register" class="btn">회원가입</a>
+      <a href="/login">{{ _("로그인") }}</a>
+      <a href="/register" class="btn">{{ _("회원가입") }}</a>
     {% endif %}
   </div>
+  {% set here = request.url.path ~ ('?' ~ request.url.query if request.url.query else '') %}
+  <nav class="drawer-lang" aria-label="Language / 언어">
+    <span class="drawer-lang-icon" aria-hidden="true">🌐</span>
+    {% for code, label in langs.items() %}
+    <a href="/lang/{{ code }}?next={{ here | urlencode }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == lang %} class="active" aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
 </dialog>
 <script>
 (() => {
@@ -80,14 +93,14 @@
 {% block hero %}{% endblock %}
 <main class="{% block main_class %}container{% endblock %}">
   {% if flash %}
-    <div class="flash {{ flash_type or 'ok' }}">{{ flash }}</div>
+    <div class="flash {{ flash_type or 'ok' }}">{{ _(flash) }}</div>
   {% endif %}
   {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">
   <div class="inner">
-    <span>© 2026 프라하 가족여행 가이드</span>
-    <span>문의 <a href="mailto:pers1052@gmail.com">pers1052@gmail.com</a></span>
+    <span>{{ _("© 2026 프라하 가족여행 가이드") }}</span>
+    <span>{{ _("문의") }} <a href="mailto:pers1052@gmail.com">pers1052@gmail.com</a></span>
   </div>
 </footer>
 </body>

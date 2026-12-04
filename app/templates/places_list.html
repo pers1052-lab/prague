@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}장소공유{% endblock %}
+{% block title %}{{ _("장소공유") }}{% endblock %}
 {% block content %}
 {% set detail_qs = ('?category=' ~ (selected_category | urlencode)) if selected_category in categories else '' %}
 <div class="page-head">
-  <h1>프라하 장소공유</h1>
-  <p class="subtitle">여행자들이 추천하는 프라하의 맛집, 카페, 명소, 숙소를 모아봅니다.</p>
+  <h1>{{ _("프라하 장소공유") }}</h1>
+  <p class="subtitle">{{ _("여행자들이 추천하는 프라하의 맛집, 카페, 명소, 숙소를 모아봅니다.") }}</p>
 </div>
 <div class="chips">
-  <a class="chip {{ 'active' if not selected_category else '' }}" href="/places">전체</a>
+  <a class="chip {{ 'active' if not selected_category else '' }}" href="/places">{{ _("전체") }}</a>
   {% for c in categories %}
-    <a class="chip {{ 'active' if selected_category==c else '' }}" href="/places?category={{ c }}">{{ c }}</a>
+    <a class="chip {{ 'active' if selected_category==c else '' }}" href="/places?category={{ c }}">{{ _(c) }}</a>
   {% endfor %}
-  {% if user %}<a class="btn" href="/places/new">+ 장소 등록</a>{% endif %}
+  {% if user %}<a class="btn" href="/places/new">{{ _("+ 장소 등록") }}</a>{% endif %}
 </div>
 
 {% if places %}
@@ -19,6 +19,6 @@
   {% for item in places %}{% include "_place_card.html" %}{% endfor %}
 </div>
 {% else %}
-<div class="panel">등록된 장소가 아직 없습니다. 첫 장소를 등록해보세요!</div>
+<div class="panel">{{ _("등록된 장소가 아직 없습니다. 첫 장소를 등록해보세요!") }}</div>
 {% endif %}
 {% endblock %}

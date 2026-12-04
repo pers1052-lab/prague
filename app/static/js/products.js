@@ -20,7 +20,7 @@
       const s = b.dataset;
       const m = L.marker([+s.lat, +s.lng], { title: s.name, icon: pin(false), keyboard: true })
         .bindPopup(`<strong>${esc(s.name)}</strong><br>${esc(s.address)}${s.note ? `<br><span class="popup-note">${esc(s.note)}</span>` : ''}`
-          + `<br><a href="${esc(s.maps)}" target="_blank" rel="noopener">구글 지도에서 열기 ↗</a>`,
+          + `<br><a href="${esc(s.maps)}" target="_blank" rel="noopener">${T('구글 지도에서 열기 ↗')}</a>`,
           { maxWidth: 240, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 10] })
         .on('click', () => select(card, s.shop, false))
         .addTo(map);

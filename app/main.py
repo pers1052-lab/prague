@@ -2,6 +2,7 @@ import pathlib
 import contextlib
 
 from starlette.applications import Starlette
+from starlette.middleware import Middleware
 from starlette.routing import Route, Mount
 from starlette.staticfiles import StaticFiles
 
@@ -9,6 +10,8 @@ from . import db as dbmod
 from . import seed_places
 from . import storage
 from . import home_data
+from . import i18n
+from . import content_en
 from . import transit_data
 from . import products_data
 from . import attractions_data
@@ -29,7 +32,7 @@ STATIC_DIR = pathlib.Path(__file__).resolve().parent / "static"
 
 async def home(request):
     user = get_current_user(request)
-    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user, "stats": home_data.stats()})
+    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user, "stats": home_data.stats(i18n.lang_of(request))})
 
 
 @contextlib.asynccontextmanager
@@ -43,6 +46,7 @@ async def lifespan(app):
     products_data.seed_photos()
     attractions_data.seed()
     attractions_data.fill_photos()
+    content_en.seed_english()
     try:
         transit_data.sync_from_file()
     except Exception as exc:  # the rest of the site should still start
@@ -52,6 +56,7 @@ async def lifespan(app):
 
 routes = [
     Route("/", home),
+    *i18n.routes,
     *auth_routes,
     *journal_routes,
     *places_routes,
@@ -65,4 +70,4 @@ routes = [
     Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
 ]
 
-app = Starlette(debug=False, routes=routes, lifespan=lifespan)
+app = Starlette(debug=False, routes=routes, lifespan=lifespan, middleware=[Middleware(i18n.LangMiddleware)])

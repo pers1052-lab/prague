@@ -3,28 +3,28 @@
 {% block title %}{{ place.name }}{% endblock %}
 {% block head %}{% include "_leaflet.html" %}{% endblock %}
 {% block content %}
-<p class="small"><a href="{{ back_url }}">목록으로</a></p>
+<p class="small"><a href="{{ back_url }}">{{ _("목록으로") }}</a></p>
 <div class="page-head">
-  <span class="cat">{{ place.category }}</span>
+  <span class="cat">{{ _(place.category) }}</span>
   <div class="title-row">
     <h1>{{ place.name }}</h1>
     {% if is_admin(user) %}
     <div class="admin-actions">
-      {{ admin.edit('/places/%d/edit' % place.id, '장소 수정') }}
-      {{ admin.delete('/places/%d/delete' % place.id, '장소 삭제', '이 장소와 리뷰를 모두 삭제할까요? 되돌릴 수 없어요.') }}
+      {{ admin.edit('/places/%d/edit' % place.id, _('장소 수정')) }}
+      {{ admin.delete('/places/%d/delete' % place.id, _('장소 삭제'), _('이 장소와 리뷰를 모두 삭제할까요? 되돌릴 수 없어요.')) }}
     </div>
     {% endif %}
   </div>
   <div class="detail-meta">
     {% if avg_rating %}
-      <span class="rating">★ {{ avg_rating }} <span class="muted">({{ review_count }}개 리뷰)</span></span>
+      <span class="rating">★ {{ avg_rating }} <span class="muted">({{ _("리뷰 {n}개", n=review_count) }})</span></span>
     {% else %}
-      <span class="rating none">아직 리뷰 없음</span>
+      <span class="rating none">{{ _("아직 리뷰 없음") }}</span>
     {% endif %}
     {% if user %}
     <form method="post" action="/places/{{ place.id }}/favorite{{ '?' ~ list_qs if list_qs else '' }}">
       <button class="fav-btn {{ 'active' if is_favorite else '' }}" type="submit">
-        {{ '♥ 즐겨찾기 해제' if is_favorite else '♡ 즐겨찾기 추가' }}
+        {{ _('♥ 즐겨찾기 해제') if is_favorite else _('♡ 즐겨찾기 추가') }}
       </button>
     </form>
     {% endif %}
@@ -34,15 +34,15 @@
 <div class="panel">
   {% if place.photo_path %}<img class="detail-photo" src="{{ place.photo_path }}" alt="{{ place.name }}">{% endif %}
   {% if place.description %}<p>{{ place.description }}</p>{% endif %}
-  <div class="osm-map map-embed" role="region" aria-label="{{ place.name }} 지도" data-lat="{{ place.lat }}" data-lng="{{ place.lng }}" data-zoom="16"></div>
+  <div class="osm-map map-embed" role="region" aria-label="{{ _("{name} 지도", name=place.name) }}" data-lat="{{ place.lat }}" data-lng="{{ place.lng }}" data-zoom="16"></div>
 </div>
 
 <div class="panel">
-  <h2>리뷰 {{ review_count }}개</h2>
+  <h2>{{ _("리뷰 {n}개", n=review_count) }}</h2>
   {% if user %}
   <form class="stack narrow" method="post" action="/places/{{ place.id }}/review{{ '?' ~ list_qs if list_qs else '' }}" style="margin-bottom:24px;">
     <div>
-      <label for="rating">평점</label>
+      <label for="rating">{{ _("평점") }}</label>
       <select id="rating" name="rating">
         <option value="5">★★★★★ (5)</option>
         <option value="4">★★★★ (4)</option>
@@ -52,17 +52,17 @@
       </select>
     </div>
     <div>
-      <label for="comment">후기</label>
-      <textarea id="comment" name="comment" placeholder="다녀온 소감을 남겨주세요"></textarea>
+      <label for="comment">{{ _("후기") }}</label>
+      <textarea id="comment" name="comment" placeholder="{{ _("다녀온 소감을 남겨주세요") }}"></textarea>
     </div>
     <div class="actions">
-      <button class="btn" type="submit">리뷰 등록</button>
-      <a class="btn secondary" href="{{ back_url }}">목록</a>
+      <button class="btn" type="submit">{{ _("리뷰 등록") }}</button>
+      <a class="btn secondary" href="{{ back_url }}">{{ _("목록") }}</a>
     </div>
   </form>
   {% else %}
-    <p class="muted"><a href="/login">로그인</a> 후 리뷰를 남길 수 있습니다.</p>
-    <p><a class="btn secondary" href="{{ back_url }}">목록</a></p>
+    <p class="muted"><a href="/login">{{ _("로그인") }}</a> {{ _("후 리뷰를 남길 수 있습니다.") }}</p>
+    <p><a class="btn secondary" href="{{ back_url }}">{{ _("목록") }}</a></p>
   {% endif %}
 
   {% for r in reviews %}
@@ -71,8 +71,8 @@
       <div class="rating">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</div>
       {% if is_admin(user) %}
       <div class="admin-actions">
-        {{ admin.edit('/reviews/%d/edit' % r.id, '리뷰 수정') }}
-        {{ admin.delete('/reviews/%d/delete' % r.id, '리뷰 삭제', '이 리뷰를 삭제할까요? 되돌릴 수 없어요.') }}
+        {{ admin.edit('/reviews/%d/edit' % r.id, _('리뷰 수정')) }}
+        {{ admin.delete('/reviews/%d/delete' % r.id, _('리뷰 삭제'), _('이 리뷰를 삭제할까요? 되돌릴 수 없어요.')) }}
       </div>
       {% endif %}
     </div>
@@ -80,7 +80,7 @@
     <div class="meta">{{ r.nickname }} · {{ r.created_at[:10] }}</div>
   </div>
   {% else %}
-  <p class="muted">아직 리뷰가 없습니다. 첫 리뷰를 남겨보세요!</p>
+  <p class="muted">{{ _("아직 리뷰가 없습니다. 첫 리뷰를 남겨보세요!") }}</p>
   {% endfor %}
 </div>
 {% endblock %}
