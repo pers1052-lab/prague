@@ -3,7 +3,9 @@
 // 패널 설정: data-src(JSON), data-set(JSON 안의 목록 이름), data-hash(#tram-22, #metro-A), data-unit(제목 뒤 말).
 (() => {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const withKo = (name, ko) => (ko && ko !== name ? `${name} (${ko})` : name);
+  // Korean readings of Czech names are only shown on the Korean site
+  const showKo = window.LANG === 'ko';
+  const withKo = (name, ko) => (showKo && ko && ko !== name ? `${name} (${ko})` : name);
   const kindOf = (r) => (r.night ? 'night' : 'day');
   // Dark text on light line colours (metro B is yellow)
   const ink = (hex) => {
@@ -19,7 +21,7 @@
   document.querySelectorAll('.line-panel').forEach((panel) => {
     const q = (sel) => panel.querySelector(sel);
     const picker = q('.line-picker'), detail = q('.line-detail'), tabs = q('.line-tabs');
-    const { set, hash, unit } = panel.dataset;
+    const { set, hash } = panel.dataset;
     let routes = [], map, layer, current, dirIndex = 0, markers = [];
 
     const ready = load(panel.dataset.src);
@@ -35,10 +37,10 @@
       .then((data) => {
         routes = data[set] || [];
         if (!routes.length) throw new Error('empty');
-        q('.line-source').textContent = `출처: 프라하 교통공사(PID) 공개 시간표 · ${data.valid_from} 기준 · 매주 자동 갱신 · 한글은 체코어 발음을 옮긴 참고 표기예요`;
+        q('.line-source').textContent = T(showKo ? '출처: 프라하 교통공사(PID) 공개 시간표 · {date} 기준 · 매주 자동 갱신 · 한글은 체코어 발음을 옮긴 참고 표기예요' : '출처: 프라하 교통공사(PID) 공개 시간표 · {date} 기준 · 매주 자동 갱신', { date: data.valid_from });
         picker.addEventListener('click', (e) => { const b = e.target.closest('.line-chip'); if (b) select(b.dataset.id, true); });
         if (tabs) {
-          ['day', 'night'].forEach((k) => { q(`[data-count="${k}"]`).textContent = `${routes.filter((r) => kindOf(r) === k).length}개`; });
+          ['day', 'night'].forEach((k) => { q(`[data-count="${k}"]`).textContent = T('{n}개', { n: routes.filter((r) => kindOf(r) === k).length }); });
           tabs.hidden = false;
           tabs.addEventListener('click', (e) => { const t = e.target.closest('.line-tab'); if (t) showKind(t.dataset.kind); });
         }
@@ -47,7 +49,7 @@
         showKind(start ? kindOf(start) : 'day');
         if (start) { select(start.id, false); panel.scrollIntoView({ block: 'start' }); }
       })
-      .catch(() => { picker.innerHTML = '<p class="muted">노선 정보를 아직 준비 중이에요. 잠시 후 다시 확인해주세요.</p>'; });
+      .catch(() => { picker.innerHTML = `<p class="muted">${T('노선 정보를 아직 준비 중이에요. 잠시 후 다시 확인해주세요.')}</p>`; });
 
     function showKind(k) {
       if (tabs) tabs.querySelectorAll('.line-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.kind === k)));
@@ -67,12 +69,12 @@
       detail.style.setProperty('--route', current.color);
       detail.style.setProperty('--route-ink', ink(current.color));
       q('.line-badge').textContent = current.name;
-      q('.line-title').textContent = `${current.name}${current.night ? '번 야간 트램' : unit}`;
+      q('.line-title').textContent = (current.night && panel.dataset.titleNight || panel.dataset.title).replace('{n}', current.name);
       const ends = current.directions.map((d) => withKo(d.headsign, d.headsign_ko));
-      q('.line-sub').textContent = ends.length > 1 ? `${ends[1]} ↔ ${ends[0]}` : `${ends[0]} 방면`;
+      q('.line-sub').textContent = ends.length > 1 ? `${ends[1]} ↔ ${ends[0]}` : T('{name} 방면', { name: ends[0] });
       const dirs = q('.line-dirs');
       dirs.innerHTML = current.directions.map((d, i) =>
-        `<button type="button" role="tab" class="line-dir" data-i="${i}" aria-selected="${i === 0}">${esc(withKo(d.headsign, d.headsign_ko))} 방면</button>`).join('');
+        `<button type="button" role="tab" class="line-dir" data-i="${i}" aria-selected="${i === 0}">${esc(T('{name} 방면', { name: withKo(d.headsign, d.headsign_ko) }))}</button>`).join('');
       dirs.onclick = (e) => { const b = e.target.closest('.line-dir'); if (b) { dirIndex = +b.dataset.i; draw(); } };
       draw();
       if (scroll) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -100,7 +102,7 @@
       // The stop list never depends on the map, so it shows even if the map library fails to load
       const list = q('.line-stops');
       list.innerHTML = d.stops.map((s, i) => `<li><button type="button" data-i="${i}">
-        <span class="stop-cz">${esc(s.name)}</span>${s.ko && s.ko !== s.name ? `<span class="stop-ko">(${esc(s.ko)})</span>` : ''}</button></li>`).join('');
+        <span class="stop-cz">${esc(s.name)}</span>${showKo && s.ko && s.ko !== s.name ? `<span class="stop-ko">(${esc(s.ko)})</span>` : ''}</button></li>`).join('');
 
       const mapEl = q('.line-map');
       if (!window.L) {

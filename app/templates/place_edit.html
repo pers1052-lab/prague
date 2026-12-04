@@ -1,34 +1,34 @@
 {% extends "base.html" %}
-{% block title %}장소 수정 · {{ place.name }}{% endblock %}
+{% block title %}{{ _('장소 수정') }} · {{ place.name }}{% endblock %}
 {% block head %}{% include "_leaflet.html" %}{% endblock %}
 {% block content %}
 <div class="narrow">
-  <p class="small"><a href="/places/{{ place.id }}">장소로 돌아가기</a></p>
+  <p class="small"><a href="/places/{{ place.id }}">{{ _("장소로 돌아가기") }}</a></p>
   <div class="page-head">
-    <h1>장소 수정</h1>
+    <h1>{{ _("장소 수정") }}</h1>
   </div>
   <div class="panel">
     <form class="stack" method="post" action="/places/{{ place.id }}/edit" enctype="multipart/form-data">
       <div>
-        <label for="name">장소 이름</label>
+        <label for="name">{{ _("장소 이름") }}</label>
         <input id="name" type="text" name="name" required maxlength="80" value="{{ place.name }}">
       </div>
       <div>
-        <label for="category">카테고리</label>
+        <label for="category">{{ _("카테고리") }}</label>
         <select id="category" name="category">
-          {% for c in categories %}<option value="{{ c }}" {{ 'selected' if place.category == c else '' }}>{{ c }}</option>{% endfor %}
+          {% for c in categories %}<option value="{{ c }}" {{ 'selected' if place.category == c else '' }}>{{ _(c) }}</option>{% endfor %}
         </select>
       </div>
       <div>
-        <label for="description">설명</label>
+        <label for="description">{{ _("설명") }}</label>
         <textarea id="description" name="description">{{ place.description or '' }}</textarea>
       </div>
       <div>
-        <label for="photo">사진</label>
-        <img class="pending-photo" id="photo-preview" src="{{ place.photo_path or '' }}" alt="장소 사진"{{ '' if place.photo_path else ' hidden' }}>
+        <label for="photo">{{ _("사진") }}</label>
+        <img class="pending-photo" id="photo-preview" src="{{ place.photo_path or '' }}" alt="{{ _("장소 사진") }}"{{ '' if place.photo_path else ' hidden' }}>
         <input id="photo" type="file" name="photo" accept="image/jpeg" style="margin-top:10px">
       </div>
-      <p class="hint">새 사진을 고르면 저장할 때 기존 사진이 바뀝니다. 고르지 않으면 지금 사진이 그대로 유지돼요.</p>
+      <p class="hint">{{ _("새 사진을 고르면 저장할 때 기존 사진이 바뀝니다. 고르지 않으면 지금 사진이 그대로 유지돼요.") }}</p>
       <script>
         document.getElementById('photo').addEventListener('change', (e) => {
           const f = e.target.files[0], img = document.getElementById('photo-preview');
@@ -38,8 +38,8 @@
       {% set lat, lng = place.lat, place.lng %}
       {% include "_location_picker.html" %}
       <div class="actions">
-        <button class="btn" type="submit">저장</button>
-        <a class="btn secondary" href="/places/{{ place.id }}">취소</a>
+        <button class="btn" type="submit">{{ _("저장") }}</button>
+        <a class="btn secondary" href="/places/{{ place.id }}">{{ _("취소") }}</a>
       </div>
     </form>
   </div>

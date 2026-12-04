@@ -7,7 +7,7 @@ function openGallery(key, title){
     img.src = src;
     grid.appendChild(img);
   });
-  document.getElementById('lbTitle').textContent = title + ' (' + (GALLERY[key]||[]).length + '장)';
+  document.getElementById('lbTitle').textContent = title + ' (' + T('{n}장', { n: (GALLERY[key]||[]).length }) + ')';
   document.getElementById('lightbox').classList.add('open');
 }
 function closeGallery(){

@@ -5,6 +5,7 @@ from starlette.routing import Route
 from . import products_data
 from .auth_router import get_current_user
 from .templating import templates
+from .i18n import lang_of, localize_rows
 
 
 def maps_link(shop):
@@ -14,7 +15,12 @@ def maps_link(shop):
 
 async def products_page(request):
     user = get_current_user(request)
-    categories = products_data.catalog()
+    lang = lang_of(request)
+    categories = localize_rows(products_data.catalog(), "product_category", ["name", "intro"], lang)
+    for c in categories:
+        localize_rows(c["products"], "product", ["name", "description", "tip"], lang)
+        for p in c["products"]:
+            localize_rows(p["shops"], "shop", ["name", "area", "note"], lang)
     for c in categories:
         for p in c["products"]:
             for s in p["shops"]:

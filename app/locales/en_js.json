@@ -1,0 +1,21 @@
+{
+ "{n}장": "{n} photos",
+ "출처: 프라하 교통공사(PID) 공개 시간표 · {date} 기준 · 매주 자동 갱신 · 한글은 체코어 발음을 옮긴 참고 표기예요": "Source: Prague Integrated Transport (PID) open timetable · as of {date} · updated weekly",
+ "출처: 프라하 교통공사(PID) 공개 시간표 · {date} 기준 · 매주 자동 갱신": "Source: Prague Integrated Transport (PID) open timetable · as of {date} · updated weekly",
+ "{n}개": "{n}",
+ "노선 정보를 아직 준비 중이에요. 잠시 후 다시 확인해주세요.": "Route information isn't ready yet. Please check again shortly.",
+ "{name} 방면": "towards {name}",
+ "구글 지도에서 열기 ↗": "Open in Google Maps ↗",
+ "찾는 중…": "Searching…",
+ "\"{q}\"에 맞는 정류장이 없어요.": "No stops match \"{q}\".",
+ "20곳 이상 찾았어요. 이름을 조금 더 입력하면 좁혀져요. 노선을 누르면 지도에서 보여드려요.": "Found 20 or more stops. Type a bit more of the name to narrow it down. Tap a line to see it on the map.",
+ "{n}곳을 찾았어요. 노선을 누르면 지도에서 보여드려요.": "Found {n} stops. Tap a line to see it on the map.",
+ "검색하지 못했어요. 잠시 후 다시 시도해주세요.": "Search failed. Please try again shortly.",
+ "{n}선 지하철": "Metro line {n}",
+ "{n}번 야간 트램": "Night tram {n}",
+ "{n}번 트램": "Tram {n}",
+ "선택한 위치: {lat}, {lng}": "Selected location: {lat}, {lng}",
+ "검색 중…": "Searching…",
+ "검색 결과가 없어요. 다른 이름으로 찾거나 지도를 직접 눌러주세요.": "No results. Try another name or tap the map directly.",
+ "검색하지 못했어요. 잠시 후 다시 시도하거나 지도를 직접 눌러주세요.": "Search failed. Try again shortly or tap the map directly."
+}

@@ -12,6 +12,7 @@ from . import storage
 from .auth_router import get_current_user
 from .photo_gps import jpeg_gps
 from .templating import templates
+from .i18n import lang_of, localize_rows
 
 UPLOAD_DIR = storage.UPLOAD_DIR
 
@@ -44,6 +45,13 @@ def _detail_url(request, place_id):
     # Keep the list context (?category= / ?from=) across review/favorite posts
     qs = request.url.query
     return f"/places/{place_id}" + (f"?{qs}" if qs else "")
+
+
+def _localize_items(items, request):
+    """English (etc.) name/description for places that have a stored translation."""
+    rows = localize_rows([dict(it["place"]) for it in items], "place", ["name", "description"], lang_of(request))
+    for it, row in zip(items, rows):
+        it["place"] = row
 
 
 def _place_with_stats(conn, place_id):
@@ -85,6 +93,7 @@ async def places_list(request):
         ).fetchone()
         places.append({"place": r, "review_count": stats["cnt"], "avg_rating": round(stats["avg"], 1) if stats["avg"] else None})
     conn.close()
+    _localize_items(places, request)
 
     return templates.TemplateResponse(
         request, "places_list.html",
@@ -109,6 +118,7 @@ async def place_detail(request):
         is_favorite = fav is not None
     conn.close()
 
+    data["place"] = localize_rows([dict(data["place"])], "place", ["name", "description"], lang_of(request))[0]
     data.update({"active": "places", "user": user, "is_favorite": is_favorite,
                  "back_url": _back_url(request), "list_qs": request.url.query})
     return templates.TemplateResponse(request, "place_detail.html", data)
@@ -246,6 +256,7 @@ async def favorites_list(request):
         ).fetchone()
         places.append({"place": r, "review_count": stats["cnt"], "avg_rating": round(stats["avg"], 1) if stats["avg"] else None})
     conn.close()
+    _localize_items(places, request)
 
     return templates.TemplateResponse(request, "favorites.html", {"active": "favorites", "user": user, "places": places})
 

@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% block title %}로그인{% endblock %}
+{% block title %}{{ _("로그인") }}{% endblock %}
 {% block content %}
 <div class="narrow centered">
-  <div class="page-head"><h1>로그인</h1></div>
+  <div class="page-head"><h1>{{ _("로그인") }}</h1></div>
   <div class="panel">
     <form class="stack" method="post" action="/login">
       <div>
-        <label for="email">이메일</label>
+        <label for="email">{{ _("이메일") }}</label>
         <input id="email" type="email" name="email" required autocomplete="email">
       </div>
       <div>
-        <label for="password">비밀번호</label>
+        <label for="password">{{ _("비밀번호") }}</label>
         <input id="password" type="password" name="password" required autocomplete="current-password">
       </div>
-      <button class="btn" type="submit">로그인</button>
+      <button class="btn" type="submit">{{ _("로그인") }}</button>
     </form>
-    <p class="form-foot">계정이 없으신가요? <a href="/register">회원가입</a></p>
+    <p class="form-foot">{{ _("계정이 없으신가요?") }} <a href="/register">{{ _("회원가입") }}</a></p>
   </div>
 </div>
 {% endblock %}

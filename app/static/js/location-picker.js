@@ -25,7 +25,7 @@
       marker.on('dragend', () => { const p = marker.getLatLng(); setPoint(p.lat, p.lng); });
     }
     if (zoom) map.setView([lat, lng], zoom);
-    out.textContent = `선택한 위치: ${latIn.value}, ${lngIn.value}`;
+    out.textContent = T('선택한 위치: {lat}, {lng}', { lat: latIn.value, lng: lngIn.value });
   }
   if (has) setPoint(latIn.value, lngIn.value);
   map.on('click', (e) => setPoint(e.latlng.lat, e.latlng.lng));
@@ -34,12 +34,12 @@
     const term = q.value.trim();
     if (!term) return;
     results.hidden = false;
-    results.innerHTML = '<li class="muted">검색 중…</li>';
+    results.innerHTML = `<li class="muted">${T('검색 중…')}</li>`;
     try {
-      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ko&q=' + encodeURIComponent(term);
+      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=' + (window.LANG || 'ko') + '&q=' + encodeURIComponent(term);
       const items = await (await fetch(url, { headers: { Accept: 'application/json' } })).json();
       results.innerHTML = '';
-      if (!items.length) { results.innerHTML = '<li class="muted">검색 결과가 없어요. 다른 이름으로 찾거나 지도를 직접 눌러주세요.</li>'; return; }
+      if (!items.length) { results.innerHTML = `<li class="muted">${T('검색 결과가 없어요. 다른 이름으로 찾거나 지도를 직접 눌러주세요.')}</li>`; return; }
       items.forEach((it) => {
         const li = document.createElement('li');
         const b = document.createElement('button');
@@ -50,7 +50,7 @@
         results.appendChild(li);
       });
     } catch (e) {
-      results.innerHTML = '<li class="muted">검색하지 못했어요. 잠시 후 다시 시도하거나 지도를 직접 눌러주세요.</li>';
+      results.innerHTML = `<li class="muted">${T('검색하지 못했어요. 잠시 후 다시 시도하거나 지도를 직접 눌러주세요.')}</li>`;
     }
   }
   document.getElementById('picker-go').addEventListener('click', search);
