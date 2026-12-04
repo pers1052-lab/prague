@@ -229,6 +229,7 @@ def init_db():
 ADDED_COLUMNS = [
     ("product_images", "credit"), ("product_images", "license"),
     ("product_images", "license_url"), ("product_images", "source_url"),
+    ("products", "ship_status"), ("products", "ship_method"), ("products", "ship_cost"),
 ]
 
 

@@ -8,6 +8,7 @@ from . import db as dbmod
 from . import i18n
 from . import storage
 from .admin_router import require_admin
+from .products_data import SHIP_STATUSES
 from .places_router import parse_coords
 from .templating import templates
 
@@ -187,9 +188,10 @@ async def product_form(request):
         images = [dict(r) for r in conn.execute("SELECT * FROM product_images WHERE product_id=? ORDER BY sort_order, id", (pid,)).fetchall()] if pid else []
         default_cat = request.query_params.get("category") or (cats[0]["id"] if cats else "")
         values = dict(product) if product else {"category_id": default_cat, "name": "", "name_local": "", "description": "",
-                                                "tip": "", "sort_order": _next_order(conn, "products", "WHERE category_id=?", (default_cat,))}
+                                                "tip": "", "ship_status": "", "ship_method": "", "ship_cost": "",
+                                                "sort_order": _next_order(conn, "products", "WHERE category_id=?", (default_cat,))}
         ctx = {"active": "admin", "user": user, "product": product, "categories": cats, "shops": shops, "linked": set(linked),
-               "values": values, "images": images, "max_images": MAX_IMAGES, **i18n.en_form_context(conn, "product", pid)}
+               "values": values, "images": images, "max_images": MAX_IMAGES, "ship_statuses": SHIP_STATUSES, **i18n.en_form_context(conn, "product", pid)}
         if request.method == "POST":
             form = await request.form()
             valid_cats = {c["id"] for c in cats}
@@ -198,6 +200,8 @@ async def product_form(request):
                 "category_id": form.get("category_id") if form.get("category_id") in valid_cats else "",
                 "name": _text(form, "name", 80), "name_local": _text(form, "name_local", 80),
                 "description": _text(form, "description", 1000), "tip": _text(form, "tip", 500),
+                "ship_status": form.get("ship_status") if form.get("ship_status") in SHIP_STATUSES else "",
+                "ship_method": _text(form, "ship_method", 500), "ship_cost": _text(form, "ship_cost", 200),
                 "sort_order": _order(form, values["sort_order"]),
             }
             chosen = [s for s in form.getlist("shops") if s in valid_shops]
@@ -212,12 +216,15 @@ async def product_form(request):
             if error:
                 ctx.update(flash=error, flash_type="error")
                 return templates.TemplateResponse(request, "admin_product_form.html", ctx)
-            row = (values["category_id"], values["name"], values["name_local"], values["description"], values["tip"] or None, values["sort_order"])
+            row = (values["category_id"], values["name"], values["name_local"], values["description"], values["tip"] or None,
+                   values["ship_status"] or None, values["ship_method"] or None, values["ship_cost"] or None, values["sort_order"])
             if product:
-                conn.execute("UPDATE products SET category_id=?, name=?, name_local=?, description=?, tip=?, sort_order=? WHERE id=?", (*row, pid))
+                conn.execute("UPDATE products SET category_id=?, name=?, name_local=?, description=?, tip=?, "
+                             "ship_status=?, ship_method=?, ship_cost=?, sort_order=? WHERE id=?", (*row, pid))
             else:
                 pid = _new_id("prod")
-                conn.execute("INSERT INTO products (id, category_id, name, name_local, description, tip, sort_order) VALUES (?,?,?,?,?,?,?)", (pid, *row))
+                conn.execute("INSERT INTO products (id, category_id, name, name_local, description, tip, ship_status, ship_method, ship_cost, sort_order) "
+                             "VALUES (?,?,?,?,?,?,?,?,?,?)", (pid, *row))
             _set_links(conn, "product_id", pid, chosen)
             i18n.set_texts(conn, "product", pid, "en", ctx["en"])
             removed = _apply_images(conn, pid, form, new_images, images)

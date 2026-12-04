@@ -18,7 +18,7 @@ async def products_page(request):
     lang = lang_of(request)
     categories = localize_rows(products_data.catalog(), "product_category", ["name", "intro"], lang)
     for c in categories:
-        localize_rows(c["products"], "product", ["name", "description", "tip"], lang)
+        localize_rows(c["products"], "product", ["name", "description", "tip", "ship_method", "ship_cost"], lang)
         for p in c["products"]:
             localize_rows(p["shops"], "shop", ["name", "area", "note"], lang)
     for c in categories:
@@ -27,6 +27,7 @@ async def products_page(request):
                 s["maps_url"] = maps_link(s)
     return templates.TemplateResponse(request, "products.html", {
         "active": "products", "user": user, "categories": categories,
+        "ship_statuses": products_data.SHIP_STATUSES, "shipping_as_of": products_data.SHIPPING_AS_OF,
     })
 
 

@@ -127,7 +127,8 @@ EN_FIELDS = {
     "attraction": [("name", "장소명", 80, False), ("description", "장소 설명", 1200, True),
                    ("transit", "교통정보", 500, True), ("hours", "운영시간", 300, False)],
     "product_category": [("name", "종류 이름", 60, False), ("intro", "소개", 500, True)],
-    "product": [("name", "상품 이름", 80, False), ("description", "설명", 1000, True), ("tip", "살 때 팁", 500, True)],
+    "product": [("name", "상품 이름", 80, False), ("description", "설명", 1000, True), ("tip", "살 때 팁", 500, True),
+                ("ship_method", "배송 방법", 500, True), ("ship_cost", "예상 비용", 200, False)],
     "shop": [("name", "가게 이름", 80, False), ("area", "지역", 80, False), ("note", "메모", 500, True)],
 }
 
