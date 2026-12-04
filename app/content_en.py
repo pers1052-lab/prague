@@ -252,6 +252,10 @@ PRODUCT_SHIPPING = {
         "ship_method": "Ceramics and glass need 'fragile' packing. Ask the shop if it ships abroad; if not, use international express.",
         "ship_cost": "About ₩100,000–153,000 (1,650–2,540 Kč) for a 2–5 kg box (express; insurance and packing extra)"},
 }
+_WEIGHT_EN = {"garnet_jewelry": "up to 2 kg", "marionette": "5–10 kg (volumetric)", "wooden_toys": "about 2 kg",
+              "beer_cosmetics": "about 2 kg", "herbal_cosmetics": "about 2 kg", "spa_wafers": "about 2 kg"}
+for _pid, _w in _WEIGHT_EN.items():
+    PRODUCT_SHIPPING[_pid]["ship_weight"] = _w
 for _pid, _fields in PRODUCT_SHIPPING.items():
     PRODUCTS.setdefault(_pid, {}).update(_fields)
 

@@ -117,6 +117,37 @@ SHIP_RATES = [
     (10, 3880, "큰 화병·디캔터, 큰 마리오네트"),
 ]
 
+# 배송 방법 (상품마다 추천 방법을 골라 페이지 아래 사이트 목록으로 연결)
+SHIP_WAYS = {"shop": "매장 해외배송", "post": "체코 우체국", "express": "국제특송", "luggage": "직접 들고 오기"}
+# 상품 id → (추천 방법, 예상 상자 무게)
+SHIP_DETAILS = {
+    "crystal_glass": ("shop,express", "2~5kg"),
+    "garnet_jewelry": ("luggage,express,post", "2kg 이하"),
+    "marionette": ("shop,express", "5~10kg (부피무게)"),
+    "wooden_toys": ("post,express", "2kg 안팎"),
+    "beer_cosmetics": ("luggage,express", "2kg 안팎"),
+    "herbal_cosmetics": ("post,express", "2kg 안팎"),
+    "becherovka": ("luggage", ""),
+    "czech_beer": ("luggage", ""),
+    "absinthe": ("luggage", ""),
+    "spa_wafers": ("luggage,post", "2kg 안팎"),
+    "cubist_design": ("shop,express", "2~5kg"),
+}
+# 택배사·우체국·세관 사이트 (방법 코드 → [(이름, 설명, 주소)])
+SHIP_SITES = {
+    "post": [("Česká pošta · EMS 국제", "체코 우체국 국제 EMS 안내와 요금표", "https://www.ceskaposta.cz/en/sluzby/zasilky-zahranici/ostatni-zasilky/ems-do-zahranici")],
+    "express": [("DHL Express (체코)", "온라인 견적·발송 예약, 가까운 DHL 서비스 포인트 찾기", "https://www.dhl.com/cz-en/home/express/shipping-and-tracking/shipping.html"),
+                ("FedEx (체코)", "요금·배송 기간 조회, 계정 없이 발송", "https://www.fedex.com/en-cz/online/rating.html")],
+}
+CUSTOMS_SITE = ("관세청 해외직구 예상세액 조회", "보낸 물건에 붙을 관세·부가세를 미리 계산", "https://www.customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do?mi=2853")
+# 가게 공식 사이트 (처음 한 번만 넣고, 이후 관리자 화면에서 수정)
+SHOP_WEBSITES = {
+    "moser": "https://www.moser.com/en/",
+    "granat": "https://granat.cz/en/",
+    "manufaktura": "https://www.manufaktura.cz/",
+    "botanicus": "https://www.botanicus.cz/",
+}
+
 
 def won(kc):
     """Koruna → won at the month's average rate, rounded to 1,000."""
@@ -236,6 +267,32 @@ def seed_shipping():
         return True
     finally:
         conn.close()
+
+
+def seed_shipping_details():
+    """Once: recommended shipping ways and box weight for products, and shop websites (only where empty)."""
+    conn = dbmod.get_conn()
+    try:
+        if _meta(conn, "product_shipping_details_seeded"):
+            return False
+        n = 0
+        for pid, (ways, weight) in SHIP_DETAILS.items():
+            row = conn.execute("SELECT ship_ways, ship_weight FROM products WHERE id=?", (pid,)).fetchone()
+            if row and not (row["ship_ways"] or row["ship_weight"]):
+                conn.execute("UPDATE products SET ship_ways=?, ship_weight=? WHERE id=?", (ways, weight or None, pid))
+                n += 1
+        for sid, url in SHOP_WEBSITES.items():
+            conn.execute("UPDATE shops SET website=? WHERE id=? AND (website IS NULL OR website='')", (url, sid))
+        conn.execute("INSERT INTO site_meta (key, value) VALUES (?, ?)", ("product_shipping_details_seeded", "1"))
+        conn.commit()
+        print(f"[products] added shipping ways to {n} products", flush=True)
+        return True
+    finally:
+        conn.close()
+
+
+def ways_of(product):
+    return [w for w in (product.get("ship_ways") or "").split(",") if w in SHIP_WAYS]
 
 
 def catalog():

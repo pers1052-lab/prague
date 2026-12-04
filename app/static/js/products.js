@@ -70,4 +70,14 @@
     // Maps that were drawn while hidden need their size recomputed once shown
     state.forEach((st) => st.map.invalidateSize());
   });
+
+  // Links to a product (from the shipping summary or site list) show every category first if it is filtered out
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#prod-"]');
+    const card = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (card && card.closest('.product-category[hidden]')) {
+      const all = filter && filter.querySelector('[data-filter="all"]');
+      if (all) all.click();
+    }
+  });
 })();
