@@ -8,34 +8,27 @@
   {% if is_admin(user) %}<p class="small"><a href="/admin/products">{{ _("상품·가게 관리 →") }}</a></p>{% endif %}
 </div>
 
-<details class="ship-guide">
-  <summary>{{ _("🌏 한국으로 국제배송 안내 · 방법과 예상 비용") }}</summary>
-  <div class="ship-guide-body">
-    <h3>{{ _("배송 방법") }}</h3>
-    <ul>
-      <li><strong>{{ _("매장 해외배송") }}</strong> {{ _("크리스탈·가넷처럼 값나가는 상품을 파는 매장 중에는 구매 후 포장과 발송까지 맡아주는 곳이 있어요. 계산하기 전에 해외배송이 되는지, 요금은 얼마인지 물어보세요.") }}</li>
-      <li><strong>{{ _("체코 우체국 (Česká pošta) 국제소포·EMS") }}</strong> {{ _("우체국 창구에서 세관신고서(CN22·CN23)를 쓰고 보내요. 보통 특송보다 싸지만 더 오래 걸리고, 요금은 무게와 서비스에 따라 달라 창구나 공식 요금표에서 확인해야 해요.") }}</li>
-      <li><strong>{{ _("국제특송 (DHL·UPS·FedEx)") }}</strong> {{ _("가장 빠르고(보통 3~5일) 배송 조회가 쉬워요. 깨지기 쉬운 물건이나 비싼 물건에 알맞아요.") }}</li>
-    </ul>
-    <h3>{{ _("예상 비용 (체코 → 한국 국제특송)") }}</h3>
-    <table class="ship-table">
-      <thead><tr><th>{{ _("상자 무게") }}</th><th>{{ _("예상 요금") }}</th><th>{{ _("예") }}</th></tr></thead>
-      <tbody>
-        {% for kg, kc, krw, example in ship_rates %}
-        <tr><td>{{ kg }}kg</td><td>{{ _("약 {won}원", won="{:,}".format(krw)) }} <span class="small muted">({{ "{:,}".format(kc) }} Kč)</span></td><td>{{ _(example) }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    <p class="small muted">{{ _("원화는 {period} 평균 환율(1 Kč ≈ {rate}원)로 계산해 천 원 단위로 반올림했어요.", period=_(fx_period), rate=krw_per_czk) }} {{ _("DHL Express 참고 요금(가격 비교 사이트, {date} 기준)이에요. 상자가 크면 실제 무게 대신 부피무게로 계산돼 더 비쌀 수 있고, 보험·포장비는 따로예요. 보내기 전에 택배사 홈페이지나 창구에서 꼭 확인하세요.", date=_(shipping_as_of)) }}</p>
-    <h3>{{ _("한국 세관") }}</h3>
-    <ul>
-      <li>{{ _("보낸 물건은 물건값(체코 안에서 낸 세금 포함)이 US$150 이하면 관세·부가세가 면제돼요. 넘으면 초과분이 아니라 전체 금액에 세금이 붙어요.") }}</li>
-      <li>{{ _("직접 들고 오면 여행자 면세 한도는 1인 US$800이고, 술은 이와 별도로 2병(합계 2L, US$400 이하)까지 면세예요.") }}</li>
-      <li>{{ _("술은 개인이 국제우편·특송으로 보내기 어려우니 위탁 수하물로 가져오세요.") }}</li>
-      <li><a href="https://www.customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do?mi=2853" target="_blank" rel="noopener">{{ _("관세청 해외직구 예상세액 조회 ↗") }}</a></li>
-    </ul>
+<section class="ship-summary" aria-labelledby="ship-summary-title">
+  <h2 id="ship-summary-title">{{ _("🌏 상품별 한국 국제배송 한눈에 보기") }}</h2>
+  <p class="small muted">{{ _("상품 이름을 누르면 자세한 설명으로, 방법을 누르면 아래 '배송·세관 사이트'로 이동해요.") }}</p>
+  <div class="ship-summary-scroll">
+  <table class="ship-table ship-summary-table">
+    <thead><tr><th>{{ _("상품") }}</th><th>{{ _("배송") }}</th><th>{{ _("추천 방법") }}</th><th>{{ _("예상 무게") }}</th><th>{{ _("예상 비용") }}</th></tr></thead>
+    <tbody>
+      {% for c in categories %}{% for p in c.products %}
+      <tr>
+        <td><a href="#prod-{{ p.id }}" class="ship-prod-link">{{ p.name }}</a></td>
+        <td>{% if p.ship_status in ship_statuses %}<span class="ship-badge ship-{{ p.ship_status }}">{{ _(ship_statuses[p.ship_status]) }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
+        <td>{% for w in p.ways %}<a class="way-chip" href="#way-{{ w }}">{{ _(ship_ways[w]) }}</a>{% else %}<span class="muted">–</span>{% endfor %}</td>
+        <td>{{ p.ship_weight or '–' }}</td>
+        <td>{{ p.ship_cost or '–' }}</td>
+      </tr>
+      {% endfor %}{% endfor %}
+    </tbody>
+  </table>
   </div>
-</details>
+  <p class="small muted">{{ _("원화는 {period} 평균 환율(1 Kč ≈ {rate}원)로 계산해 천 원 단위로 반올림했어요.", period=_(fx_period), rate=krw_per_czk) }} <a href="#ship-sites">{{ _("배송 방법·요금표·세관 기준 보기 ↓") }}</a></p>
+</section>
 
 <div class="product-filter" role="toolbar" aria-label="{{ _("상품 종류") }}">
   <button type="button" class="chip" data-filter="all" aria-pressed="true">{{ _("전체") }}</button>
@@ -48,7 +41,7 @@
       <h2>{{ c.name }}</h2>
       {% if c.intro %}<p class="muted category-intro">{{ c.intro }}</p>{% endif %}
       {% for p in c.products %}
-      <article class="product-card">
+      <article class="product-card" id="prod-{{ p.id }}">
         {% if p.images %}
         <div class="carousel" data-carousel>
           <div class="carousel-track" tabindex="0" role="region" aria-label="{{ _("{name} 사진 {n}장, 좌우로 넘겨보세요", name=p.name, n=p.images | length) }}">
@@ -81,7 +74,10 @@
           <div class="product-ship-head"><strong>{{ _("국제배송") }}</strong>
             {% if p.ship_status in ship_statuses %}<span class="ship-badge ship-{{ p.ship_status }}">{{ _(ship_statuses[p.ship_status]) }}</span>{% endif %}</div>
           {% if p.ship_method %}<p><span class="ship-label">{{ _("방법") }}</span> {{ p.ship_method }}</p>{% endif %}
+          {% if p.ways %}<p><span class="ship-label">{{ _("추천 방법") }}</span> <span>{% for w in p.ways %}<a class="way-chip" href="#way-{{ w }}">{{ _(ship_ways[w]) }}</a>{% endfor %}</span></p>{% endif %}
+          {% if p.ship_weight %}<p><span class="ship-label">{{ _("예상 무게") }}</span> {{ p.ship_weight }}</p>{% endif %}
           {% if p.ship_cost %}<p><span class="ship-label">{{ _("예상 비용") }}</span> {{ p.ship_cost }}</p>{% endif %}
+          {% if p.shop_sites and 'shop' in p.ways %}<p><span class="ship-label">{{ _("온라인숍") }}</span> <span>{% for s in p.shop_sites %}<a href="{{ s.website }}" target="_blank" rel="noopener">{{ s.name }} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</span></p>{% endif %}
         </div>
         {% endif %}
         <div class="shop-list-title">{{ _("파는 곳") }}</div>
@@ -106,5 +102,61 @@
     </section>
     {% endfor %}
 </div>
+
+<section class="ship-sites" id="ship-sites" aria-labelledby="ship-sites-title">
+  <h2 id="ship-sites-title">{{ _("배송·세관 사이트") }}</h2>
+  <p class="small muted">{{ _("위 표의 추천 방법마다 쓸 수 있는 사이트와 기준을 모았어요. 요금과 조건은 바뀔 수 있으니 보내기 전에 각 사이트에서 확인하세요.") }}</p>
+
+  <div class="way-block" id="way-shop">
+    <h3>{{ _(ship_ways.shop) }}</h3>
+    <p>{{ _("크리스탈·가넷처럼 값나가는 상품을 파는 매장 중에는 구매 후 포장과 발송까지 맡아주는 곳이 있어요. 계산하기 전에 해외배송이 되는지, 요금은 얼마인지 물어보세요.") }}</p>
+    {% if shop_sites %}
+    <ul class="site-list">
+      {% for s in shop_sites %}
+      <li id="site-shop-{{ s.id }}"><a href="{{ s.website }}" target="_blank" rel="noopener">{{ s.name }} ↗</a>
+        <span class="small muted">{{ _("공식 사이트 · 해외배송 여부는 사이트나 매장에서 확인") }} · {% for p in s.products %}<a href="#prod-{{ p.id }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="way-block" id="way-post">
+    <h3>{{ _(ship_ways.post) }}</h3>
+    <p>{{ _("우체국 창구에서 세관신고서(CN22·CN23)를 쓰고 보내요. 보통 특송보다 싸지만 더 오래 걸리고, 요금은 무게와 서비스에 따라 달라 창구나 공식 요금표에서 확인해야 해요.") }}</p>
+    <ul class="site-list">{% for name, desc, url in ship_sites.post %}<li><a href="{{ url }}" target="_blank" rel="noopener">{{ _(name) }} ↗</a> <span class="small muted">{{ _(desc) }}</span></li>{% endfor %}</ul>
+  </div>
+
+  <div class="way-block" id="way-express">
+    <h3>{{ _(ship_ways.express) }}</h3>
+    <p>{{ _("가장 빠르고(보통 3~5일) 배송 조회가 쉬워요. 깨지기 쉬운 물건이나 비싼 물건에 알맞아요.") }}</p>
+    <ul class="site-list">{% for name, desc, url in ship_sites.express %}<li><a href="{{ url }}" target="_blank" rel="noopener">{{ _(name) }} ↗</a> <span class="small muted">{{ _(desc) }}</span></li>{% endfor %}</ul>
+    <table class="ship-table">
+      <thead><tr><th>{{ _("상자 무게") }}</th><th>{{ _("예상 요금") }}</th><th>{{ _("예") }}</th></tr></thead>
+      <tbody>
+        {% for kg, kc, krw, example in ship_rates %}
+        <tr><td>{{ kg }}kg</td><td>{{ _("약 {won}원", won="{:,}".format(krw)) }} <span class="small muted">({{ "{:,}".format(kc) }} Kč)</span></td><td>{{ _(example) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="small muted">{{ _("원화는 {period} 평균 환율(1 Kč ≈ {rate}원)로 계산해 천 원 단위로 반올림했어요.", period=_(fx_period), rate=krw_per_czk) }} {{ _("DHL Express 참고 요금(가격 비교 사이트, {date} 기준)이에요. 상자가 크면 실제 무게 대신 부피무게로 계산돼 더 비쌀 수 있고, 보험·포장비는 따로예요. 보내기 전에 택배사 홈페이지나 창구에서 꼭 확인하세요.", date=_(shipping_as_of)) }}</p>
+  </div>
+
+  <div class="way-block" id="way-luggage">
+    <h3>{{ _(ship_ways.luggage) }}</h3>
+    <ul>
+      <li>{{ _("직접 들고 오면 여행자 면세 한도는 1인 US$800이고, 술은 이와 별도로 2병(합계 2L, US$400 이하)까지 면세예요.") }}</li>
+      <li>{{ _("술은 개인이 국제우편·특송으로 보내기 어려우니 위탁 수하물로 가져오세요.") }}</li>
+      <li>{{ _("도수 70%가 넘는 술은 위탁 수하물로도 실을 수 없어요.") }}</li>
+    </ul>
+  </div>
+
+  <div class="way-block" id="way-customs">
+    <h3>{{ _("한국 세관") }}</h3>
+    <ul>
+      <li>{{ _("보낸 물건은 물건값(체코 안에서 낸 세금 포함)이 US$150 이하면 관세·부가세가 면제돼요. 넘으면 초과분이 아니라 전체 금액에 세금이 붙어요.") }}</li>
+      <li><a href="{{ customs_site[2] }}" target="_blank" rel="noopener">{{ _(customs_site[0]) }} ↗</a> <span class="small muted">{{ _(customs_site[1]) }}</span></li>
+    </ul>
+  </div>
+</section>
 <p class="small muted products-note">{{ _("지도 위치는 주소 기준의 대략적인 위치예요. 정확한 길찾기는 '길찾기 ↗'(구글 지도)를 이용하고, 영업시간은 방문 전에 확인해주세요.") }}</p>
 {% endblock %}

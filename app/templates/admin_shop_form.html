@@ -20,6 +20,7 @@
         <input id="address" type="text" name="address" required maxlength="200" value="{{ values.address }}" placeholder="예: Dlouhá 28, 110 00 Praha 1">
       </div>
       <p class="hint">[대표상품] 화면의 '구글 지도에서 열기'는 가게 이름과 주소로 검색해요.</p>
+      <div><label for="website">공식 사이트 (선택)</label><input id="website" type="url" name="website" maxlength="300" value="{{ values.website or '' }}" placeholder="https://..."></div>
       <div>
         <label for="note">가게 설명 (선택)</label>
         <textarea id="note" name="note" maxlength="500">{{ values.note or '' }}</textarea>

@@ -426,15 +426,27 @@ form.stack .picker-search .btn { align-self: stretch; }
 .ship-ok { background: #e3f4ea; color: #1d6b3a; }
 .ship-limited { background: #fdf1d8; color: #8a5a00; }
 .ship-no { background: #fbe3e3; color: #a3182b; }
-.ship-guide { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); margin: 0 0 18px; }
-.ship-guide summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
-.ship-guide-body { padding: 0 16px 14px; font-size: 0.92rem; }
-.ship-guide-body h3 { font-size: 1rem; margin: 14px 0 6px; }
-.ship-guide-body ul { padding-left: 1.2em; margin: 0; }
-.ship-guide-body li { margin: 4px 0; }
+.ship-summary { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px 16px; margin: 0 0 18px; }
+.ship-summary h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.ship-summary-scroll { overflow-x: auto; }
+.ship-summary-table { font-size: 0.88rem; min-width: 720px; }
+.ship-summary-table td:nth-child(2) { white-space: nowrap; }
+.ship-prod-link { font-weight: 600; }
+.way-chip { display: inline-block; font-size: 0.78rem; padding: 2px 8px; margin: 1px 4px 1px 0; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--slate); background: var(--fog); white-space: nowrap; }
+.way-chip:hover { border-color: var(--slate); }
+.ship-sites { background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 16px; margin: 24px 0 12px; font-size: 0.92rem; }
+.ship-sites h2 { font-size: 1.2rem; margin: 0 0 4px; }
+.way-block { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; scroll-margin-top: 140px; }
+.way-block h3 { font-size: 1rem; margin: 0 0 6px; }
+.way-block ul { padding-left: 1.2em; margin: 6px 0; }
+.way-block li { margin: 4px 0; }
+.site-list a { font-weight: 600; }
+.way-block:target, .product-card:target { box-shadow: 0 0 0 2px var(--red); border-radius: var(--r-sm); }
+.product-card { scroll-margin-top: 140px; }
 .ship-table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
 .ship-table th, .ship-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ship-table td:first-child { white-space: nowrap; }
+.ship-summary-table td:first-child { white-space: normal; }
 @media (max-width: 560px) { .product-ship p { grid-template-columns: 1fr; gap: 2px; } }
 .shop-list-title { font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); margin: 12px 0 6px; }
 .shop-list { list-style: none; margin: 0; padding: 0; }

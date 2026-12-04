@@ -43,6 +43,13 @@
           </select>
         </div>
         <div><label for="ship_method">배송 방법</label><textarea id="ship_method" name="ship_method" maxlength="500" placeholder="예: 매장 해외배송 또는 국제특송(DHL·UPS), 파손주의 포장">{{ values.ship_method or '' }}</textarea></div>
+        <div>
+          <span class="label">추천 배송 방법 (여러 개 선택)</span>
+          {% for code, label in ship_ways.items() %}
+          <label class="small"><input type="checkbox" name="ship_ways" value="{{ code }}" {{ 'checked' if code in (values.ship_ways or '').split(',') else '' }}> {{ label }}</label>
+          {% endfor %}
+        </div>
+        <div><label for="ship_weight">예상 상자 무게</label><input id="ship_weight" type="text" name="ship_weight" maxlength="60" value="{{ values.ship_weight or '' }}" placeholder="예: 2~5kg"></div>
         <div><label for="ship_cost">예상 비용</label><input id="ship_cost" type="text" name="ship_cost" maxlength="200" value="{{ values.ship_cost or '' }}" placeholder="예: 상자 2~5kg 기준 약 1,650~2,540 Kč (특송)"></div>
       </fieldset>
       <fieldset class="check-list image-field">
