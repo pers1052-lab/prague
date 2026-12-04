@@ -103,6 +103,60 @@ CATEGORIES = [
     ]),
 ]
 
+# 국제배송(한국으로 보내기) 정보: 상품 id → (가능 여부, 배송 방법, 예상 비용)
+# 예상 비용은 체코→한국 국제특송(DHL Express) 참고 요금(가격 비교 사이트, 2026년 12월 기준)을
+# 원화로 바꾼 대략값이에요. 환율은 2026년 11월에 확인한 일별 환율의 평균(1 Kč ≈ 60.4원)입니다.
+SHIP_STATUSES = {"ok": "국제배송 가능", "limited": "조건부 가능", "no": "배송 어려움"}
+SHIPPING_AS_OF = "2026년 12월"
+KRW_PER_CZK = 60.4
+FX_PERIOD = "2026년 11월"
+# 무게별 국제특송 참고 요금 (kg, Kč, 예시)
+SHIP_RATES = [
+    (2, 1650, "가넷 주얼리, 화장품 몇 개, 작은 나무 장난감"),
+    (5, 2540, "크리스탈 잔 세트, 중간 크기 마리오네트"),
+    (10, 3880, "큰 화병·디캔터, 큰 마리오네트"),
+]
+
+
+def won(kc):
+    """Koruna → won at the month's average rate, rounded to 1,000."""
+    return round(kc * KRW_PER_CZK / 1000) * 1000
+SHIPPING = {
+    "crystal_glass": ("ok",
+        "크리스탈 매장에 구매 후 해외배송을 해주는지 먼저 물어보세요. 직접 보낸다면 국제특송(DHL·UPS)이 안전해요. 파손주의 이중 포장과 보험 가입을 권해요.",
+        "잔·화병 세트 상자 2~5kg 기준 약 100,000~153,000원 (1,650~2,540 Kč, 특송, 보험·포장비 별도)"),
+    "garnet_jewelry": ("ok",
+        "작고 가벼워서 직접 들고 오는 게 가장 싸요. 보낸다면 물건값을 신고하고 보험이 되는 국제특송이나 우체국 등기 소포로 보내세요.",
+        "작은 상자(2kg 이하) 약 100,000원 (1,650 Kč, 특송)"),
+    "marionette": ("ok",
+        "큰 인형은 실제 무게보다 상자 크기(부피무게)로 요금이 정해져요. 공방에 단단한 상자 포장을 부탁하고 국제특송으로 보내세요.",
+        "중간 크기 인형 상자 약 153,000원(2,540 Kč) 안팎, 큰 인형은 234,000원(3,880 Kč) 이상 (특송 5~10kg 요금 기준)"),
+    "wooden_toys": ("ok",
+        "가볍고 잘 깨지지 않아 체코 우체국(Česká pošta) 국제소포로 보내도 무난해요. 빨리 받고 싶으면 국제특송.",
+        "특송 2kg 약 100,000원 (1,650 Kč) · 우체국 소포는 보통 이보다 저렴해요 (창구에서 확인)"),
+    "beer_cosmetics": ("limited",
+        "액체·스프레이 제품은 택배사마다 접수를 제한하는 경우가 많아요. 크림·고체 비누 위주로 보내고, 액체류는 위탁 수하물에 넣어 오세요.",
+        "특송 2kg 약 100,000원 (1,650 Kč)"),
+    "herbal_cosmetics": ("limited",
+        "고체 비누는 보내기 쉽지만 오일 같은 액체는 택배사 접수 제한이 있을 수 있어요. 보내기 전에 택배사에 물어보세요.",
+        "특송 2kg 약 100,000원 (1,650 Kč)"),
+    "becherovka": ("no",
+        "개인이 술을 국제우편·특송으로 보내는 건 대부분 받아주지 않아요. 위탁 수하물로 가져오세요. 한국 입국 시 술은 2병(합계 2L, US$400 이하)까지 면세예요.",
+        "배송 대신 위탁 수하물 (추가 비용 없음, 수하물 무게 한도 안에서)"),
+    "czech_beer": ("no",
+        "맥주도 개인 국제배송은 거의 받아주지 않아요. 옷 사이에 싸서 위탁 수하물로 가져오세요. 한국 면세는 술 2병(합계 2L, US$400 이하)까지예요.",
+        "배송 대신 위탁 수하물"),
+    "absinthe": ("no",
+        "술이라 국제배송이 어렵고, 도수 70%가 넘는 술은 비행기 위탁 수하물로도 실을 수 없어요. 병에 적힌 도수를 꼭 확인하세요.",
+        "배송 대신 위탁 수하물 (도수 70% 이하만)"),
+    "spa_wafers": ("limited",
+        "보낼 수는 있지만 배송비가 물건값보다 훨씬 비싸요. 캐리어 위쪽에 넣어 오는 걸 추천해요.",
+        "특송 2kg 약 100,000원 (1,650 Kč, 웨하스 값의 몇 배)"),
+    "cubist_design": ("ok",
+        "도자기·유리라 파손주의 포장이 꼭 필요해요. 매장에 해외배송이 되는지 물어보고, 안 되면 국제특송으로 보내세요.",
+        "상자 2~5kg 기준 약 100,000~153,000원 (1,650~2,540 Kč, 특송, 보험·포장비 별도)"),
+}
+
 
 def _meta(conn, key):
     row = conn.execute("SELECT value FROM site_meta WHERE key=?", (key,)).fetchone()
@@ -159,6 +213,26 @@ def seed_photos():
         conn.execute("INSERT INTO site_meta (key, value) VALUES (?, ?)", ("product_photos_seeded", "1"))
         conn.commit()
         print(f"[products] added {len(rows)} bundled photos", flush=True)
+        return True
+    finally:
+        conn.close()
+
+
+def seed_shipping():
+    """Once: fill shipping info for products that have none (admins can change it later). True when it wrote."""
+    conn = dbmod.get_conn()
+    try:
+        if _meta(conn, "product_shipping_seeded"):
+            return False
+        n = 0
+        for pid, (status, method, cost) in SHIPPING.items():
+            row = conn.execute("SELECT ship_status, ship_method, ship_cost FROM products WHERE id=?", (pid,)).fetchone()
+            if row and not (row["ship_status"] or row["ship_method"] or row["ship_cost"]):
+                conn.execute("UPDATE products SET ship_status=?, ship_method=?, ship_cost=? WHERE id=?", (status, method, cost, pid))
+                n += 1
+        conn.execute("INSERT INTO site_meta (key, value) VALUES (?, ?)", ("product_shipping_seeded", "1"))
+        conn.commit()
+        print(f"[products] added shipping info to {n} products", flush=True)
         return True
     finally:
         conn.close()

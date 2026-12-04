@@ -31,6 +31,20 @@
         <label for="tip">살 때 팁 (선택)</label>
         <textarea id="tip" name="tip" maxlength="500" placeholder="예: 원산지 증명서를 주는 곳에서 사세요.">{{ values.tip or '' }}</textarea>
       </div>
+      <fieldset class="check-list">
+        <legend>국제배송 (한국으로 보내기)</legend>
+        <div>
+          <label for="ship_status">배송 가능 여부</label>
+          <select id="ship_status" name="ship_status">
+            <option value="" {{ 'selected' if not values.ship_status else '' }}>표시 안 함</option>
+            {% for code, label in ship_statuses.items() %}
+            <option value="{{ code }}" {{ 'selected' if values.ship_status == code else '' }}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div><label for="ship_method">배송 방법</label><textarea id="ship_method" name="ship_method" maxlength="500" placeholder="예: 매장 해외배송 또는 국제특송(DHL·UPS), 파손주의 포장">{{ values.ship_method or '' }}</textarea></div>
+        <div><label for="ship_cost">예상 비용</label><input id="ship_cost" type="text" name="ship_cost" maxlength="200" value="{{ values.ship_cost or '' }}" placeholder="예: 상자 2~5kg 기준 약 1,650~2,540 Kč (특송)"></div>
+      </fieldset>
       <fieldset class="check-list image-field">
         <legend>대표 사진 (최대 {{ max_images }}장)</legend>
         {% if images %}

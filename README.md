@@ -67,6 +67,13 @@ uvicorn app.main:app --reload --reload-dir app --env-file .env --port 8000
 - 사진 목록은 `scripts/product_photo_picks.json`(상품별 Commons 파일 이름), 다시 받기는
   `python scripts/fetch_product_photos.py` (Pillow 필요, 받은 파일은 건너뜀).
 
+## 국제배송 안내
+
+- 대표상품 화면 맨 위의 "한국으로 국제배송 안내"에 배송 방법(매장 해외배송·체코 우체국·국제특송), 무게별 예상 요금, 한국 세관 면세 기준을 모았어요.
+- 상품마다 국제배송 가능 여부, 배송 방법, 예상 비용을 보여줘요. 관리자는 상품 수정 화면에서 고칠 수 있어요(영어 칸 포함).
+- 기본값은 `app/products_data.py`의 `SHIPPING`에 있고, 서버가 처음 켜질 때 배송 정보가 없는 상품에만 한 번 넣어요.
+- 예상 요금은 DHL Express 참고 요금(가격 비교 사이트, 2026년 12월)을 원화로 바꾼 값이라 실제와 다를 수 있어요. 무게별 요금표는 `products_data.py`의 `SHIP_RATES`, 환율은 `KRW_PER_CZK`(2026년 11월 평균 1 Kč ≈ 60.4원)에서 바꿀 수 있어요.
+
 ## 이메일 발송 설정
 
 `.env`의 `SMTP_*` 값을 채우면 `/inquiry` 폼 제출 시 실제 이메일이 발송됩니다.

@@ -215,6 +215,47 @@ PLACES_BY_NAME = {
 }
 
 
+
+# English shipping info for products (merged into PRODUCTS above)
+PRODUCT_SHIPPING = {
+    "crystal_glass": {
+        "ship_method": "First ask the crystal shop whether it ships abroad after you buy. If you send it yourself, international express (DHL, UPS) is the safest. Double 'fragile' packing and insurance are recommended.",
+        "ship_cost": "About ₩100,000–153,000 (1,650–2,540 Kč) for a 2–5 kg box of glasses or vases (express; insurance and packing extra)"},
+    "garnet_jewelry": {
+        "ship_method": "Small and light, so carrying it home yourself is cheapest. If you send it, declare its value and use insured international express or registered Czech Post parcel.",
+        "ship_cost": "About ₩100,000 (1,650 Kč) for a small box up to 2 kg (express)"},
+    "marionette": {
+        "ship_method": "Large puppets are charged by box size (volumetric weight), not actual weight. Ask the workshop for a sturdy box and send it by international express.",
+        "ship_cost": "Around ₩153,000 (2,540 Kč) for a medium puppet box; ₩234,000 (3,880 Kč) or more for large ones (express 5–10 kg rates)"},
+    "wooden_toys": {
+        "ship_method": "Light and hard to break, so a Czech Post (Česká pošta) international parcel works fine. Use international express if you want it fast.",
+        "ship_cost": "About ₩100,000 (1,650 Kč) for 2 kg by express · Czech Post parcels are usually cheaper (check at the counter)"},
+    "beer_cosmetics": {
+        "ship_method": "Many carriers restrict liquids and sprays. Send creams and solid soaps, and pack liquids in your checked luggage.",
+        "ship_cost": "About ₩100,000 (1,650 Kč) for 2 kg (express)"},
+    "herbal_cosmetics": {
+        "ship_method": "Solid soaps are easy to send, but carriers may restrict liquids such as oils. Ask the carrier before sending.",
+        "ship_cost": "About ₩100,000 (1,650 Kč) for 2 kg (express)"},
+    "becherovka": {
+        "ship_method": "Most postal and express services don't accept alcohol from private senders. Bring it in your checked luggage. Entering Korea, 2 bottles of alcohol (2 L and US$400 in total) are duty-free.",
+        "ship_cost": "Checked luggage instead of shipping (no extra cost within your baggage allowance)"},
+    "czech_beer": {
+        "ship_method": "Private international shipping of beer is rarely accepted either. Wrap it in clothes and bring it in checked luggage. Korea's duty-free limit is 2 bottles of alcohol (2 L and US$400 in total).",
+        "ship_cost": "Checked luggage instead of shipping"},
+    "absinthe": {
+        "ship_method": "As alcohol it's hard to ship, and spirits over 70% ABV aren't allowed even in checked luggage. Check the strength on the bottle.",
+        "ship_cost": "Checked luggage instead of shipping (70% ABV or less only)"},
+    "spa_wafers": {
+        "ship_method": "You can send them, but shipping costs far more than the wafers. Better to pack them at the top of your suitcase.",
+        "ship_cost": "About ₩100,000 (1,650 Kč) for 2 kg by express (several times the price of the wafers)"},
+    "cubist_design": {
+        "ship_method": "Ceramics and glass need 'fragile' packing. Ask the shop if it ships abroad; if not, use international express.",
+        "ship_cost": "About ₩100,000–153,000 (1,650–2,540 Kč) for a 2–5 kg box (express; insurance and packing extra)"},
+}
+for _pid, _fields in PRODUCT_SHIPPING.items():
+    PRODUCTS.setdefault(_pid, {}).update(_fields)
+
+
 def seed_english():
     """Store bundled English texts that are missing (startup). Returns how many were added."""
     n = seed_texts("attraction", "en", ATTRACTIONS)
