@@ -28,6 +28,8 @@ async def products_page(request):
     return templates.TemplateResponse(request, "products.html", {
         "active": "products", "user": user, "categories": categories,
         "ship_statuses": products_data.SHIP_STATUSES, "shipping_as_of": products_data.SHIPPING_AS_OF,
+        "ship_rates": [(kg, kc, products_data.won(kc), ex) for kg, kc, ex in products_data.SHIP_RATES],
+        "krw_per_czk": products_data.KRW_PER_CZK, "fx_period": products_data.FX_PERIOD,
     })
 
 

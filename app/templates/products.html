@@ -21,12 +21,12 @@
     <table class="ship-table">
       <thead><tr><th>{{ _("상자 무게") }}</th><th>{{ _("예상 요금") }}</th><th>{{ _("예") }}</th></tr></thead>
       <tbody>
-        <tr><td>2kg</td><td>{{ _("약 1,650 Kč") }}</td><td>{{ _("가넷 주얼리, 화장품 몇 개, 작은 나무 장난감") }}</td></tr>
-        <tr><td>5kg</td><td>{{ _("약 2,540 Kč") }}</td><td>{{ _("크리스탈 잔 세트, 중간 크기 마리오네트") }}</td></tr>
-        <tr><td>10kg</td><td>{{ _("약 3,880 Kč") }}</td><td>{{ _("큰 화병·디캔터, 큰 마리오네트") }}</td></tr>
+        {% for kg, kc, krw, example in ship_rates %}
+        <tr><td>{{ kg }}kg</td><td>{{ _("약 {won}원", won="{:,}".format(krw)) }} <span class="small muted">({{ "{:,}".format(kc) }} Kč)</span></td><td>{{ _(example) }}</td></tr>
+        {% endfor %}
       </tbody>
     </table>
-    <p class="small muted">{{ _("DHL Express 참고 요금(가격 비교 사이트, {date} 기준)이에요. 상자가 크면 실제 무게 대신 부피무게로 계산돼 더 비쌀 수 있고, 보험·포장비는 따로예요. 보내기 전에 택배사 홈페이지나 창구에서 꼭 확인하세요.", date=_(shipping_as_of)) }}</p>
+    <p class="small muted">{{ _("원화는 {period} 평균 환율(1 Kč ≈ {rate}원)로 계산해 천 원 단위로 반올림했어요.", period=_(fx_period), rate=krw_per_czk) }} {{ _("DHL Express 참고 요금(가격 비교 사이트, {date} 기준)이에요. 상자가 크면 실제 무게 대신 부피무게로 계산돼 더 비쌀 수 있고, 보험·포장비는 따로예요. 보내기 전에 택배사 홈페이지나 창구에서 꼭 확인하세요.", date=_(shipping_as_of)) }}</p>
     <h3>{{ _("한국 세관") }}</h3>
     <ul>
       <li>{{ _("보낸 물건은 물건값(체코 안에서 낸 세금 포함)이 US$150 이하면 관세·부가세가 면제돼요. 넘으면 초과분이 아니라 전체 금액에 세금이 붙어요.") }}</li>
