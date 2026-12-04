@@ -8,27 +8,6 @@
   {% if is_admin(user) %}<p class="small"><a href="/admin/products">{{ _("상품·가게 관리 →") }}</a></p>{% endif %}
 </div>
 
-<section class="ship-summary" aria-labelledby="ship-summary-title">
-  <h2 id="ship-summary-title">{{ _("🌏 상품별 한국 국제배송 한눈에 보기") }}</h2>
-  <p class="small muted">{{ _("상품 이름을 누르면 자세한 설명으로, 방법을 누르면 아래 '배송·세관 사이트'로 이동해요.") }}</p>
-  <div class="ship-summary-scroll">
-  <table class="ship-table ship-summary-table">
-    <thead><tr><th>{{ _("상품") }}</th><th>{{ _("배송") }}</th><th>{{ _("추천 방법") }}</th><th>{{ _("예상 무게") }}</th><th>{{ _("예상 비용") }}</th></tr></thead>
-    <tbody>
-      {% for c in categories %}{% for p in c.products %}
-      <tr>
-        <td><a href="#prod-{{ p.id }}" class="ship-prod-link">{{ p.name }}</a></td>
-        <td>{% if p.ship_status in ship_statuses %}<span class="ship-badge ship-{{ p.ship_status }}">{{ _(ship_statuses[p.ship_status]) }}</span>{% else %}<span class="muted">–</span>{% endif %}</td>
-        <td>{% for w in p.ways %}<a class="way-chip" href="#way-{{ w }}">{{ _(ship_ways[w]) }}</a>{% else %}<span class="muted">–</span>{% endfor %}</td>
-        <td>{{ p.ship_weight or '–' }}</td>
-        <td>{{ p.ship_cost or '–' }}</td>
-      </tr>
-      {% endfor %}{% endfor %}
-    </tbody>
-  </table>
-  </div>
-  <p class="small muted">{{ _("원화는 {period} 평균 환율(1 Kč ≈ {rate}원)로 계산해 천 원 단위로 반올림했어요.", period=_(fx_period), rate=krw_per_czk) }} <a href="#ship-sites">{{ _("배송 방법·요금표·세관 기준 보기 ↓") }}</a></p>
-</section>
 
 <div class="product-filter" role="toolbar" aria-label="{{ _("상품 종류") }}">
   <button type="button" class="chip" data-filter="all" aria-pressed="true">{{ _("전체") }}</button>
@@ -105,7 +84,7 @@
 
 <section class="ship-sites" id="ship-sites" aria-labelledby="ship-sites-title">
   <h2 id="ship-sites-title">{{ _("배송·세관 사이트") }}</h2>
-  <p class="small muted">{{ _("위 표의 추천 방법마다 쓸 수 있는 사이트와 기준을 모았어요. 요금과 조건은 바뀔 수 있으니 보내기 전에 각 사이트에서 확인하세요.") }}</p>
+  <p class="small muted">{{ _("상품마다 표시된 추천 방법별로 쓸 수 있는 사이트와 기준을 모았어요. 요금과 조건은 바뀔 수 있으니 보내기 전에 각 사이트에서 확인하세요.") }}</p>
 
   <div class="way-block" id="way-shop">
     <h3>{{ _(ship_ways.shop) }}</h3>
