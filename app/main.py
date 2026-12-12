@@ -47,6 +47,7 @@ async def lifespan(app):
     products_data.seed_shipping()
     products_data.seed_shipping_details()
     attractions_data.seed()
+    attractions_data.add_new_places()
     attractions_data.fill_photos()
     content_en.seed_english()
     try:

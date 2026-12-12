@@ -105,6 +105,16 @@ PLACES = [
      "프라하에서 Děčín 행 열차 약 1시간 30분 → 버스로 Hřensko → 등산로 약 1시간",
      "4~10월 10:00–18:00 · 겨울에는 주말에만 개방",
      4.7, "Hřensko, 407 17 Hřensko", None),
+    ("kutna_hora_remarried", "filming", "쿠트나호라 옛 거리 (재혼황후)", "Kutná Hora · Šultysova",
+     "디즈니+ 드라마 〈재혼황후〉(2026)의 거리 장면을 찍은 중세 은광 도시. 2025년 여름 쉴티소바(Šultysova) 거리와 주변 골목에 한글 간판을 단 상점을 꾸며 촬영했어요. 성 바르바라 성당, 세들레츠 해골 성당과 묶어 하루 코스로 다녀오기 좋아요.",
+     "프라하 중앙역(Praha hl.n.)에서 기차 약 1시간 → Kutná Hora hl.n. 역에서 Kutná Hora město 행 지역열차로 갈아타 약 10분 → 시내 중심까지 도보 약 10분. 시간표는 IDOS·České dráhy 앱에서 확인하세요",
+     "거리는 언제든 걸어볼 수 있어요 · 상점·카페 영업시간은 가게마다 달라요",
+     4.5, "Šultysova, 284 01 Kutná Hora", None),
+    ("kromeriz_garden", "filming", "크로메르지시 꽃 정원 (재혼황후)", "Květná zahrada, Kroměříž",
+     "17세기에 만든 바로크 정원으로 유네스코 세계유산이에요. 디즈니+ 〈재혼황후〉에서 나비에와 하인리가 만나는 정원 장면을 이곳에서 찍었어요. 기하학 무늬 화단, 조각상이 늘어선 긴 열주 회랑(콜로나다), 미로 정원이 볼거리예요.",
+     "프라하 중앙역에서 기차 약 3시간 (Přerov나 Hulín에서 Kroměříž 행 지역열차로 갈아타기) → Kroměříž 역에서 정원까지 도보 약 15~20분. 거리가 멀어 브르노·올로모우츠와 묶어 1박하는 일정을 추천해요",
+     "계절마다 달라요 · 겨울에는 단축 운영이나 휴무일이 있으니 방문 전 공식 안내를 확인하세요",
+     4.7, "Květná zahrada, 767 01 Kroměříž", None),
 
     # ---------- 명소 ----------
     ("petrin", "sights", "페트린 전망대", "Petřínská rozhledna",
@@ -217,6 +227,44 @@ def seed():
         conn.commit()
         print(f"[attractions] seeded {len(rows)} places", flush=True)
         return True
+    finally:
+        conn.close()
+
+
+# Places added after the first seed: inserted once into existing databases (admins may delete them later)
+ADDED_PLACES = ("kutna_hora_remarried", "kromeriz_garden")
+
+
+def add_new_places():
+    """Insert ADDED_PLACES that an existing database has never had (once each; deletions by admins stick)."""
+    conn = dbmod.get_conn()
+    try:
+        done = set(json.loads(_meta(conn, "attractions_added") or "[]"))
+        by_id = {p[0]: p for p in PLACES}
+        count = 0
+        for pid in ADDED_PLACES:
+            if pid in done:
+                continue
+            done.add(pid)
+            if conn.execute("SELECT 1 FROM attractions WHERE id=?", (pid,)).fetchone():
+                continue
+            _, cat, name, local, desc, transit, hours, rating, address, photo = by_id[pid]
+            if conn.execute("SELECT COUNT(*) AS n FROM attractions WHERE category=?", (cat,)).fetchone()["n"] >= MAX_PER_CATEGORY:
+                print(f"[attractions] {cat} is full, skipped {pid}", flush=True)
+                continue
+            last = conn.execute("SELECT MAX(sort_order) AS m FROM attractions WHERE category=?", (cat,)).fetchone()["m"]
+            path, credit, lic, src = photo or (None, None, None, None)
+            conn.execute(
+                """INSERT INTO attractions (id, category, name, name_local, description, transit, hours, rating, address,
+                                            photo_path, photo_credit, photo_license, photo_source, sort_order)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (pid, cat, name, local, desc, transit, hours, rating, address, path, credit, lic, src, (last if last is not None else -1) + 1))
+            count += 1
+        _set_meta(conn, "attractions_added", json.dumps(sorted(done)))
+        conn.commit()
+        if count:
+            print(f"[attractions] added {count} new places", flush=True)
+        return count
     finally:
         conn.close()
 
