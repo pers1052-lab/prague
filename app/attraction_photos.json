@@ -142,5 +142,85 @@
   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source_url": "https://commons.wikimedia.org/wiki/File:Krom%C4%9B%C5%99%C3%AD%C5%BE,_Kv%C4%9Btn%C3%A1_zahrada,_kolon%C3%A1da.jpg",
   "title": "File:Kroměříž, Květná zahrada, kolonáda.jpg"
+ },
+ "ev_christmas_markets": {
+  "file": "ev_christmas_markets.jpg",
+  "credit": "PatrikPaprika",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha,_Starom%C4%9Bstsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_v%C3%A1no%C4%8Dn%C3%AD_trhy_(4).JPG",
+  "title": "File:Praha, Staroměstské náměstí, vánoční trhy (4).JPG"
+ },
+ "ev_new_year": {
+  "file": "ev_new_year.jpg",
+  "credit": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prague_Old_Town_Square_by_night,_2012.jpg",
+  "title": "File:Prague Old Town Square by night, 2012.jpg"
+ },
+ "ev_matejska": {
+  "file": "ev_matejska.jpg",
+  "credit": "user:Chmee2",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Mat%C4%9Bjsk%C3%A1_pou%C5%A5.jpg",
+  "title": "File:Matějská pouť.jpg"
+ },
+ "ev_easter_markets": {
+  "file": "ev_easter_markets.jpg",
+  "credit": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Easter_markets_at_the_Old_Town_Square,_2019_(01).jpg",
+  "title": "File:Easter markets at the Old Town Square, 2019 (01).jpg"
+ },
+ "ev_witches_night": {
+  "file": "ev_witches_night.jpg",
+  "credit": "Chmee2",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Walpurgis_Night_in_Jesenice_in_2016_(52).JPG",
+  "title": "File:Walpurgis Night in Jesenice in 2016 (52).JPG"
+ },
+ "ev_prague_spring": {
+  "file": "ev_prague_spring.jpg",
+  "credit": "Jorge Royan",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Smetana_Hall_at_the_Municipal_House_(Obecni_Dum),_Prague_-_9012.jpg",
+  "title": "File:Smetana Hall at the Municipal House (Obecni Dum), Prague - 9012.jpg"
+ },
+ "ev_museum_night": {
+  "file": "ev_museum_night.jpg",
+  "credit": "VitVit",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:N%C3%A1rodn%C3%AD_muzeum_ve%C4%8Der_1.jpg",
+  "title": "File:Národní muzeum večer 1.jpg"
+ },
+ "ev_five_petalled_rose": {
+  "file": "ev_five_petalled_rose.jpg",
+  "credit": "Dv uco:110360",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Pr%C5%AFvod_Krumlov_jezdec.JPG",
+  "title": "File:Průvod Krumlov jezdec.JPG"
+ },
+ "ev_kviff": {
+  "file": "ev_kviff.jpg",
+  "credit": "ŠJů ( cs:ŠJů )",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Karlovy_Vary,_Thermal,_p%C5%99ed_IFF_2010_(01).jpg",
+  "title": "File:Karlovy Vary, Thermal, před IFF 2010 (01).jpg"
+ },
+ "ev_signal": {
+  "file": "ev_signal.jpg",
+  "credit": "Martin2035",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Signal_festival_2017_Riegrovy_sady,_Prague.jpg",
+  "title": "File:Signal festival 2017 Riegrovy sady, Prague.jpg"
  }
 }
