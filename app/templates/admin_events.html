@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_admin_icons.html" as admin %}
+{% block title %}관리자 · 행사·축제{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>관리자</h1>
+  <p class="subtitle">[추천관광지] 화면의 「행사·축제」 탭과 맨 위 배너에 보이는 행사를 관리합니다. 날짜가 지난 행사는 내년 날짜로 바꿔주세요.</p>
+</div>
+{% include "_admin_tabs.html" %}
+
+<div class="panel">
+  <div class="admin-section-head">
+    <h2>행사·축제 <span class="muted small">{{ events | length }}개</span></h2>
+    <div class="actions"><a class="btn secondary" href="/admin/events/new">+ 행사 추가</a></div>
+  </div>
+  <ul class="admin-items">
+    {% for ev in events %}
+    <li>
+      <div class="admin-place">
+        {% if ev.photo_path %}<img src="{{ ev.photo_path }}" alt="" loading="lazy">{% else %}<span class="admin-noimg">{{ ev.emoji or '사진 없음' }}</span>{% endif %}
+        <div>
+          <strong>{{ ev.emoji }} {{ ev.name }}</strong>{% if ev.name_local %} <span class="muted small" lang="cs">{{ ev.name_local }}</span>{% endif %}
+          <div class="small muted">
+            순서 {{ ev.sort_order }} · {{ ev.months or '-' }}월 ·
+            {% if ev.range %}{{ ev.range }}{% else %}날짜 미정 ({{ ev.season or '시기 없음' }}){% endif %}
+            {% if ev.state == 'live' %} · <strong class="admin-flag live">진행 중</strong>{% endif %}
+          </div>
+          {% if ev.past %}<div class="small admin-warn">⚠ 날짜가 지났어요. 내년 일정이 나오면 날짜를 바꿔주세요 (그 전까지는 예년 기준 시기가 보여요).</div>{% endif %}
+        </div>
+      </div>
+      <div class="inquiry-meta">
+        {{ admin.edit('/admin/events/%s/edit' % ev.id, '행사 수정') }}
+        {{ admin.delete('/admin/events/%s/delete' % ev.id, '행사 삭제', '이 행사를 삭제할까요? 되돌릴 수 없어요.') }}
+      </div>
+    </li>
+    {% else %}
+    <li class="muted">아직 행사가 없어요.</li>
+    {% endfor %}
+  </ul>
+</div>
+<p class="small muted"><a href="/attractions#events">행사·축제 화면 보기 →</a></p>
+{% endblock %}

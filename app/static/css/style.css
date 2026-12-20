@@ -531,7 +531,51 @@ form.stack .image-field input[type="file"] { padding: 8px; }
   .attraction-grid { grid-template-columns: 1fr; }
   .attraction-info div { grid-template-columns: 1fr; gap: 2px; }
 }
+/* 행사·축제 */
+.event-banner { margin: 0 0 22px; padding: 16px 18px; border-radius: var(--r-md); background: var(--red-tint); border: 1px solid #F0C6CC; }
+.event-banner.soon { background: var(--fog); border-color: var(--line); }
+.event-banner h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--red-dark); }
+.event-banner.soon h2 { color: var(--slate); }
+.event-banner-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.event-banner-card { display: flex; gap: 12px; align-items: center; padding: 10px; background: var(--white); border-radius: var(--r-md); border: 1px solid var(--line); color: var(--ink); }
+.event-banner-card:hover { text-decoration: none; border-color: var(--slate); }
+.event-banner-card img, .event-banner-emoji { width: 84px; height: 64px; object-fit: cover; border-radius: var(--r-sm); flex: none; }
+.event-banner-emoji { display: grid; place-items: center; background: var(--fog); font-size: 2rem; }
+.event-banner-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.event-state { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.event-state.live { background: var(--red); color: #fff; }
+.event-state.soon { background: var(--slate); color: #fff; }
+.event-state.tba { background: var(--fog); color: var(--ink-soft); border: 1px solid var(--line); }
+.event-when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.event-when strong { color: var(--slate); }
+.event-when .small { flex-basis: 100%; }
+.event-places { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; font-size: 0.88rem; }
+.event-places a::before { content: "→ "; }
+.event-links { margin: 0; }
+.event-card.live { border-color: var(--red); box-shadow: 0 0 0 1px var(--red) inset; }
+.event-card .photo-empty { font-size: 4rem; color: inherit; }
+.month-filter { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px; margin: 10px 0 14px; scrollbar-width: thin; }
+.month-chip { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 0.88rem var(--sans); cursor: pointer; }
+.month-chip.empty { color: var(--ink-soft); opacity: 0.6; }
+.month-chip.now { border-color: var(--red); }
+.month-chip[aria-selected="true"] { background: var(--slate); border-color: var(--slate); color: var(--white); opacity: 1; }
+.month-empty { margin: 0 0 12px; }
+.event-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.event-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; background: var(--fog); border: 1px solid var(--line); color: var(--slate); }
+.event-badge:hover { text-decoration: none; border-color: var(--slate); }
+.event-badge.live { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+.event-badge.near { border-color: var(--slate); font-weight: 600; }
+.attraction-card[hidden], .month-empty[hidden] { display: none; }
+.attraction-card.flash { animation: card-flash 1.6s ease-out; }
+@keyframes card-flash { 0%, 30% { box-shadow: 0 0 0 3px var(--gilt); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .attraction-card.flash { animation: none; } }
 .admin-place { display: flex; align-items: center; gap: 12px; }
+.admin-warn { color: var(--red-dark); margin-top: 2px; }
+.admin-flag.live { color: var(--red); }
+.month-checks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px 8px; }
+.place-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 12px; }
+.date-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .month-checks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .date-pair { grid-template-columns: 1fr; } }
 .admin-place img, .admin-noimg { width: 72px; height: 54px; object-fit: cover; border-radius: var(--r-sm); flex: none; }
 .admin-noimg { display: grid; place-items: center; background: var(--fog); color: var(--ink-soft); font-size: 0.72rem; }
 .admin-attraction-photo { width: 100%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); }

@@ -129,6 +129,9 @@ EN_FIELDS = {
                 ("ship_method", "배송 방법", 500, True), ("ship_cost", "예상 비용", 200, False),
                 ("ship_weight", "예상 상자 무게", 60, False)],
     "shop": [("name", "가게 이름", 80, False), ("area", "지역", 80, False), ("note", "메모", 500, True)],
+    "event": [("name", "행사 이름", 80, False), ("venue", "장소", 120, False), ("season", "예년 기준 시기", 120, False),
+              ("description", "설명", 1200, True), ("tip", "가족 팁", 600, True), ("transit", "교통정보", 500, True),
+              ("hours", "운영시간", 200, False), ("price", "입장료", 200, False)],
 }
 
 

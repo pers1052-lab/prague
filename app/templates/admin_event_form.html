@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}관리자 · 행사 {{ '수정' if event else '추가' }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <p class="small"><a href="/admin/events">행사·축제 관리로 돌아가기</a></p>
+  <div class="page-head"><h1>행사 {{ '수정' if event else '추가' }}</h1></div>
+  <div class="panel">
+    <form class="stack" method="post" enctype="multipart/form-data">
+      <div><label for="name">행사 이름</label><input id="name" type="text" name="name" required maxlength="80" value="{{ values.name or '' }}"></div>
+      <div><label for="name_local">현지 이름 (선택)</label><input id="name_local" type="text" name="name_local" maxlength="80" lang="cs" value="{{ values.name_local or '' }}" placeholder="예: Vánoční trhy"></div>
+      <div><label for="emoji">이모지 (선택)</label><input id="emoji" type="text" name="emoji" maxlength="8" value="{{ values.emoji or '' }}" placeholder="예: 🎄"></div>
+      <fieldset class="check-list">
+        <legend>캘린더에 보일 달</legend>
+        <div class="month-checks">
+          {% for m in range(1, 13) %}<label class="small"><input type="checkbox" name="months" value="{{ m }}" {{ 'checked' if m in month_set else '' }}> {{ m }}월</label>{% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="check-list">
+        <legend>이번 회차 날짜</legend>
+        <div class="date-pair">
+          <div><label for="start_date">시작일</label><input id="start_date" type="date" name="start_date" value="{{ values.start_date or '' }}"></div>
+          <div><label for="end_date">종료일</label><input id="end_date" type="date" name="end_date" value="{{ values.end_date or '' }}"></div>
+        </div>
+        <p class="hint">일정이 아직 발표되지 않았으면 둘 다 비워두세요. 하루짜리 행사는 같은 날짜를 넣어요.</p>
+        <div><label for="season">예년 기준 시기</label><input id="season" type="text" name="season" maxlength="120" value="{{ values.season or '' }}" placeholder="예: 매년 11월 말 ~ 1월 6일"></div>
+        <p class="hint">날짜가 없거나 지났을 때 대신 보여요.</p>
+      </fieldset>
+      <div><label for="venue">장소</label><input id="venue" type="text" name="venue" maxlength="120" value="{{ values.venue or '' }}" placeholder="예: 구시가지 광장 · 바츨라프 광장"></div>
+      <div><label for="address">주소 (구글 지도 검색에 사용)</label><input id="address" type="text" name="address" maxlength="200" value="{{ values.address or '' }}"></div>
+      <fieldset class="check-list">
+        <legend>연결할 추천관광지 (카드에 행사 배지가 붙어요)</legend>
+        <div class="place-checks">
+          {% for pid, pname in places %}<label class="small"><input type="checkbox" name="place_ids" value="{{ pid }}" {{ 'checked' if pid in place_set else '' }}> {{ pname }}</label>{% endfor %}
+        </div>
+      </fieldset>
+      <div><label for="description">설명</label><textarea id="description" name="description" maxlength="1200">{{ values.description or '' }}</textarea></div>
+      <div><label for="tip">가족 팁</label><textarea id="tip" name="tip" maxlength="600">{{ values.tip or '' }}</textarea></div>
+      <div><label for="transit">교통정보</label><textarea id="transit" name="transit" maxlength="500">{{ values.transit or '' }}</textarea></div>
+      <div><label for="hours">운영시간</label><input id="hours" type="text" name="hours" maxlength="200" value="{{ values.hours or '' }}"></div>
+      <div><label for="price">입장료</label><input id="price" type="text" name="price" maxlength="200" value="{{ values.price or '' }}" placeholder="예: 입장 무료"></div>
+      <div><label for="website">공식 사이트 (선택)</label><input id="website" type="url" name="website" maxlength="300" value="{{ values.website or '' }}" placeholder="https://"></div>
+      <fieldset class="check-list image-field">
+        <legend>대표 사진 (1장)</legend>
+        {% if values.photo_path %}
+        <img class="admin-attraction-photo" src="{{ values.photo_path }}" alt="{{ values.name }}">
+        <label class="small"><input type="checkbox" name="remove_photo" value="1"> 사진 빼기</label>
+        {% endif %}
+        <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+        <p class="hint" style="margin-top:6px">사진이 없으면 연결한 첫 번째 관광지의 사진을 써요. JPG·PNG·WebP, 10MB까지.</p>
+        <div><label for="photo_credit">사진 출처 표시 (선택)</label><input id="photo_credit" type="text" name="photo_credit" maxlength="120" value="{{ values.photo_credit or '' }}"></div>
+        <div><label for="photo_license">라이선스 (선택)</label><input id="photo_license" type="text" name="photo_license" maxlength="60" value="{{ values.photo_license or '' }}"></div>
+        <div><label for="photo_source">출처 링크 (선택)</label><input id="photo_source" type="text" name="photo_source" maxlength="300" value="{{ values.photo_source or '' }}"></div>
+      </fieldset>
+      <div><label for="sort_order">순서</label><input id="sort_order" type="number" name="sort_order" value="{{ values.sort_order }}"></div>
+      <p class="hint">숫자가 작을수록 앞에 나와요.</p>
+      {% include "_admin_en_fields.html" %}
+      <div class="actions">
+        <button class="btn" type="submit">저장</button>
+        <a class="btn secondary" href="/admin/events">취소</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

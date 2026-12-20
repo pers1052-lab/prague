@@ -5,3 +5,4 @@ itsdangerous>=2.2.0
 python-multipart>=0.0.26
 psycopg[binary]>=3.2
 cloudinary>=1.40
+tzdata>=2024.1
