@@ -14,6 +14,28 @@
 </section>
 {% endblock %}
 {% block content %}
+{% if banner.events %}
+<section class="home-events" aria-labelledby="home-events-title">
+  <div class="home-events-head">
+    <h2 class="section-title" id="home-events-title">{{ _("📍 지금 프라하에서는") }}</h2>
+    <a class="more" href="/attractions#events">{{ _("행사·축제 {n}개 모두 보기", n=event_count) }}</a>
+  </div>
+  <div class="event-banner-list">
+    {% for ev in banner.events %}
+    <a class="event-banner-card" href="/attractions#event-{{ ev.id }}">
+      {% if ev.photo_path %}<img src="{{ ev.photo_path }}" alt="" loading="lazy" decoding="async">{% else %}<span class="event-banner-emoji" aria-hidden="true">{{ ev.emoji }}</span>{% endif %}
+      <span class="event-banner-text">
+        <strong>{{ ev.emoji }} {{ ev.name }}</strong>
+        {% if ev.state == 'live' %}<span class="event-state live">{{ _("진행 중") }} · {{ _("오늘까지") if ev.days == 0 else _("{n}일 남음", n=ev.days) }}</span>
+        {% else %}<span class="event-state soon">{{ _("오늘 시작") if ev.days == 0 else "D-%d" % ev.days }}</span>{% endif %}
+        <span class="small muted">{{ ev.range }}{% if ev.venue %} · {{ ev.venue }}{% endif %}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="route" aria-labelledby="route-title">
   <h2 class="section-title" id="route-title">{{ _("10일간의 동선") }}</h2>
   <ol class="route-line">
@@ -64,9 +86,10 @@
       <ul class="service-points">
         <li>{{ _("장소마다 대표 사진, 가족 추천 평점, 설명") }}</li>
         <li>{{ _("가는 방법(트램·지하철·버스)과 운영시간, 구글 지도 길찾기") }}</li>
+        {% if event_count %}<li>{{ _("해마다 열리는 행사·축제 {n}개를 월별 캘린더로", n=event_count) }}</li>{% endif %}
         {% if a and a.top %}<li>{{ _("평점 높은 곳:") }} {{ a.top | join(', ') }}</li>{% endif %}
       </ul>
-      {% if a %}<div class="service-chips">{% for cid, name, n in a.categories %}<a class="chip" href="/attractions#{{ cid }}">{{ _(name) }}</a>{% endfor %}</div>{% endif %}
+      {% if a %}<div class="service-chips">{% for cid, name, n in a.categories %}<a class="chip" href="/attractions#{{ cid }}">{{ _(name) }}</a>{% endfor %}{% if event_count %}<a class="chip" href="/attractions#events">{{ _("행사·축제") }}</a>{% endif %}</div>{% endif %}
       <a class="more" href="/attractions">{{ _("추천관광지 보기") }}</a>
     </article>
 

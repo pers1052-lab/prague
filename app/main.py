@@ -34,7 +34,14 @@ STATIC_DIR = pathlib.Path(__file__).resolve().parent / "static"
 
 async def home(request):
     user = get_current_user(request)
-    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user, "stats": home_data.stats(i18n.lang_of(request))})
+    lang = i18n.lang_of(request)
+    try:
+        events, banner = events_data.view(lang)
+    except Exception as exc:  # the home page should still show without the events table
+        print(f"[home] events failed: {exc!r}", flush=True)
+        events, banner = [], {"events": []}
+    return templates.TemplateResponse(request, "home.html", {"active": "home", "user": user, "stats": home_data.stats(lang),
+                                                             "banner": banner, "event_count": len(events)})
 
 
 @contextlib.asynccontextmanager
