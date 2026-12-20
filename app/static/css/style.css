@@ -178,6 +178,9 @@ nav.main-nav a.active { color: #fff; border-bottom-color: var(--red); font-weigh
 .hero .dates { font-family: var(--serif); font-size: 1.05rem; color: #fff; margin-bottom: 10px; }
 
 /* ---------- home: 10-day route drawn as a tram line ---------- */
+.home-events { margin: 8px 0 44px; }
+.home-events-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+.home-events-head .section-title { margin: 0; }
 .route { margin: 8px 0 56px; }
 .route-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); position: relative; }
 .route-line::before { content: ""; position: absolute; left: 5%; right: 5%; top: 11px; height: 4px; background: var(--red); border-radius: 2px; }

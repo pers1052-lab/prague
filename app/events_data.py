@@ -19,6 +19,7 @@ try:
 except Exception:  # no tz database: Central European Time without DST is close enough for dates
     PRAGUE_TZ = datetime.timezone(datetime.timedelta(hours=1))
 
+BANNER_SOON_DAYS = 30  # next to events on now, banners also list ones starting within this many days
 SOON_DAYS = 60  # attraction-card badges show "D-n" for events starting within this many days
 PHOTO_PREFIX = "ev_"  # event photos share the attraction photo manifest; their ids start with this
 
@@ -215,3 +216,45 @@ def all_events():
         return [dict(r) for r in conn.execute("SELECT * FROM events ORDER BY sort_order, name").fetchall()]
     finally:
         conn.close()
+
+
+EVENT_FIELDS = ["name", "venue", "season", "description", "tip", "transit", "hours", "price"]
+
+
+def view(lang, on=None, places_by_id=None):
+    """(events with display fields, banner) for the attractions page and the home page.
+
+    places_by_id: {attraction id: place dict} to link events to attraction cards and borrow their photo;
+    loaded from the DB when not given."""
+    from .i18n import localize_rows
+    on = on or today()
+    if places_by_id is None:
+        conn = dbmod.get_conn()
+        try:
+            places_by_id = {r["id"]: dict(r) for r in conn.execute(
+                "SELECT id, name, photo_path, photo_credit, photo_license, photo_source FROM attractions").fetchall()}
+        finally:
+            conn.close()
+        localize_rows(list(places_by_id.values()), "attraction", ["name"], lang)
+    events = localize_rows(all_events(), "event", EVENT_FIELDS, lang)
+    for ev in events:
+        ev["state"], ev["days"] = status(ev, on)
+        start, end = parse_date(ev["start_date"]), parse_date(ev["end_date"])
+        ev["range"] = date_range(start, end) if ev["state"] != "tba" else ""
+        ev["start"] = start
+        ev["month_list"] = parse_months(ev["months"])
+        ev["places"] = [places_by_id[pid] for pid in (ev["place_ids"] or "").split(",") if pid in places_by_id]
+        if not ev["photo_path"]:  # borrow the photo of the first linked attraction
+            for p in ev["places"]:
+                if p["photo_path"]:
+                    ev.update(photo_path=p["photo_path"], photo_credit=p["photo_credit"],
+                              photo_license=p["photo_license"], photo_source=p["photo_source"])
+                    break
+    live = [e for e in events if e["state"] == "live"]
+    upcoming = sorted((e for e in events if e["state"] == "soon"), key=lambda e: e["start"])
+    near = [e for e in upcoming if e["days"] <= BANNER_SOON_DAYS]
+    if live:  # what is on now, plus anything starting within a few weeks
+        banner = {"kind": "live", "events": live + near, "mixed": bool(near)}
+    else:
+        banner = {"kind": "soon", "events": upcoming[:3], "mixed": False}
+    return events, banner
