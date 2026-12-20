@@ -150,6 +150,32 @@ CREATE TABLE IF NOT EXISTS attractions (
     sort_order INTEGER NOT NULL
 );
 
+-- 시즌 행사·축제 (추천관광지 화면의 행사·축제 탭). 날짜는 YYYY-MM-DD 문자열, months는 "11,12,1"
+CREATE TABLE IF NOT EXISTS events (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    name_local TEXT,
+    emoji TEXT,
+    months TEXT,
+    start_date TEXT,
+    end_date TEXT,
+    season TEXT,
+    venue TEXT,
+    address TEXT,
+    place_ids TEXT,
+    description TEXT,
+    tip TEXT,
+    transit TEXT,
+    hours TEXT,
+    price TEXT,
+    website TEXT,
+    photo_path TEXT,
+    photo_credit TEXT,
+    photo_license TEXT,
+    photo_source TEXT,
+    sort_order INTEGER NOT NULL
+);
+
 -- Translations of DB content (attractions, products, shops, ...) per language
 CREATE TABLE IF NOT EXISTS i18n_text (
     entity TEXT NOT NULL,

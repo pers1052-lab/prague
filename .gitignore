@@ -6,4 +6,5 @@ app/static/uploads/places/*
 !app/static/uploads/places/.gitkeep
 app/static/uploads/products/*
 app/static/uploads/attractions/*
+app/static/uploads/events/*
 venv/

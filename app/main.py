@@ -15,6 +15,7 @@ from . import content_en
 from . import transit_data
 from . import products_data
 from . import attractions_data
+from . import events_data
 from .templating import templates
 from .auth_router import get_current_user, routes as auth_routes
 from .journal_router import routes as journal_routes
@@ -24,6 +25,7 @@ from .transit_router import routes as transit_routes
 from .products_router import routes as products_routes
 from .attractions_router import routes as attractions_routes
 from .admin_attractions_router import routes as admin_attractions_routes
+from .admin_events_router import routes as admin_events_routes
 from .admin_router import routes as admin_routes
 from .admin_products_router import routes as admin_products_routes
 
@@ -49,6 +51,8 @@ async def lifespan(app):
     attractions_data.seed()
     attractions_data.add_new_places()
     attractions_data.fill_photos()
+    events_data.seed()
+    events_data.fill_photos()
     content_en.seed_english()
     try:
         transit_data.sync_from_file()
@@ -70,6 +74,7 @@ routes = [
     *admin_routes,
     *admin_products_routes,
     *admin_attractions_routes,
+    *admin_events_routes,
     Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
 ]
 
