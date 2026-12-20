@@ -22,6 +22,11 @@
       if (on) shown += 1;
     });
     if (empty) empty.hidden = shown > 0;
+    // keep the chosen month visible in the (sideways-scrolling) strip on phones, without moving the page
+    const chip = months.querySelector(`[data-month="${m}"]`);
+    if (chip && months.scrollWidth > months.clientWidth) {
+      months.scrollLeft = chip.offsetLeft - months.offsetLeft - (months.clientWidth - chip.offsetWidth) / 2;
+    }
   };
   if (months) {
     const now = months.dataset.current;
