@@ -50,6 +50,13 @@ CREATE TABLE IF NOT EXISTS favorites (
     UNIQUE(user_id, place_id)
 );
 
+-- 여행준비 체크리스트: 로그인한 사람이 체크한 준비물 (비로그인은 브라우저에만 저장)
+CREATE TABLE IF NOT EXISTS user_checklist (
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    item_id TEXT NOT NULL,
+    PRIMARY KEY (user_id, item_id)
+);
+
 -- Tram/metro lines imported from app/static/data/trams.json (PID GTFS, refreshed weekly)
 CREATE TABLE IF NOT EXISTS transit_routes (
     id TEXT PRIMARY KEY,
@@ -257,6 +264,7 @@ ADDED_COLUMNS = [
     ("product_images", "license_url"), ("product_images", "source_url"),
     ("products", "ship_status"), ("products", "ship_method"), ("products", "ship_cost"),
     ("products", "ship_ways"), ("products", "ship_weight"), ("shops", "website"),
+    ("attractions", "price"), ("attractions", "visitor_pass"), ("attractions", "lat"), ("attractions", "lng"),
 ]
 
 

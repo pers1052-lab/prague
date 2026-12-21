@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ _("추천일정") }}{% endblock %}
+{% block head %}<script src="{{ asset('js/itinerary.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ _("추천일정") }}</h1>
+  <p class="subtitle">{{ _("아이와 함께 무리하지 않고 다닐 수 있게 짠 가족여행 코스예요. 온천에서 쉬어 가는 일정도 있어요.") }}</p>
+</div>
+
+<div class="product-filter course-tabs" role="tablist" aria-label="{{ _("일정 고르기") }}">
+  {% for c in courses %}<button type="button" class="chip" role="tab" data-course="{{ c.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ c.emoji }} {{ _(c.name) }}</button>{% endfor %}
+</div>
+
+<div class="trip-dates">
+  <label for="trip-start">{{ _("📅 출발일을 고르면 그 기간에 열리는 행사·축제를 알려드려요") }}</label>
+  <input type="date" id="trip-start" min="{{ today }}">
+  <div class="trip-events" aria-live="polite"></div>
+</div>
+<script type="application/json" id="events-data">{{ events_json | tojson }}</script>
+
+{% for c in courses %}
+<section class="course" id="course-{{ c.id }}" data-course="{{ c.id }}" data-days="{{ c.days }}"{% if not loop.first %} hidden{% endif %}>
+  <header class="course-head">
+    <h2>{{ c.emoji }} {{ _(c.name) }}</h2>
+    <p>{{ _(c.summary) }}</p>
+    <p class="small muted">👨‍👩‍👧 {{ _(c.who) }}</p>
+  </header>
+  <ol class="course-days">
+    {% for d in c.plan %}
+    <li class="course-day">
+      <h3><span class="day-num">{{ _("{n}일차", n=loop.index) }}</span> <span class="day-date"></span> {{ _(d.title) }}</h3>
+      <ul class="day-stops">
+        {% for s in d.stops %}
+        <li>
+          <span class="stop-when">{{ _(s.when) }}</span>
+          <div class="stop-body">
+            {% if s.place %}<a class="stop-place" href="{{ s.place.link }}">{% if s.place.photo_path %}<img src="{{ s.place.photo_path }}" alt="" loading="lazy" decoding="async">{% endif %}<strong>{{ s.place.name }}</strong></a>{% endif %}
+            <p>{{ _(s.text) }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="course-tip">💡 {{ _(c.tip) }}</p>
+</section>
+{% endfor %}
+<p class="small muted products-note">{{ _("교통 시간과 요금은 2026년 기준이에요. 일정은 날씨와 아이 컨디션에 맞춰 자유롭게 바꿔 주세요.") }} <a href="/guide">{{ _("여행준비 보기 →") }}</a></p>
+{% endblock %}

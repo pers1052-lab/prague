@@ -9,7 +9,7 @@ from . import i18n
 from . import storage
 from .admin_products_router import MAX_IMAGE_BYTES, _order, _text
 from .admin_router import require_admin
-from .attractions_data import CATEGORIES, CATEGORY_NAMES, MAX_PER_CATEGORY, grouped
+from .attractions_data import ALL_CATEGORIES, CATEGORY_NAMES, FOOD_CATEGORIES, MAX_PER_CATEGORY, coords, grouped
 from .templating import templates
 
 BASE = "/admin/attractions"
@@ -29,7 +29,8 @@ async def overview(request):
     if deny:
         return deny
     return templates.TemplateResponse(request, "admin_attractions.html", {
-        "active": "admin", "user": user, "groups": grouped(), "max_per": MAX_PER_CATEGORY,
+        "active": "admin", "user": user, "groups": grouped(ALL_CATEGORIES), "max_per": MAX_PER_CATEGORY,
+        "food_ids": {cid for cid, _, _ in FOOD_CATEGORIES},
         "flash": MESSAGES.get(request.query_params.get("msg")),
     })
 
@@ -45,11 +46,13 @@ async def place_form(request):
         if pid and not place:
             return RedirectResponse(url=BASE, status_code=303)
         counts = {r["category"]: r["n"] for r in conn.execute("SELECT category, COUNT(*) AS n FROM attractions GROUP BY category").fetchall()}
-        cat = request.query_params.get("category") if request.query_params.get("category") in CATEGORY_NAMES else CATEGORIES[0][0]
+        cat = request.query_params.get("category") if request.query_params.get("category") in CATEGORY_NAMES else ALL_CATEGORIES[0][0]
         values = dict(place) if place else {"category": cat, "name": "", "name_local": "", "description": "", "transit": "", "hours": "",
                                             "rating": None, "address": "", "photo_path": None, "photo_credit": "", "photo_license": "",
-                                            "photo_source": "", "sort_order": counts.get(cat, 0)}
-        ctx = {"active": "admin", "user": user, "place": place, "values": values, "categories": CATEGORIES, "counts": counts, "max_per": MAX_PER_CATEGORY,
+                                            "photo_source": "", "sort_order": counts.get(cat, 0), "price": "", "visitor_pass": None,
+                                            "lat": None, "lng": None}
+        ctx = {"active": "admin", "user": user, "place": place, "values": values, "categories": ALL_CATEGORIES,
+               "food_ids": {cid for cid, _, _ in FOOD_CATEGORIES}, "counts": counts, "max_per": MAX_PER_CATEGORY,
                **i18n.en_form_context(conn, "attraction", pid)}
         if request.method == "POST":
             form = await request.form()
@@ -61,7 +64,10 @@ async def place_form(request):
                 "photo_credit": _text(form, "photo_credit", 120), "photo_license": _text(form, "photo_license", 60),
                 "photo_source": _text(form, "photo_source", 300), "sort_order": _order(form, values["sort_order"]),
                 "photo_path": values.get("photo_path"),
+                "price": _text(form, "price", 300), "visitor_pass": "1" if form.get("visitor_pass") else "",
             }
+            pos = coords({"lat": form.get("lat"), "lng": form.get("lng")})
+            new["lat"], new["lng"] = (str(round(pos[0], 6)), str(round(pos[1], 6))) if pos else ("", "")
             ctx["values"] = new
             ctx["en"] = en = i18n.read_en_form(form, "attraction")
             moving_in = not place or place["category"] != new["category"]
@@ -88,7 +94,8 @@ async def place_form(request):
                 new["photo_path"] = None
                 new["photo_credit"], new["photo_license"], new["photo_source"] = "", "", ""
             cols = ("category", "name", "name_local", "description", "transit", "hours", "rating", "address",
-                    "photo_path", "photo_credit", "photo_license", "photo_source", "sort_order")
+                    "photo_path", "photo_credit", "photo_license", "photo_source", "sort_order",
+                    "price", "visitor_pass", "lat", "lng")
             row = tuple(new[c] if new[c] != "" else None for c in cols)
             if place:
                 conn.execute(f"UPDATE attractions SET {', '.join(c + '=?' for c in cols)} WHERE id=?", (*row, pid))

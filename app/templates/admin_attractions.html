@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% import "_admin_icons.html" as admin %}
-{% block title %}관리자 · 추천관광지{% endblock %}
+{% block title %}관리자 · 추천관광지·맛집{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>관리자</h1>
-  <p class="subtitle">[추천관광지] 화면의 장소를 관리합니다. 카테고리마다 최대 {{ max_per }}곳까지 넣을 수 있어요.</p>
+  <p class="subtitle">[추천관광지]와 [음식·맛집] 화면의 장소를 관리합니다. 카테고리마다 최대 {{ max_per }}곳까지 넣을 수 있어요.</p>
 </div>
 {% include "_admin_tabs.html" %}
 
 {% for cid, cname, intro, places in groups %}
 <div class="panel">
   <div class="admin-section-head">
-    <h2>{{ cname }} <span class="muted small">{{ places | length }}/{{ max_per }}곳</span></h2>
+    <h2>{% if cid in food_ids %}<span class="muted small">음식·맛집 ·</span> {% endif %}{{ cname }} <span class="muted small">{{ places | length }}/{{ max_per }}곳</span></h2>
     {% if places | length < max_per %}<div class="actions"><a class="btn secondary" href="/admin/attractions/new?category={{ cid }}">+ 장소 추가</a></div>{% endif %}
   </div>
   <ul class="admin-items">
@@ -21,7 +21,7 @@
         {% if p.photo_path %}<img src="{{ p.photo_path }}" alt="" loading="lazy">{% else %}<span class="admin-noimg">사진 없음</span>{% endif %}
         <div>
           <strong>{{ p.name }}</strong>{% if p.name_local %} <span class="muted small" lang="cs">{{ p.name_local }}</span>{% endif %}
-          <div class="small muted">순서 {{ p.sort_order }} · 평점 {{ '%.1f' % p.rating if p.rating else '-' }}{{ '' if p.hours else ' · 운영시간 없음' }}</div>
+          <div class="small muted">순서 {{ p.sort_order }} · 평점 {{ '%.1f' % p.rating if p.rating else '-' }}{{ '' if p.hours else ' · 운영시간 없음' }}{{ '' if p.lat else ' · 지도 위치 없음' }}{{ ' · 비지터 패스' if p.visitor_pass else '' }}</div>
         </div>
       </div>
       <div class="inquiry-meta">
@@ -35,5 +35,5 @@
   </ul>
 </div>
 {% endfor %}
-<p class="small muted"><a href="/attractions">추천관광지 화면 보기 →</a></p>
+<p class="small muted"><a href="/attractions">추천관광지 화면 보기 →</a> · <a href="/food">음식·맛집 화면 보기 →</a></p>
 {% endblock %}

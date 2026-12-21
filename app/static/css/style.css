@@ -582,3 +582,82 @@ form.stack .image-field input[type="file"] { padding: 8px; }
 .admin-place img, .admin-noimg { width: 72px; height: 54px; object-fit: cover; border-radius: var(--r-sm); flex: none; }
 .admin-noimg { display: grid; place-items: center; background: var(--fog); color: var(--ink-soft); font-size: 0.72rem; }
 .admin-attraction-photo { width: 100%; max-width: 320px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--line); }
+
+/* ---------- 장소 지도 보기 · 비지터 패스 배지 ---------- */
+.spot-map-wrap { margin: -4px 0 18px; }
+.spot-map { height: 380px; margin-top: 10px; border: 1px solid var(--line); border-radius: var(--r-md); z-index: 0; }
+.spot-map[hidden], .spot-map-note[hidden] { display: none; }
+.spot-map-note { margin: 6px 0 0; }
+@media (max-width: 640px) { .spot-map { height: 300px; } }
+.pass-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; background: #FFF6E0; border: 1px solid #E8CF8C; color: #6B5414; }
+.check-inline { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.check-inline input { width: auto; margin: 0; }
+
+/* ---------- 음식·맛집 ---------- */
+.dish-section, .tip-section { margin: 8px 0 32px; }
+.dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.dish-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; }
+.dish-card img, .dish-emoji { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.dish-emoji { display: grid; place-items: center; font-size: 3rem; background: var(--fog); }
+.dish-body { padding: 12px 14px 14px; }
+.dish-body h3 { font-size: 1.02rem; margin: 0 0 6px; }
+.dish-body h3 .product-local { display: block; font-size: 0.8rem; margin-top: 2px; }
+.dish-body p { margin: 0 0 6px; font-size: 0.92rem; }
+.dish-kids { color: var(--slate); font-size: 0.85rem !important; }
+.food-places-title { margin-top: 8px; }
+.tip-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.tip-list li { display: flex; gap: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; }
+.tip-list .tip-emoji { font-size: 1.5rem; line-height: 1.2; }
+.tip-list p { margin: 4px 0 0; font-size: 0.92rem; }
+
+/* ---------- 추천일정 ---------- */
+.trip-dates { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; margin: 0 0 20px; }
+.trip-dates label { display: block; font-weight: 600; margin-bottom: 8px; }
+.trip-dates input[type=date] { max-width: 220px; }
+.trip-events p { margin: 8px 0 4px; }
+.trip-event-list { margin: 4px 0 0; padding-left: 18px; }
+.course[hidden] { display: none; }
+.course-head h2 { margin-bottom: 4px; }
+.course-head p { margin: 0 0 4px; }
+.course-days { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 14px; }
+.course-day { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; }
+.course-day h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.day-num { display: inline-block; background: var(--red); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 0.82rem; margin-right: 4px; }
+.day-date { color: var(--slate); font-size: 0.9rem; }
+.day-stops { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.day-stops li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; border-left: 2px solid var(--line); padding-left: 10px; }
+.stop-when { font-size: 0.82rem; color: var(--slate); font-weight: 600; padding-top: 2px; }
+.stop-body p { margin: 2px 0 0; font-size: 0.93rem; }
+.stop-place { display: inline-flex; align-items: center; gap: 8px; }
+.stop-place img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
+.course-tip { background: #FFF6E0; border: 1px solid #E8CF8C; border-radius: var(--r-md); padding: 10px 14px; }
+
+/* ---------- 여행준비 ---------- */
+.guide-panel[hidden] { display: none; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 12px; }
+.info-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; }
+.info-card h2 { font-size: 1.08rem; margin: 0 0 8px; }
+.info-card p { margin: 0 0 8px; font-size: 0.93rem; }
+.checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 10px 0 14px; }
+.checklist-group, .budget-extras { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px 12px; margin: 0; }
+.checklist-group legend, .budget-extras legend { font-weight: 700; padding: 0 4px; }
+.check-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-weight: 400; cursor: pointer; }
+.check-item input { width: auto; margin: 4px 0 0; flex: none; }
+.check-item input:checked + span { color: var(--slate); text-decoration: line-through; }
+.table-scroll { overflow-x: auto; }
+.weather-table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.93rem; }
+.weather-table th, .weather-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.weather-table thead th { background: var(--fog); white-space: nowrap; }
+.weather-table tbody th { white-space: nowrap; }
+.weather-table tr.now { background: #FFF6E0; }
+.weather-table .t-hi { color: var(--red); white-space: nowrap; }
+.weather-table .t-lo { color: #1F5FA8; white-space: nowrap; }
+.budget-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.budget-inputs label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; }
+.budget-extras { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.budget-result { margin: 14px 0 8px; }
+.budget-table { width: 100%; max-width: 560px; border-collapse: collapse; background: var(--white); }
+.budget-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.budget-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.budget-table tr.total td { font-weight: 700; border-top: 2px solid var(--ink, #222); }
+.budget-pass { background: #FFF6E0; border: 1px solid #E8CF8C; border-radius: var(--r-md); padding: 10px 14px; max-width: 560px; }

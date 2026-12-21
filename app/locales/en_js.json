@@ -17,5 +17,21 @@
  "선택한 위치: {lat}, {lng}": "Selected location: {lat}, {lng}",
  "검색 중…": "Searching…",
  "검색 결과가 없어요. 다른 이름으로 찾거나 지도를 직접 눌러주세요.": "No results. Try another name or tap the map directly.",
- "검색하지 못했어요. 잠시 후 다시 시도하거나 지도를 직접 눌러주세요.": "Search failed. Try again shortly or tap the map directly."
+ "검색하지 못했어요. 잠시 후 다시 시도하거나 지도를 직접 눌러주세요.": "Search failed. Try again shortly or tap the map directly.",
+ "🗺️ 지도 닫기": "🗺️ Hide map",
+ "🗺️ 지도로 보기": "🗺️ Show on map",
+ "{a} ~ {b} ({n}일)": "{a} – {b} ({n} days)",
+ "이 기간에는 등록된 행사가 없어요.": "No events listed for these dates.",
+ "해마다 이맘때 열려요 (날짜 발표 전)": "held around this time every year (dates not announced yet)",
+ "{a} / {b} 준비 완료": "{a} / {b} packed",
+ "저장하지 못했어요. 잠시 후 다시 시도해주세요.": "Couldn't save. Please try again in a moment.",
+ "원": " KRW",
+ "숙소 ({n}박)": "Accommodation ({n} nights)",
+ "식비": "Meals",
+ "대중교통 (어른만, 아이 무료)": "Public transport (adults only, children ride free)",
+ "입장료": "Admission",
+ "합계 (항공권 제외)": "Total (excluding flights)",
+ "🎫 비지터 패스 {h}시간권은 어른 1명 {pass}예요. 고른 곳 입장료와 교통권을 따로 사면 {sep}라서, ": "🎫 A {h}-hour Visitor Pass costs {pass} per adult. Buying the chosen admissions and transport separately costs {sep}, so ",
+ "패스가 더 이득이에요.": "the pass is the better deal.",
+ "따로 사는 편이 더 싸요. 박물관을 많이 갈 때만 패스를 고려해 보세요.": "buying separately is cheaper. Consider the pass only if you plan to visit many museums."
 }

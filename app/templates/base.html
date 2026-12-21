@@ -29,9 +29,12 @@
   </div>
   <nav class="main-nav">
     <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">{{ _("여행일지") }}</a>
+    <a href="/itinerary" class="{{ 'active' if active=='itinerary' else '' }}">{{ _("추천일정") }}</a>
     <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">{{ _("추천관광지") }}</a>
+    <a href="/food" class="{{ 'active' if active=='food' else '' }}">{{ _("음식·맛집") }}</a>
     <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">{{ _("교통정보") }}</a>
     <a href="/products" class="{{ 'active' if active=='products' else '' }}">{{ _("대표상품") }}</a>
+    <a href="/guide" class="{{ 'active' if active=='guide' else '' }}">{{ _("여행준비") }}</a>
     <a href="/places" class="{{ 'active' if active=='places' else '' }}">{{ _("장소공유") }}</a>
     <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">{{ _("문의하기") }}</a>
     {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">{{ _("즐겨찾기") }}</a>{% endif %}
@@ -50,9 +53,12 @@
   <nav class="drawer-nav">
     <a href="/" class="{{ 'active' if active=='home' else '' }}">{{ _("홈") }}</a>
     <a href="/journal" class="{{ 'active' if active=='journal' else '' }}">{{ _("여행일지") }}</a>
+    <a href="/itinerary" class="{{ 'active' if active=='itinerary' else '' }}">{{ _("추천일정") }}</a>
     <a href="/attractions" class="{{ 'active' if active=='attractions' else '' }}">{{ _("추천관광지") }}</a>
+    <a href="/food" class="{{ 'active' if active=='food' else '' }}">{{ _("음식·맛집") }}</a>
     <a href="/transit" class="{{ 'active' if active=='transit' else '' }}">{{ _("교통정보") }}</a>
     <a href="/products" class="{{ 'active' if active=='products' else '' }}">{{ _("대표상품") }}</a>
+    <a href="/guide" class="{{ 'active' if active=='guide' else '' }}">{{ _("여행준비") }}</a>
     <a href="/places" class="{{ 'active' if active=='places' else '' }}">{{ _("장소공유") }}</a>
     <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">{{ _("문의하기") }}</a>
     {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">{{ _("즐겨찾기") }}</a>{% endif %}
