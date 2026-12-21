@@ -24,6 +24,7 @@ from .inquiry_router import routes as inquiry_routes
 from .transit_router import routes as transit_routes
 from .products_router import routes as products_routes
 from .attractions_router import routes as attractions_routes
+from .guide_router import routes as guide_routes
 from .admin_attractions_router import routes as admin_attractions_routes
 from .admin_events_router import routes as admin_events_routes
 from .admin_router import routes as admin_routes
@@ -58,6 +59,7 @@ async def lifespan(app):
     attractions_data.seed()
     attractions_data.add_new_places()
     attractions_data.fill_photos()
+    attractions_data.fill_extras()
     events_data.seed()
     events_data.fill_photos()
     content_en.seed_english()
@@ -78,6 +80,7 @@ routes = [
     *transit_routes,
     *products_routes,
     *attractions_routes,
+    *guide_routes,
     *admin_routes,
     *admin_products_routes,
     *admin_attractions_routes,

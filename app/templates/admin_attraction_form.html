@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}관리자 · 장소 {{ '수정' if place else '추가' }}{% endblock %}
+{% block head %}{% include "_leaflet.html" %}{% endblock %}
 {% block content %}
 <div class="narrow">
   <p class="small"><a href="/admin/attractions">추천관광지 관리로 돌아가기</a></p>
@@ -10,7 +11,7 @@
         <label for="category">카테고리</label>
         <select id="category" name="category">
           {% for cid, cname, _ in categories %}
-          <option value="{{ cid }}" {{ 'selected' if values.category == cid else '' }}>{{ cname }} ({{ counts.get(cid, 0) }}/{{ max_per }})</option>
+          <option value="{{ cid }}" {{ 'selected' if values.category == cid else '' }}>{{ '[음식·맛집] ' if cid in food_ids else '' }}{{ cname }} ({{ counts.get(cid, 0) }}/{{ max_per }})</option>
           {% endfor %}
         </select>
       </div>
@@ -19,8 +20,13 @@
       <div><label for="description">장소 설명</label><textarea id="description" name="description" maxlength="1200">{{ values.description or '' }}</textarea></div>
       <div><label for="transit">교통정보</label><textarea id="transit" name="transit" maxlength="500" placeholder="예: 트램 22번 Pražský hrad 정류장에서 도보 5분">{{ values.transit or '' }}</textarea></div>
       <div><label for="hours">운영시간</label><input id="hours" type="text" name="hours" maxlength="300" value="{{ values.hours or '' }}" placeholder="예: 09:00–17:00 (월요일 휴무)"></div>
+      <div><label for="price">입장료 · 가격대 (선택)</label><input id="price" type="text" name="price" maxlength="300" value="{{ values.price or '' }}" placeholder="예: 어른 450 Kč · 아이 300 Kč / 맛집은 '보통 · 한 사람 약 400 Kč'"></div>
+      <label class="small check-inline"><input type="checkbox" name="visitor_pass" value="1" {{ 'checked' if values.visitor_pass else '' }}> 프라하 비지터 패스로 입장할 수 있어요</label>
       <div><label for="rating">평점 (0~5, 소수점 한 자리)</label><input id="rating" type="number" name="rating" min="0" max="5" step="0.1" value="{{ values.rating if values.rating is not none else '' }}"></div>
       <div><label for="address">주소 (구글 지도 검색에 사용)</label><input id="address" type="text" name="address" maxlength="200" value="{{ values.address or '' }}"></div>
+      {% set lat = values.lat %}{% set lng = values.lng %}
+      {% include "_location_picker.html" %}
+      <p class="hint">지도 보기에 핀으로 나와요. 비워두면 지도에는 나오지 않아요.</p>
       <fieldset class="check-list image-field">
         <legend>대표 사진 (1장)</legend>
         {% if values.photo_path %}

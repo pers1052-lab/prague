@@ -77,6 +77,18 @@
       <a class="more" href="/journal">{{ _("일지 읽기") }}</a>
     </article>
 
+    <article class="service">
+      <h3><a href="/itinerary">{{ _("추천일정") }}</a></h3>
+      <p class="service-stat">{{ _("가족여행 코스 {n}개", n=stats.courses | length) }}</p>
+      <ul class="service-points">
+        <li>{{ _("2박 3일부터 5박 6일까지, 날마다 시간대별 동선") }}</li>
+        <li>{{ _("카를로비 바리·마리안스케 라즈녜 온천과 워터파크 사우나에서 쉬어 가는 일정") }}</li>
+        <li>{{ _("출발일을 고르면 그 기간에 열리는 행사·축제 안내") }}</li>
+      </ul>
+      <div class="service-chips">{% for cid, emoji, name in stats.courses %}<a class="chip" href="/itinerary#{{ cid }}">{{ emoji }} {{ _(name) }}</a>{% endfor %}</div>
+      <a class="more" href="/itinerary">{{ _("추천일정 보기") }}</a>
+    </article>
+
     {% set a = stats.attractions %}
     <article class="service">
       <h3><a href="/attractions">{{ _("추천관광지") }}</a></h3>
@@ -91,6 +103,18 @@
       </ul>
       {% if a %}<div class="service-chips">{% for cid, name, n in a.categories %}<a class="chip" href="/attractions#{{ cid }}">{{ _(name) }}</a>{% endfor %}{% if event_count %}<a class="chip" href="/attractions#events">{{ _("행사·축제") }}</a>{% endif %}</div>{% endif %}
       <a class="more" href="/attractions">{{ _("추천관광지 보기") }}</a>
+    </article>
+
+    {% set f = stats.food %}
+    <article class="service">
+      <h3><a href="/food">{{ _("음식·맛집") }}</a></h3>
+      {% if f %}<p class="service-stat">{{ _("체코 음식 {d}가지 · 식당·카페 {n}곳", d=f.dishes, n=f.places) }}</p>{% endif %}
+      <ul class="service-points">
+        <li>{{ _("꼴레뇨·굴라시·스비치코바 등 꼭 먹어볼 체코 음식과 아이 입맛 메모") }}</li>
+        <li>{{ _("아이와 가기 좋은 전통 식당·100년 카페·간편식 맛집과 가격대") }}</li>
+        <li>{{ _("주문·물·팁·계산까지 체코 식당 이용 팁") }}</li>
+      </ul>
+      <a class="more" href="/food">{{ _("음식·맛집 보기") }}</a>
     </article>
 
     {% set t = stats.transit %}
@@ -116,6 +140,18 @@
         <li>{{ _("그 상품을 파는 프라하 가게를 지도와 길찾기로 안내") }}</li>
       </ul>
       <a class="more" href="/products">{{ _("대표상품 보기") }}</a>
+    </article>
+
+    <article class="service">
+      <h3><a href="/guide">{{ _("여행준비") }}</a></h3>
+      <p class="service-stat">{{ _("실용정보 · 체크리스트 · 날씨 · 경비") }}</p>
+      <ul class="service-points">
+        <li>{{ _("환전·카드·팁·전기·긴급 연락처 같은 실용정보") }}</li>
+        <li>{{ _("준비물 체크리스트 (로그인하면 계정에 저장)") }}</li>
+        <li>{{ _("달별 기온과 옷차림, 가족 경비 계산기와 비지터 패스 비교") }}</li>
+      </ul>
+      <div class="service-chips"><a class="chip" href="/guide#checklist">{{ _("✅ 준비물 체크리스트") }}</a><a class="chip" href="/guide#weather">{{ _("🌤️ 날씨·옷차림") }}</a><a class="chip" href="/guide#budget">{{ _("🧮 경비 계산기") }}</a></div>
+      <a class="more" href="/guide">{{ _("여행준비 보기") }}</a>
     </article>
 
     {% set pl = stats.places %}

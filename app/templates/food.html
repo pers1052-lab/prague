@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ _("음식·맛집") }}{% endblock %}
+{% import "_spots.html" as spots with context %}
+{% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/attractions.js') }}" defer></script><script src="{{ asset('js/spots-map.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ _("음식·맛집") }}</h1>
+  <p class="subtitle">{{ _("체코에서 꼭 먹어볼 음식과, 아이와 함께 가기 좋은 프라하 식당·카페를 모았어요.") }}</p>
+  {% if is_admin(user) %}<p class="small"><a href="/admin/attractions">{{ _("맛집 관리 →") }}</a></p>{% endif %}
+</div>
+
+<section class="dish-section" aria-labelledby="dish-title">
+  <h2 id="dish-title">{{ _("🍽️ 꼭 먹어볼 체코 음식") }}</h2>
+  <div class="dish-grid">
+    {% for d in dishes %}
+    <article class="dish-card" id="{{ d.id }}">
+      {% if d.photo_path %}<img src="{{ d.photo_path }}" alt="{{ _(d.name) }}" loading="lazy" decoding="async">{% else %}<div class="dish-emoji" aria-hidden="true">{{ d.emoji }}</div>{% endif %}
+      <div class="dish-body">
+        <h3>{{ d.emoji }} {{ _(d.name) }} <span class="product-local" lang="cs">{{ d.name_local }}</span></h3>
+        <p>{{ _(d.description) }}</p>
+        {% if d.kids %}<p class="dish-kids">👧 {{ _(d.kids) }}</p>{% endif %}
+        {% if d.photo_credit %}<p class="photo-credit"><a href="{{ d.photo_source }}" target="_blank" rel="noopener">{{ _("사진:") }} {{ d.photo_credit }}{% if d.photo_license %} · {{ d.photo_license }}{% endif %}</a></p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<h2 class="food-places-title">{{ _("🍴 추천 식당·카페") }}</h2>
+<div class="product-filter" role="tablist" aria-label="{{ _("식당 종류") }}">
+  <button type="button" class="chip" role="tab" data-filter="all" aria-selected="true">{{ _("전체") }}</button>
+  {% for g in groups %}<button type="button" class="chip" role="tab" data-filter="{{ g.id }}" aria-selected="false">{{ _(g.name) }} <span class="chip-count">{{ g.places | length }}</span></button>{% endfor %}
+</div>
+{{ spots.map_box() }}
+
+<div class="attraction-sections">
+{% for g in groups %}
+<section class="attraction-group" id="cat-{{ g.id }}" data-category="{{ g.id }}">
+  <h2>{{ _(g.name) }}</h2>
+  <p class="muted category-intro">{{ _(g.intro) }}</p>
+  <div class="attraction-grid">
+    {% for p in g.places %}
+    {{ spots.card(p, "💰 가격대") }}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div>
+
+<section class="tip-section" aria-labelledby="tip-title">
+  <h2 id="tip-title">{{ _("🧾 체코 식당 이용 팁") }}</h2>
+  <ul class="tip-list">
+    {% for emoji, title, body in tips %}
+    <li><span class="tip-emoji" aria-hidden="true">{{ emoji }}</span><div><strong>{{ _(title) }}</strong><p>{{ _(body) }}</p></div></li>
+    {% endfor %}
+  </ul>
+</section>
+<p class="small muted products-note">{{ _("가격대는 2026년 기준 어른 한 사람 식사 금액이에요. 메뉴와 운영시간은 바뀔 수 있으니 방문 전에 구글 지도에서 확인해주세요.") }}</p>
+{% endblock %}

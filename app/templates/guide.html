@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ _("여행준비") }}{% endblock %}
+{% block head %}<script src="{{ asset('js/guide.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ _("여행준비") }}</h1>
+  <p class="subtitle">{{ _("떠나기 전에 알아두면 좋은 실용정보, 준비물 체크리스트, 달별 날씨와 옷차림, 가족 경비 계산기를 한곳에 모았어요.") }}</p>
+</div>
+
+<div class="product-filter guide-tabs" role="tablist" aria-label="{{ _("여행준비 메뉴") }}">
+  <button type="button" class="chip" role="tab" data-tab="info" aria-selected="true">{{ _("💡 실용정보") }}</button>
+  <button type="button" class="chip" role="tab" data-tab="checklist" aria-selected="false">{{ _("✅ 준비물 체크리스트") }}</button>
+  <button type="button" class="chip" role="tab" data-tab="weather" aria-selected="false">{{ _("🌤️ 날씨·옷차림") }}</button>
+  <button type="button" class="chip" role="tab" data-tab="budget" aria-selected="false">{{ _("🧮 경비 계산기") }}</button>
+</div>
+
+<section class="guide-panel" id="info" data-tab="info">
+  <div class="info-grid">
+    {% for emoji, title, paras in practical %}
+    <article class="info-card">
+      <h2>{{ emoji }} {{ _(title) }}</h2>
+      {% for para in paras %}<p>{{ _(para) }}</p>{% endfor %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="small"><a href="/transit">{{ _("트램·지하철 노선과 정류장은 교통정보에서 볼 수 있어요 →") }}</a></p>
+</section>
+
+<section class="guide-panel" id="checklist" data-tab="checklist" hidden>
+  <p class="checklist-status small muted" data-user="{{ '1' if user else '' }}">
+    {% if user %}{{ _("체크한 항목은 계정에 저장돼서 다른 기기에서도 이어서 볼 수 있어요.") }}{% else %}{{ _("체크한 항목은 이 브라우저에만 저장돼요. 로그인하면 계정에 저장돼요.") }}{% endif %}
+    <strong class="checklist-count"></strong>
+  </p>
+  <div class="checklist-grid">
+    {% for group, items in checklist %}
+    <fieldset class="checklist-group">
+      <legend>{{ _(group) }}</legend>
+      {% for iid, label in items %}
+      <label class="check-item"><input type="checkbox" value="{{ iid }}"{% if iid in checked %} checked{% endif %}> <span>{{ _(label) }}</span></label>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+  </div>
+  <button type="button" class="btn secondary checklist-reset">{{ _("모두 해제") }}</button>
+</section>
+
+<section class="guide-panel" id="weather" data-tab="weather" hidden>
+  <div class="table-scroll">
+  <table class="weather-table">
+    <thead><tr><th>{{ _("월") }}</th><th>{{ _("최고") }}</th><th>{{ _("최저") }}</th><th>{{ _("강수량") }}</th><th>{{ _("옷차림") }}</th></tr></thead>
+    <tbody>
+      {% for m, hi, lo, rain, wear in weather %}
+      <tr{% if m == this_month %} class="now"{% endif %}>
+        <th scope="row">{{ month_names[m] }}{% if m == this_month %} <span class="small">{{ _("이번 달") }}</span>{% endif %}</th>
+        <td class="t-hi">{{ hi }}°</td><td class="t-lo">{{ lo }}°</td><td>{{ rain }} mm</td><td>{{ _(wear) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">{{ _("프라하 평년 기온(°C)과 강수량이에요. 실제 여행 날짜의 예보는 출발 며칠 전에 꼭 확인하세요.") }} <a href="/attractions#events">{{ _("달별 행사·축제 보기 →") }}</a></p>
+</section>
+
+<section class="guide-panel" id="budget" data-tab="budget" hidden>
+  <script type="application/json" id="cost-data">{{ cost | tojson }}</script>
+  <form class="budget-form" onsubmit="return false">
+    <div class="budget-inputs">
+      <label>{{ _("어른") }} <input type="number" name="adults" min="1" max="10" value="2"></label>
+      <label>{{ _("아이 (6~15세)") }} <input type="number" name="kids" min="0" max="10" value="1"></label>
+      <label>{{ _("아이 (6세 미만)") }} <input type="number" name="little" min="0" max="10" value="0"></label>
+      <label>{{ _("여행 일수") }} <input type="number" name="days" min="1" max="30" value="4"></label>
+      <label>{{ _("식사·숙소 수준") }}
+        <select name="level">
+          <option value="save">{{ _("알뜰하게") }}</option>
+          <option value="mid" selected>{{ _("보통") }}</option>
+          <option value="rich">{{ _("여유 있게") }}</option>
+        </select>
+      </label>
+    </div>
+    <fieldset class="budget-extras">
+      <legend>{{ _("갈 곳") }}</legend>
+      <label class="check-item"><input type="checkbox" name="castle" checked> {{ _("프라하 성") }}</label>
+      <label class="check-item"><input type="checkbox" name="zoo" checked> {{ _("프라하 동물원") }}</label>
+      <label class="check-item"><input type="checkbox" name="cruise"> {{ _("블타바 강 크루즈") }}</label>
+      <label class="check-item"><input type="checkbox" name="aquapalace"> {{ _("아쿠아팔라스 (워터파크·사우나)") }}</label>
+    </fieldset>
+  </form>
+  <div class="budget-result" aria-live="polite"></div>
+  <p class="small muted">{{ _("숙소는 가족 한 방 기준, 식비는 어른 1명 하루 기준(아이는 60%)으로 잡은 2026년 예상 금액이에요. 항공권은 빠져 있어요. 원화는 {period} 평균 환율 1 Kč = {rate}원으로 계산했어요.", period=_(cost.fx_period), rate=cost.krw_per_czk) }}</p>
+</section>
+{% endblock %}

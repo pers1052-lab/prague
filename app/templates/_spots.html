@@ -1,0 +1,55 @@
+{# Shared pieces of the 추천관광지 and 음식·맛집 pages: {% import "_spots.html" as spots with context %} #}
+{% macro stars(r) -%}
+{%- set full = (r or 0) | round(0, 'floor') | int -%}
+<span class="stars" aria-hidden="true">{% for i in range(5) %}<span class="{{ 'on' if i < full else ('half' if i == full and (r - full) >= 0.5 else '') }}">★</span>{% endfor %}</span>
+{%- endmacro %}
+
+{% macro photo(item) -%}
+<figure class="attraction-photo">
+  {% if item.photo_path %}
+  <img src="{{ item.photo_path }}" alt="{{ item.name }}" loading="lazy" decoding="async">
+  {% if item.photo_credit %}
+  <figcaption class="photo-credit">{% if item.photo_source %}<a href="{{ item.photo_source }}"{% if item.photo_source.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% endif %}{{ _("사진:") }} {{ _(item.photo_credit) }}{% if item.photo_license %} · {{ item.photo_license }}{% endif %}{% if item.photo_source %}</a>{% endif %}</figcaption>
+  {% endif %}
+  {% else %}
+  <div class="photo-empty">{{ item.emoji or item.name[:1] }}</div>
+  {% endif %}
+</figure>
+{%- endmacro %}
+
+{# One place card. price_label: "🎟️ 입장료" or "💰 가격대" #}
+{% macro card(p, price_label, badges={}, soon_days=0) -%}
+<article class="attraction-card" id="place-{{ p.id }}"{% if p.pos %} data-lat="{{ p.pos[0] }}" data-lng="{{ p.pos[1] }}"{% endif %} data-cat="{{ p.category }}" data-name="{{ p.name }}">
+  {{ photo(p) }}
+  <div class="attraction-body">
+    <h3>{{ p.name }}{% if p.name_local %} <span class="product-local" lang="cs">{{ p.name_local }}</span>{% endif %}</h3>
+    {% if badges.get(p.id) or p.visitor_pass %}
+    <div class="event-badges">
+      {% if p.visitor_pass %}<span class="pass-badge" title="{{ _("프라하 비지터 패스로 입장할 수 있어요 (방문 전 공식 목록 확인)") }}">{{ _("🎫 비지터 패스") }}</span>{% endif %}
+      {% for ev in badges.get(p.id, []) %}
+      <a class="event-badge {{ ev.state }}{{ ' near' if ev.state == 'soon' and ev.days <= soon_days else '' }}" href="#event-{{ ev.id }}">{{ ev.emoji }} {{ ev.name }}{% if ev.state == 'live' %} · {{ _("진행 중") }}{% elif ev.state == 'soon' and ev.days <= soon_days %} · D-{{ ev.days }}{% endif %}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if p.rating %}
+    <div class="rating-row" title="{{ _("가족 추천 평점") }} {{ '%.1f' % p.rating }} / 5">{{ stars(p.rating) }} <strong>{{ '%.1f' % p.rating }}</strong> <span class="small muted">{{ _("가족 추천 평점") }}</span></div>
+    {% endif %}
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    <dl class="attraction-info">
+      {% if p.transit %}<div><dt>{{ _("🚋 교통") }}</dt><dd>{{ p.transit }}</dd></div>{% endif %}
+      {% if p.hours %}<div><dt>{{ _("🕘 운영시간") }}</dt><dd>{{ p.hours }}</dd></div>{% endif %}
+      {% if p.price %}<div><dt>{{ _(price_label) }}</dt><dd>{{ p.price }}</dd></div>{% endif %}
+    </dl>
+    <a class="small" href="{{ p.maps_url }}" target="_blank" rel="noopener">{{ _("구글 지도에서 보기 ↗") }}</a>
+  </div>
+</article>
+{%- endmacro %}
+
+{# Map toggle + container; the page includes _leaflet.html and js/spots-map.js #}
+{% macro map_box() -%}
+<div class="spot-map-wrap">
+  <button type="button" class="btn secondary spot-map-toggle" aria-expanded="false" aria-controls="spot-map">{{ _("🗺️ 지도로 보기") }}</button>
+  <div class="spot-map" id="spot-map" hidden></div>
+  <p class="small muted spot-map-note" hidden>{{ _("고른 종류의 장소만 지도에 나와요. 핀을 누르면 장소 카드로 이동해요.") }}</p>
+</div>
+{%- endmacro %}

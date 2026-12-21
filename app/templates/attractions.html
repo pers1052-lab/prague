@@ -1,31 +1,16 @@
 {% extends "base.html" %}
 {% block title %}{{ _("추천관광지") }}{% endblock %}
-{% block head %}<script src="{{ asset('js/attractions.js') }}" defer></script>{% endblock %}
-{% macro stars(r) -%}
-{%- set full = (r or 0) | round(0, 'floor') | int -%}
-<span class="stars" aria-hidden="true">{% for i in range(5) %}<span class="{{ 'on' if i < full else ('half' if i == full and (r - full) >= 0.5 else '') }}">★</span>{% endfor %}</span>
-{%- endmacro %}
+{% import "_spots.html" as spots with context %}
+{% block head %}{% include "_leaflet.html" %}<script src="{{ asset('js/attractions.js') }}" defer></script><script src="{{ asset('js/spots-map.js') }}" defer></script>{% endblock %}
 {% macro state_pill(ev) -%}
 {%- if ev.state == 'live' -%}<span class="event-state live">{{ _("진행 중") }} · {{ _("오늘까지") if ev.days == 0 else _("{n}일 남음", n=ev.days) }}</span>
 {%- elif ev.state == 'soon' -%}<span class="event-state soon">{{ _("오늘 시작") if ev.days == 0 else "D-%d" % ev.days }}</span>
 {%- else -%}<span class="event-state tba">{{ _("일정 발표 전") }}</span>{%- endif -%}
 {%- endmacro %}
-{% macro photo(item) -%}
-<figure class="attraction-photo">
-  {% if item.photo_path %}
-  <img src="{{ item.photo_path }}" alt="{{ item.name }}" loading="lazy" decoding="async">
-  {% if item.photo_credit %}
-  <figcaption class="photo-credit">{% if item.photo_source %}<a href="{{ item.photo_source }}"{% if item.photo_source.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% endif %}{{ _("사진:") }} {{ _(item.photo_credit) }}{% if item.photo_license %} · {{ item.photo_license }}{% endif %}{% if item.photo_source %}</a>{% endif %}</figcaption>
-  {% endif %}
-  {% else %}
-  <div class="photo-empty">{{ item.emoji or item.name[:1] }}</div>
-  {% endif %}
-</figure>
-{%- endmacro %}
 {% block content %}
 <div class="page-head">
   <h1>{{ _("추천관광지") }}</h1>
-  <p class="subtitle">{{ _("가족이 다녀오고 추천하는 프라하와 근교의 장소를 유적지·촬영지·명소·쇼핑으로 나눠 모았어요. 해마다 열리는 행사·축제도 함께 볼 수 있어요.") }}</p>
+  <p class="subtitle">{{ _("가족이 다녀오고 추천하는 프라하와 근교의 장소를 유적지·촬영지·명소·아이와 함께·쇼핑으로 나눠 모았어요. 해마다 열리는 행사·축제와 지도 보기도 함께 있어요.") }}</p>
   {% if is_admin(user) %}<p class="small"><a href="/admin/attractions">{{ _("추천관광지 관리 →") }}</a></p>{% endif %}
 </div>
 
@@ -52,6 +37,7 @@
   {% for g in groups %}<button type="button" class="chip" role="tab" data-filter="{{ g.id }}" aria-selected="false">{{ _(g.name) }} <span class="chip-count">{{ g.places | length }}</span></button>{% endfor %}
   {% if events %}<button type="button" class="chip" role="tab" data-filter="events" aria-selected="false">{{ _("행사·축제") }} <span class="chip-count">{{ events | length }}</span></button>{% endif %}
 </div>
+{{ spots.map_box() }}
 
 <div class="attraction-sections">
 {% for g in groups %}
@@ -60,28 +46,7 @@
   <p class="muted category-intro">{{ _(g.intro) }}</p>
   <div class="attraction-grid">
     {% for p in g.places %}
-    <article class="attraction-card" id="place-{{ p.id }}">
-      {{ photo(p) }}
-      <div class="attraction-body">
-        <h3>{{ p.name }}{% if p.name_local %} <span class="product-local" lang="cs">{{ p.name_local }}</span>{% endif %}</h3>
-        {% if badges.get(p.id) %}
-        <div class="event-badges">
-          {% for ev in badges[p.id] %}
-          <a class="event-badge {{ ev.state }}{{ ' near' if ev.state == 'soon' and ev.days <= soon_days else '' }}" href="#event-{{ ev.id }}">{{ ev.emoji }} {{ ev.name }}{% if ev.state == 'live' %} · {{ _("진행 중") }}{% elif ev.state == 'soon' and ev.days <= soon_days %} · D-{{ ev.days }}{% endif %}</a>
-          {% endfor %}
-        </div>
-        {% endif %}
-        {% if p.rating %}
-        <div class="rating-row" title="{{ _("가족 추천 평점") }} {{ '%.1f' % p.rating }} / 5">{{ stars(p.rating) }} <strong>{{ '%.1f' % p.rating }}</strong> <span class="small muted">{{ _("가족 추천 평점") }}</span></div>
-        {% endif %}
-        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
-        <dl class="attraction-info">
-          {% if p.transit %}<div><dt>{{ _("🚋 교통") }}</dt><dd>{{ p.transit }}</dd></div>{% endif %}
-          {% if p.hours %}<div><dt>{{ _("🕘 운영시간") }}</dt><dd>{{ p.hours }}</dd></div>{% endif %}
-        </dl>
-        <a class="small" href="{{ p.maps_url }}" target="_blank" rel="noopener">{{ _("구글 지도에서 보기 ↗") }}</a>
-      </div>
-    </article>
+    {{ spots.card(p, "🎟️ 입장료", badges, soon_days) }}
     {% endfor %}
   </div>
 </section>
@@ -98,7 +63,7 @@
   <div class="attraction-grid">
     {% for ev in events %}
     <article class="attraction-card event-card {{ ev.state }}" id="event-{{ ev.id }}" data-months="{{ ev.month_list | join(' ') }}">
-      {{ photo(ev) }}
+      {{ spots.photo(ev) }}
       <div class="attraction-body">
         <h3>{{ ev.emoji }} {{ ev.name }}{% if ev.name_local %} <span class="product-local" lang="cs">{{ ev.name_local }}</span>{% endif %}</h3>
         <div class="event-when">
@@ -123,5 +88,6 @@
 {% endif %}
 </div>
 <p class="small muted products-note">{{ _("운영시간은 계절·행사·공휴일에 따라 달라질 수 있어요. 방문 전에 공식 홈페이지나 구글 지도에서 확인해주세요. 평점은 우리 가족의 추천 점수(5점 만점)예요.") }}</p>
+<p class="small muted products-note">{{ _("입장료는 2026년 기준이에요. 🎫 비지터 패스 표시는 프라하 비지터 패스(48시간 어른 2,700 Kč · 72시간 3,300 Kč, 대중교통 포함)로 들어갈 수 있는 곳이에요. 포함 목록은 바뀔 수 있으니 공식 사이트에서 확인해주세요.") }}</p>
 {% if events %}<p class="small muted products-note">{{ _("행사 날짜는 주최 측 발표를 기준으로 정리했어요. 해마다 바뀔 수 있으니 방문 전에 공식 사이트에서 확인해주세요.") }}</p>{% endif %}
 {% endblock %}
