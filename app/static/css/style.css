@@ -661,3 +661,6 @@ form.stack .image-field input[type="file"] { padding: 8px; }
 .budget-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .budget-table tr.total td { font-weight: 700; border-top: 2px solid var(--ink, #222); }
 .budget-pass { background: #FFF6E0; border: 1px solid #E8CF8C; border-radius: var(--r-md); padding: 10px 14px; max-width: 560px; }
+.budget-inputs input, .budget-inputs select, .trip-dates input[type=date] { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-md); font: 1rem var(--sans); color: var(--ink); background: var(--white); box-sizing: border-box; }
+.budget-inputs input:focus, .budget-inputs select:focus, .trip-dates input[type=date]:focus { outline: 2px solid var(--slate); outline-offset: 1px; }
+.check-item input[type=checkbox] { width: 18px; height: 18px; }
