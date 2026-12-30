@@ -76,7 +76,6 @@
     });
   };
   if (window.Motion) setup(); else addEventListener('DOMContentLoaded', setup);
-  document.addEventListener('motionchange', setup);
 
   // ---------- 경비 계산기 ----------
   const form = document.querySelector('.budget-form');

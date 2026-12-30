@@ -1,28 +1,16 @@
 // 화면 움직임(모션) 13가지. 디자인은 그대로 두고 움직임만 바꿔요.
-// 켜진 효과는 <html class="m01 m02 …"> 로 표시하고, /motion 화면에서 바꿀 수 있어요.
-// 방문자 설정(localStorage)이 있으면 그것을, 없으면 사이트 기본값(관리자 설정)을 써요.
+// 켜진 효과는 base.html이 <html class="m01 m02 …">로 표시해요 (목록은 app/motion_data.py).
 (() => {
   const IDS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
   const KEY = 'prague-motion';
   const root = document.documentElement;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const saved = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : null; } catch (e) { return null; } };
+  // 예전 설정 화면에서 저장한 개인 설정은 더 쓰지 않아요
+  try { localStorage.removeItem('prague-motion'); } catch (e) { /* private mode */ }
   const M = window.Motion = {
     IDS,
     on: (id) => root.classList.contains('m' + id),
-    saved,
-    current: () => IDS.filter((id) => root.classList.contains('m' + id)),
-    apply(list) { IDS.forEach((id) => root.classList.toggle('m' + id, list.includes(id))); document.dispatchEvent(new Event('motionchange')); },
-    save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* private mode */ } M.apply(list); },
-    reset() { try { localStorage.removeItem(KEY); } catch (e) { /* private mode */ } M.apply(M.start()); },
-    start() {
-      const own = saved();
-      if (own) return own;
-      // 기기에서 '움직임 줄이기'를 켰다면 따로 고르기 전까지 모두 끄기
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return [];
-      return window.MOTION_DEFAULT || [];
-    },
   };
 
   // ---------- 03 숫자 카운트 ----------
@@ -52,7 +40,7 @@
   M.countIn = countIn;
 
   // ---------- 04 카드 펼치기 ----------
-  const CARDS = '.attraction-card, .dish-card, .course-day, .info-card, .checklist-group, article.service, .motion-demo-card';
+  const CARDS = '.attraction-card, .dish-card, .course-day, .info-card, .checklist-group, article.service, .product-card, .place-item';
   let io = null;
   M.revealIn = (scope) => {
     if (!M.on('04') || !('IntersectionObserver' in window)) return;
@@ -103,7 +91,7 @@
   M.underline = underline;
 
   // ---------- 05 자석 버튼 ----------
-  const MAG = '.btn, .m-magnet';
+  const MAG = '.btn';
   if (fine) {
     let cur = null;
     document.addEventListener('pointermove', (e) => {
@@ -123,7 +111,7 @@
   }
 
   // ---------- 06 마우스 조명 ----------
-  const LIT = '.attraction-card, .dish-card, .info-card, .course-day, article.service, .motion-demo-card';
+  const LIT = '.attraction-card, .dish-card, .info-card, .course-day, article.service';
   if (fine) {
     document.addEventListener('pointermove', (e) => {
       if (!M.on('06')) return;
@@ -137,14 +125,15 @@
 
   // ---------- 09 넘김 방향 · 10 정렬 이동 ----------
   // 탭을 누르기 전(capture)에 지금 상태를 기억했다가, 페이지 스크립트가 화면을 바꾼 뒤(bubble) 움직여요.
-  const TABLIST = '.product-filter, .month-filter, .motion-tabs';
-  const tabIndex = (list) => [...list.querySelectorAll('[role=tab]')].findIndex((t) => t.getAttribute('aria-selected') === 'true');
-  const visibleCards = (scope) => [...scope.querySelectorAll('.attraction-card, .m-flip')].filter((c) => c.offsetParent !== null);
+  const TABLIST = '.product-filter, .month-filter';
+  const TAB = '[role=tab], [data-filter][aria-pressed]';
+  const tabIndex = (list) => [...list.querySelectorAll(TAB)].findIndex((t) => t.getAttribute('aria-selected') === 'true' || t.getAttribute('aria-pressed') === 'true');
+  const visibleCards = (scope) => [...scope.querySelectorAll('.attraction-card, .product-card')].filter((c) => c.offsetParent !== null);
   let pending = null;
   document.addEventListener('click', (e) => {
-    const tab = e.target.closest('[role=tab]'); const list = tab && tab.closest(TABLIST);
+    const tab = e.target.closest(TAB); const list = tab && tab.closest(TABLIST);
     if (!list) { pending = null; return; }
-    const scope = list.closest('.motion-demo') || document.querySelector('main') || document.body;
+    const scope = document.querySelector('main') || document.body;
     const before = new Map();
     if (M.on('10')) visibleCards(scope).forEach((c) => before.set(c, c.getBoundingClientRect()));
     pending = { list, scope, from: tabIndex(list), before };
@@ -172,14 +161,14 @@
       const dir = to > p.from ? 1 : -1;
       const targets = p.list.classList.contains('month-filter')
         ? [...p.list.parentElement.querySelectorAll('.event-card')].filter((c) => !c.hidden)
-        : [...p.scope.querySelectorAll('.attraction-group, .guide-panel, .course, .motion-panel')].filter((s) => !s.hidden && s.offsetParent !== null);
+        : [...p.scope.querySelectorAll('.attraction-group, .guide-panel, .course, .product-category')].filter((s) => !s.hidden && s.offsetParent !== null);
       targets.forEach((t) => t.animate([{ opacity: 0, transform: `translateX(${dir * 36}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }));
     }
   });
 
   // ---------- 08 펼쳐지는 버튼 (맨 위로) ----------
   const fab = () => {
-    if (document.querySelector('.m-fab:not(.demo)')) return;
+    if (document.querySelector('.m-fab')) return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'm-fab';
     b.innerHTML = '<span class="m-fab-ico" aria-hidden="true">↑</span><span class="m-fab-label"></span>';
@@ -281,15 +270,11 @@
   };
 
   // ---------- 시작 ----------
-  M.apply(M.start());
   const boot = () => {
-    document.querySelectorAll('nav.main-nav, .motion-tabs-nav').forEach(underline);
+    document.querySelectorAll('nav.main-nav').forEach(underline);
     fab();
     countIn(document);
     M.revealIn(document);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  document.addEventListener('motionchange', () => {
-    document.querySelectorAll('nav.main-nav, .motion-tabs-nav').forEach((n) => n._place && n._place(n._active(), true));
-  });
 })();

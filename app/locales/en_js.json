@@ -37,7 +37,5 @@
  "{n}개 항목을 해제했어요.": "Unchecked {n} items.",
  "끌어서 순서 바꾸기": "Drag to reorder",
  "되돌리기": "Undo",
- "맨 위로": "Back to top",
- "사이트 기본값으로 저장했어요. 따로 고르지 않은 방문자에게 이 설정이 적용돼요.": "Saved as the site default. Visitors who haven't chosen their own settings get these.",
- "항목 1개를 삭제했어요.": "Deleted 1 item."
+ "맨 위로": "Back to top"
 }
