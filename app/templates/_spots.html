@@ -11,6 +11,7 @@
   {% if item.photo_credit %}
   <figcaption class="photo-credit">{% if item.photo_source %}<a href="{{ item.photo_source }}"{% if item.photo_source.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{% endif %}{{ _("사진:") }} {{ _(item.photo_credit) }}{% if item.photo_license %} · {{ item.photo_license }}{% endif %}{% if item.photo_source %}</a>{% endif %}</figcaption>
   {% endif %}
+  {% if item.photo_note %}<span class="photo-note">📷 {{ _(item.photo_note) }}</span>{% endif %}
   {% else %}
   <div class="photo-empty">{{ item.emoji or item.name[:1] }}</div>
   {% endif %}

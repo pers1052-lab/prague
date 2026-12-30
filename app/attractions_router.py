@@ -21,6 +21,7 @@ def place_groups(lang, categories=None):
         for p in places:
             p["maps_url"] = _maps_url(p["name_local"] or p["name"], p["address"])
             p["pos"] = attractions_data.coords(p)
+            p["photo_note"] = attractions_data.photo_note(p)
             places_by_id[p["id"]] = p
         if places:
             groups.append({"id": cid, "name": name, "intro": intro, "places": places})

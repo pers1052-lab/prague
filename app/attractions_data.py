@@ -492,6 +492,26 @@ def fill_extras():
         conn.close()
 
 
+# 가게 안을 찍은 공용 사진이 없어 건물이나 간판을 대신 쓴 곳: 사진 출처 옆에 무엇을 찍은 사진인지 함께 적어요.
+PHOTO_NOTES = {
+    "lokal_dlouha": "식당이 있는 건물 (Dlouhá 33)",
+    "u_modre_kachnicky": "식당이 있는 '파란 오리' 집의 간판 (Nebovidská 6)",
+    "kuchyn": "식당이 있는 살름 궁전 (Hradčanské náměstí 1)",
+    "kantyna": "식당이 있는 링호퍼 궁전 (Politických vězňů 5)",
+    "cafe_savoy": "카페가 있는 건물 모퉁이 (Vítězná 5)",
+    "cukrarna_mysak": "미샤크 건물 (Vodičkova 31)",
+    "nase_maso": "가게가 있는 건물 (Dlouhá 39)",
+    "sisters": "가게가 있는 건물 (Dlouhá 39)",
+    "lehka_hlava": "식당이 있는 건물 (Boršov 2)",
+}
+
+
+def photo_note(place):
+    """What a bundled stand-in photo shows, while the place still uses it (an admin's own photo has no note)."""
+    note = PHOTO_NOTES.get(place.get("id"))
+    return note if note and place.get("photo_path") == f"/static/attractions/{place['id']}.jpg" else ""
+
+
 def coords(place):
     """(lat, lng) floats or None."""
     try:
