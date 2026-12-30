@@ -25,6 +25,7 @@ from .transit_router import routes as transit_routes
 from .products_router import routes as products_routes
 from .attractions_router import routes as attractions_routes
 from .guide_router import routes as guide_routes
+from .motion_router import routes as motion_routes
 from .admin_attractions_router import routes as admin_attractions_routes
 from .admin_events_router import routes as admin_events_routes
 from .admin_router import routes as admin_routes
@@ -81,6 +82,7 @@ routes = [
     *products_routes,
     *attractions_routes,
     *guide_routes,
+    *motion_routes,
     *admin_routes,
     *admin_products_routes,
     *admin_attractions_routes,

@@ -33,5 +33,11 @@
  "합계 (항공권 제외)": "Total (excluding flights)",
  "🎫 비지터 패스 {h}시간권은 어른 1명 {pass}예요. 고른 곳 입장료와 교통권을 따로 사면 {sep}라서, ": "🎫 A {h}-hour Visitor Pass costs {pass} per adult. Buying the chosen admissions and transport separately costs {sep}, so ",
  "패스가 더 이득이에요.": "the pass is the better deal.",
- "따로 사는 편이 더 싸요. 박물관을 많이 갈 때만 패스를 고려해 보세요.": "buying separately is cheaper. Consider the pass only if you plan to visit many museums."
+ "따로 사는 편이 더 싸요. 박물관을 많이 갈 때만 패스를 고려해 보세요.": "buying separately is cheaper. Consider the pass only if you plan to visit many museums.",
+ "{n}개 항목을 해제했어요.": "Unchecked {n} items.",
+ "끌어서 순서 바꾸기": "Drag to reorder",
+ "되돌리기": "Undo",
+ "맨 위로": "Back to top",
+ "사이트 기본값으로 저장했어요. 따로 고르지 않은 방문자에게 이 설정이 적용돼요.": "Saved as the site default. Visitors who haven't chosen their own settings get these.",
+ "항목 1개를 삭제했어요.": "Deleted 1 item."
 }
