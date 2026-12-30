@@ -14,6 +14,14 @@
   window.I18N = {{ js_i18n | tojson }};
   window.T = (s, v) => { let o = window.I18N[s] || s; for (const k in (v || {})) o = o.split('{' + k + '}').join(v[k]); return o; };
 </script>
+<script>
+  // 화면 움직임: 첫 화면이 그려지기 전에 켜진 효과를 <html>에 표시 (자세한 동작은 motion.js)
+  window.MOTION_DEFAULT = {{ motion_default | tojson }};
+  (() => { let v = null; try { v = JSON.parse(localStorage.getItem('prague-motion')); } catch (e) {}
+    if (!Array.isArray(v)) v = matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : window.MOTION_DEFAULT;
+    v.forEach((id) => document.documentElement.classList.add('m' + id)); })();
+</script>
+<script src="{{ asset('js/motion.js') }}" defer></script>
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -48,7 +56,7 @@
 <dialog id="drawer" class="drawer" aria-label="{{ _("전체 메뉴") }}">
   <div class="drawer-head">
     <a class="brand" href="/"><span class="brand-latin">Praha</span><span class="brand-ko">{{ _("프라하 가족여행") }}</span></a>
-    <button type="button" class="drawer-close" aria-label="{{ _("메뉴 닫기") }}">✕</button>
+    <button type="button" class="drawer-close" aria-label="{{ _("메뉴 닫기") }}"><span class="x-text">✕</span><span class="m-x" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <nav class="drawer-nav">
     <a href="/" class="{{ 'active' if active=='home' else '' }}">{{ _("홈") }}</a>
@@ -62,6 +70,7 @@
     <a href="/places" class="{{ 'active' if active=='places' else '' }}">{{ _("장소공유") }}</a>
     <a href="/inquiry" class="{{ 'active' if active=='inquiry' else '' }}">{{ _("문의하기") }}</a>
     {% if user %}<a href="/favorites" class="{{ 'active' if active=='favorites' else '' }}">{{ _("즐겨찾기") }}</a>{% endif %}
+    <a href="/motion" class="drawer-sub{{ ' active' if active=='motion' else '' }}">{{ _("🎞️ 화면 움직임 설정") }}</a>
     {% if is_admin(user) %}<a href="/admin" class="{{ 'active' if active=='admin' else '' }}">{{ _("관리자") }}</a>{% endif %}
   </nav>
   <div class="drawer-account">
@@ -85,9 +94,12 @@
 (() => {
   const drawer = document.getElementById('drawer');
   const toggle = document.querySelector('.menu-toggle');
+  const slide = () => (window.Motion ? window.Motion.slideDialog(drawer) : { open: () => drawer.showModal(), close: () => drawer.close() });
+  let ctl = null;
   const setOpen = (open) => {
+    ctl = ctl || slide();
     toggle.setAttribute('aria-expanded', String(open));
-    if (open) drawer.showModal(); else drawer.close();
+    if (open) ctl.open(); else ctl.close();
   };
   toggle.addEventListener('click', () => setOpen(true));
   drawer.querySelector('.drawer-close').addEventListener('click', () => setOpen(false));

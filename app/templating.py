@@ -9,7 +9,8 @@ TEMPLATES_DIR = pathlib.Path(__file__).resolve().parent / "templates"
 def _lang_context(request):
     from .i18n import JS_CATALOG, LANGS, lang_of
     lang = lang_of(request)
-    return {"lang": lang, "langs": LANGS, "js_i18n": JS_CATALOG.get(lang, {})}
+    from .motion_data import site_default
+    return {"lang": lang, "langs": LANGS, "js_i18n": JS_CATALOG.get(lang, {}), "motion_default": site_default()}
 
 
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR), context_processors=[_lang_context])
