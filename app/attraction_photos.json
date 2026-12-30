@@ -398,5 +398,85 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Trdelnik_Praha.JPG",
   "title": "File:Trdelnik Praha.JPG"
+ },
+ "lokal_dlouha": {
+  "file": "lokal_dlouha.jpg",
+  "credit": "JiriMatejicek",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha_Stare_Mesto_Dlouha_33.jpg",
+  "title": "File:Praha Stare Mesto Dlouha 33.jpg"
+ },
+ "u_modre_kachnicky": {
+  "file": "u_modre_kachnicky.jpg",
+  "credit": "Matěj Baťha",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha,_Mala_Strana_-_Nebovidska_6,_U_modre_kachny_(domovni_znameni).jpg",
+  "title": "File:Praha, Mala Strana - Nebovidska 6, U modre kachny (domovni znameni).jpg"
+ },
+ "kuchyn": {
+  "file": "kuchyn.jpg",
+  "credit": "Juandev",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha,_Hrad%C4%8Dany,_Salmovsk%C3%BD_pal%C3%A1c.JPG",
+  "title": "File:Praha, Hradčany, Salmovský palác.JPG"
+ },
+ "kantyna": {
+  "file": "kantyna.jpg",
+  "credit": "JiriMatejicek",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha_Nove_Mesto_Politickych_veznu_5.jpg",
+  "title": "File:Praha Nove Mesto Politickych veznu 5.jpg"
+ },
+ "cafe_savoy": {
+  "file": "cafe_savoy.jpg",
+  "credit": "ŠJů ( cs:ŠJů )",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Zborovsk%C3%A1,_od_V%C3%ADt%C4%9Bzn%C3%A9,_Caf%C3%A9_Savoy.jpg",
+  "title": "File:Zborovská, od Vítězné, Café Savoy.jpg"
+ },
+ "cukrarna_mysak": {
+  "file": "cukrarna_mysak.jpg",
+  "credit": "Matěj Baťha",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Praha,_Nov%C3%A9_M%C4%9Bsto_-_Vodi%C4%8Dkova,_My%C5%A1%C3%A1k_001.jpg",
+  "title": "File:Praha, Nové Město - Vodičkova, Myšák 001.jpg"
+ },
+ "havelska_koruna": {
+  "file": "havelska_koruna.jpg",
+  "credit": "Fry72, Karel Frydrýšek",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Havelsk%C3%A1_koruna,_Praha_1_-_Star%C3%A9_M%C4%9Bsto,_%C4%8Cesko.jpg",
+  "title": "File:Havelská koruna, Praha 1 - Staré Město, Česko.jpg"
+ },
+ "nase_maso": {
+  "file": "nase_maso.jpg",
+  "credit": "Gampe",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prague_Dlouha_39-1.JPG",
+  "title": "File:Prague Dlouha 39-1.JPG"
+ },
+ "sisters": {
+  "file": "sisters.jpg",
+  "credit": "Gampe",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prague_Dlouha_39-2.JPG",
+  "title": "File:Prague Dlouha 39-2.JPG"
+ },
+ "lehka_hlava": {
+  "file": "lehka_hlava.jpg",
+  "credit": "ŠJů ( cs:ŠJů )",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Star%C3%A9_M%C4%9Bsto,_Bor%C5%A1ov_2.jpg",
+  "title": "File:Staré Město, Boršov 2.jpg"
  }
 }
