@@ -664,3 +664,4 @@ form.stack .image-field input[type="file"] { padding: 8px; }
 .budget-inputs input, .budget-inputs select, .trip-dates input[type=date] { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-md); font: 1rem var(--sans); color: var(--ink); background: var(--white); box-sizing: border-box; }
 .budget-inputs input:focus, .budget-inputs select:focus, .trip-dates input[type=date]:focus { outline: 2px solid var(--slate); outline-offset: 1px; }
 .check-item input[type=checkbox] { width: 18px; height: 18px; }
+.photo-note { position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); color: var(--ink); font-size: 0.72rem; }
