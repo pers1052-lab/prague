@@ -736,3 +736,5 @@ html.m12 dialog.drawer.m-out::backdrop { opacity: 0; }
 @keyframes m-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) { .m-toast, .m-toast.out { animation: none; transition: none; } }
+/* 맨 위로 버튼(08)이 켜져 있으면 되돌리기 알림은 그 위로 */
+html.m08 .m-toast { bottom: 76px; }
